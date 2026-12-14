@@ -1,0 +1,9 @@
+# Запрет на вступление/создание федераций при враждебном первом контакте
+can_join_federation = {
+	NOT = { has_modifier = rhodes_not_alone_hostile }
+}
+
+# Запрет на вступление в Галактическое Сообщество
+can_join_galactic_community = {
+	NOT = { has_modifier = rhodes_not_alone_hostile }
+}

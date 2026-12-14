@@ -3,3 +3,10 @@ on_game_start_country = {
 		rhodes_start.1
 	}
 }
+
+on_first_contact_finished = {
+	events = {
+		rhodes_contact.1
+		rhodes_contact.3
+	}
+}

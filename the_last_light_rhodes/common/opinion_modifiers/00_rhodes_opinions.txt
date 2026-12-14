@@ -1,0 +1,17 @@
+opinion_rhodes_friendly_first_contact = {
+	opinion = {
+		base = 50
+	}
+	decay = {
+		base = 0
+	}
+}
+
+opinion_rhodes_hostile_first_contact = {
+	opinion = {
+		base = -50
+	}
+	decay = {
+		base = 0
+	}
+}

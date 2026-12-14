@@ -1,0 +1,159 @@
+namespace = rhodes_contact
+
+# Событие 1: Завершение самого первого контакта в новой вселенной
+country_event = {
+	id = rhodes_contact.1
+	title = "rhodes_contact.1.name"
+	desc = {
+		trigger = {
+			from = { is_homicidal = no }
+		}
+		text = "rhodes_contact.1.desc.friendly"
+	}
+	desc = {
+		trigger = {
+			from = { is_homicidal = yes }
+		}
+		text = "rhodes_contact.1.desc.hostile"
+	}
+	picture = GFX_evt_first_contact
+	show_sound = event_radio_chatter
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_origin = origin_rhodes_exodus
+		NOT = { has_country_flag = rhodes_first_contact_done }
+		from = {
+			is_country_type = default
+		}
+	}
+
+	immediate = {
+		set_country_flag = rhodes_first_contact_done
+		end_event_chain = "rhodes_first_contact_chain"
+	}
+
+	# Вариант А: Встречена обычная (не-геноцидная) цивилизация
+	option = {
+		name = "rhodes_contact.1.a"
+		trigger = {
+			from = { is_homicidal = no }
+		}
+		add_modifier = {
+			modifier = rhodes_not_alone_friendly
+			days = -1
+		}
+		every_country = {
+			limit = {
+				is_country_type = default
+				is_homicidal = no
+				NOT = { is_same_value = root }
+			}
+			add_opinion_modifier = {
+				who = root
+				modifier = opinion_rhodes_friendly_first_contact
+			}
+		}
+	}
+
+	# Вариант Б: Встречены экстерминаторы / рой / поборники чистоты
+	option = {
+		name = "rhodes_contact.1.b"
+		trigger = {
+			from = { is_homicidal = yes }
+		}
+		set_country_flag = rhodes_traumatized_by_contact
+		add_modifier = {
+			modifier = rhodes_not_alone_hostile
+			days = -1
+		}
+		every_country = {
+			limit = {
+				is_country_type = default
+				NOT = { is_same_value = root }
+			}
+			add_opinion_modifier = {
+				who = root
+				modifier = opinion_rhodes_hostile_first_contact
+			}
+		}
+	}
+}
+
+# Событие 3: Проверка условий для открытия проекта «За пределами страха» (если был враждебный первый контакт)
+country_event = {
+	id = rhodes_contact.3
+	title = "rhodes_contact.3.name"
+	desc = "rhodes_contact.3.desc"
+	picture = GFX_evt_diplomatic_visit
+	show_sound = event_incoming_transmission
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_origin = origin_rhodes_exodus
+		has_country_flag = rhodes_traumatized_by_contact
+		has_modifier = rhodes_not_alone_hostile
+		NOT = { has_country_flag = rhodes_fear_project_unlocked }
+		# Установлен контакт минимум с 2 не-геноцидными империями
+		count_country = {
+			limit = {
+				is_country_type = default
+				is_homicidal = no
+				has_communications = root
+				NOT = { is_same_value = root }
+			}
+			count >= 2
+		}
+	}
+
+	immediate = {
+		set_country_flag = rhodes_fear_project_unlocked
+	}
+
+	option = {
+		name = "rhodes_contact.3.a"
+		enable_special_project = {
+			name = "RHODES_OVERCOME_FEAR_PROJECT"
+			location = capital_scope
+			owner = root
+		}
+	}
+}
+
+# Событие 4: Завершение проекта «За пределами страха» — снятие дебаффа и боевого баффа навсегда
+country_event = {
+	id = rhodes_contact.4
+	title = "rhodes_contact.4.name"
+	desc = "rhodes_contact.4.desc"
+	picture = GFX_evt_federation_fleet
+	show_sound = event_celebration
+
+	is_triggered_only = yes
+
+	immediate = {
+		remove_modifier = rhodes_not_alone_hostile
+		remove_country_flag = rhodes_traumatized_by_contact
+		every_country = {
+			limit = {
+				has_opinion_modifier = {
+					who = root
+					modifier = opinion_rhodes_hostile_first_contact
+				}
+			}
+			remove_opinion_modifier = {
+				who = root
+				modifier = opinion_rhodes_hostile_first_contact
+			}
+		}
+	}
+
+	option = {
+		name = "rhodes_contact.4.a"
+		custom_tooltip = "rhodes_contact.4.a.tooltip"
+		add_resource = {
+			unity = 1000
+		}
+	}
+}
