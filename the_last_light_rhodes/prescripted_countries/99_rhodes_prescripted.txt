@@ -9,6 +9,7 @@ rhodes_united_front = {
 
 	species = {
 		class = "HUM"
+        trait = "trait_organic"
 		portrait = "ark_survivors"
 		name = "NAME_Ark_Survivors"
 		plural = "NAME_Ark_Survivors_plural"

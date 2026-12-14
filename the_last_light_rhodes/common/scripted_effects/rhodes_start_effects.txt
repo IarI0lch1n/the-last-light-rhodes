@@ -18,7 +18,10 @@ rhodes_initialize_empire = {
 	# 3. Настройка правителя (Кай / Кайлорес)
 	ruler = {
 		set_name = "NAME_Kai_Kailores"
-		add_trait = leader_trait_rhodes_kai
+		# Верните leader_trait_rhodes_kai, когда пропишете его в common/traits/00_rhodes_leader_traits.txt
+		add_trait = {
+			trait = leader_trait_charismatic
+		}
 	}
 
 	# 4. Создание отдельного подвида для Кварх-Ала (кхартион-инсектоид) и спавн лидера
@@ -28,6 +31,7 @@ rhodes_initialize_empire = {
 		class = ART
 		portrait = "art14"
 		traits = {
+			trait = trait_organic
 			trait = trait_rhodes_otherworldly
 			trait = trait_intelligent
 		}
@@ -41,7 +45,7 @@ rhodes_initialize_empire = {
 		set_age = 120
 		immortal = yes
 		traits = {
-			trait = leader_trait_rhodes_kvarkh
+			0 = leader_trait_maniacal
 		}
 	}
 
@@ -52,6 +56,7 @@ rhodes_initialize_empire = {
 		class = HUM
 		portrait = "humanoid_05"
 		traits = {
+			trait = trait_organic
 			trait = trait_rhodes_otherworldly
 			trait = trait_adaptive
 		}
@@ -64,7 +69,7 @@ rhodes_initialize_empire = {
 		gender = female
 		set_age = 28
 		traits = {
-			trait = leader_trait_rhodes_freya
+			0 = leader_trait_principled
 		}
 	}
 }

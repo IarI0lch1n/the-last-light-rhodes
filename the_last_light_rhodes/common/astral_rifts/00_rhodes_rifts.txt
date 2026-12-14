@@ -1,6 +1,11 @@
 rift_rhodes_veil = {
 	name = "rift_rhodes_veil"
-	texture = "gfx/interface/astral_rifts/rift_01.dds"
-	potential = { always = no }
-	is_locked = yes
+	randomized = no
+	stages = {
+		stage_1 = {
+			difficulty = 1
+			icon = "GFX_astral_rift_stage_default"
+			event = rhodes_start.1
+		}
+	}
 }
