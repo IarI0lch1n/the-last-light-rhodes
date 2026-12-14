@@ -1,6 +1,7 @@
-humanoids = {
-	species_class = HUM
-	portraits = {
-		"ark_survivors"
-	}
+rhodes_ark_portrait_set = {
+    species_class = HUM
+
+    portraits = {
+        "ark_survivors"
+    }
 }

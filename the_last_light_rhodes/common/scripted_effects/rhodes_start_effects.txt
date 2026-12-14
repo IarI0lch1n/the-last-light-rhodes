@@ -19,9 +19,9 @@ rhodes_initialize_empire = {
 	ruler = {
 		set_name = "NAME_Kai_Kailores"
 		# Верните leader_trait_rhodes_kai, когда пропишете его в common/traits/00_rhodes_leader_traits.txt
-		add_trait = {
-			trait = leader_trait_charismatic
-		}
+		#add_trait = {
+			#trait = leader_trait_charismatic
+		#}
 	}
 
 	# 4. Создание отдельного подвида для Кварх-Ала (кхартион-инсектоид) и спавн лидера

@@ -9,7 +9,7 @@ leader_trait_rhodes_kai = {
 	councilor_modifier = {
 		country_unity_produces_mult = 0.10
 		ship_fire_rate_mult = 0.08
-		edict_fund_add = 25
+		#edict_fund_add = 25
 	}
 	modifier = {
 		ship_disengage_chance_mult = 0.15

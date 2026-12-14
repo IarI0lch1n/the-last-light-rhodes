@@ -1,6 +1,7 @@
 rhodes_ark_category = {
-	name = "ark_survivors"
-	sets = {
-		humanoids
-	}
+    name = "ark_survivors"
+
+    sets = {
+        rhodes_ark_portrait_set
+    }
 }
