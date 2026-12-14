@@ -14,9 +14,9 @@ rhodes_home_system_initializer = {
 		generate_home_system_resources = yes
 
 		spawn_megastructure = {
-            type = "ring_world_2"
+            type = "ring_world_1"
             orbit_angle = 180
-            orbit_distance = 140
+            orbit_distance = 45
             name = "NAME_New_Ark_Frame"
 
             init_effect = {
