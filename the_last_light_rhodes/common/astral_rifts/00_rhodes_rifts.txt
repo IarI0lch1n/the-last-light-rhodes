@@ -1,0 +1,6 @@
+rift_rhodes_veil = {
+	name = "rift_rhodes_veil"
+	texture = "gfx/interface/astral_rifts/rift_01.dds"
+	potential = { always = no }
+	is_locked = yes
+}

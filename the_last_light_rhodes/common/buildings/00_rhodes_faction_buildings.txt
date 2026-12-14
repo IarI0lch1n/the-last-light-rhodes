@@ -1,0 +1,53 @@
+# Модуль Ренессанса (Тварх) — термоядерная энергетика и сплавы
+building_rhodes_renaissance_core = {
+	base_buildtime = 360
+	can_build = no
+	can_demolish = no
+	category = manufacturing
+
+	potential = {
+		owner = { has_origin = origin_rhodes_exodus }
+	}
+
+	planet_modifier = {
+		planet_housing_add = 600
+		planet_amenities_add = 800
+		planet_metallurgists_produces_mult = 0.15
+	}
+
+	resources = {
+		category = planet_buildings
+		produces = {
+			energy = 15
+			alloys = 6
+			engineering_research = 8
+		}
+	}
+}
+
+# Модуль Эволюции и Горизонта (АМЭН / Акилреп) — купола «Заря» и навигация
+building_rhodes_horizon_evolution_hub = {
+	base_buildtime = 360
+	can_build = no
+	can_demolish = no
+	category = research
+
+	potential = {
+		owner = { has_origin = origin_rhodes_exodus }
+	}
+
+	planet_modifier = {
+		planet_housing_add = 600
+		pop_environment_tolerance = 0.15
+		planet_researchers_produces_mult = 0.10
+	}
+
+	resources = {
+		category = planet_buildings
+		produces = {
+			physics_research = 10
+			society_research = 10
+			unity = 6
+		}
+	}
+}

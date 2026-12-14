@@ -1,0 +1,70 @@
+rhodes_initialize_empire = {
+	# 1. Наследие уничтоженной древней машины
+	add_modifier = {
+		modifier = rhodes_ancient_machine_legacy
+		days = -1
+	}
+	give_technology = { tech = tech_powered_exoskeletons message = no }
+	give_technology = { tech = tech_robotic_workers message = no }
+	give_technology = { tech = tech_combat_computers_1 message = no }
+	give_technology = { tech = tech_mass_drivers_2 message = no }
+
+	# 2. Застройка орбитального модуля следами фракций Ковчега
+	capital_scope = {
+		add_building = building_rhodes_renaissance_core
+		add_building = building_rhodes_horizon_evolution_hub
+	}
+
+	# 3. Настройка правителя (Кай / Кайлорес)
+	ruler = {
+		set_name = "NAME_Kai_Kailores"
+		add_trait = leader_trait_rhodes_kai
+	}
+
+	# 4. Создание отдельного подвида для Кварх-Ала (кхартион-инсектоид) и спавн лидера
+	create_species = {
+		name = "NAME_Khartion"
+		plural = "NAME_Khartions"
+		class = ART
+		portrait = "art14"
+		traits = {
+			trait = trait_rhodes_otherworldly
+			trait = trait_intelligent
+		}
+	}
+	create_leader = {
+		class = scientist
+		species = last_created_species
+		name = "NAME_Kvarkh_Al"
+		skill = 4
+		gender = male
+		set_age = 120
+		immortal = yes
+		traits = {
+			trait = leader_trait_rhodes_kvarkh
+		}
+	}
+
+	# 5. Создание отдельного подвида для Фреи (эльфийка) и спавн лидера
+	create_species = {
+		name = "NAME_Ark_Elf"
+		plural = "NAME_Ark_Elves"
+		class = HUM
+		portrait = "humanoid_05"
+		traits = {
+			trait = trait_rhodes_otherworldly
+			trait = trait_adaptive
+		}
+	}
+	create_leader = {
+		class = official
+		species = last_created_species
+		name = "NAME_Freya"
+		skill = 3
+		gender = female
+		set_age = 28
+		traits = {
+			trait = leader_trait_rhodes_freya
+		}
+	}
+}

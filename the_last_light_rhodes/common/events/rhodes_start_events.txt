@@ -1,0 +1,30 @@
+namespace = rhodes_start
+
+# День 1: Инициализация Родес и приветственное окно
+country_event = {
+	id = rhodes_start.1
+	title = "rhodes_start.1.name"
+	desc = "rhodes_start.1.desc"
+	picture = GFX_evt_astral_rift_1
+	show_sound = event_mystic_reveal
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_origin = origin_rhodes_exodus
+	}
+
+	immediate = {
+		rhodes_initialize_empire = yes
+	}
+
+	option = {
+		name = "rhodes_start.1.a"
+		custom_tooltip = "rhodes_start.1.a.tooltip"
+		# Запуск первого проекта поиска контакта (Этап 3)
+		begin_event_chain = {
+			event_chain = "rhodes_first_contact_chain"
+			target = root
+		}
+	}
+}

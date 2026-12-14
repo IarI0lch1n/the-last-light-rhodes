@@ -1,0 +1,56 @@
+# Черта Кая (Кайлореса) — Правитель / Командующий
+leader_trait_rhodes_kai = {
+	cost = 0
+	icon = "gfx/interface/icons/traits/leader_traits/leader_trait_fleet_organizer.dds"
+	initial = no
+	randomized = no
+	immortal_leaders = no
+
+	councilor_modifier = {
+		country_unity_produces_mult = 0.10
+		ship_fire_rate_mult = 0.08
+		edict_fund_add = 25
+	}
+	modifier = {
+		ship_disengage_chance_mult = 0.15
+		army_morale = 0.20
+	}
+}
+
+# Черта Кварх-Ала — Бессмертный учёный Последнего Дня
+leader_trait_rhodes_kvarkh = {
+	cost = 0
+	icon = "gfx/interface/icons/traits/leader_traits/leader_trait_maniacal.dds"
+	initial = no
+	randomized = no
+	immortal_leaders = yes
+
+	councilor_modifier = {
+		all_technology_research_speed = 0.12
+		megastructure_build_speed_mult = 0.25
+		country_engineering_tech_research_speed = 0.15
+	}
+	modifier = {
+		science_ship_survey_speed = 0.25
+		ship_archaeological_site_excavation_speed_mult = 0.25
+	}
+}
+
+# Черта Фреи — Куратор Проекта «Заря» и разведки
+leader_trait_rhodes_freya = {
+	cost = 0
+	icon = "gfx/interface/icons/traits/leader_traits/leader_trait_expertise_biology.dds"
+	initial = no
+	randomized = no
+	immortal_leaders = no
+
+	councilor_modifier = {
+		pop_environment_tolerance = 0.10
+		spy_network_daily_value_mult = 0.20
+		country_society_tech_research_speed = 0.12
+	}
+	modifier = {
+		intel_decryption_add = 1
+		ship_anomaly_research_speed_mult = 0.20
+	}
+}
