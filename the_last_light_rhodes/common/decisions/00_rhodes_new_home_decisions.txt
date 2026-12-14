@@ -1,0 +1,32 @@
+decision_rhodes_stabilize_star = {
+	owned_planets_only = yes
+	enactment_time = 360
+	resources = {
+		category = decisions
+		cost = {
+			energy = 3000
+			alloys = 1000
+			unity = 500
+		}
+	}
+	potential = {
+		is_colony = yes
+		owner = { has_country_flag = rhodes_stellar_stabilization_researched }
+		solar_system = { NOT = { has_star_flag = rhodes_stabilized_star } }
+	}
+	allow = {
+		custom_tooltip = {
+			fail_text = rhodes_star_already_stabilized_tt
+			solar_system = { NOT = { has_star_flag = rhodes_stabilized_star } }
+		}
+	}
+	effect = {
+		# Re-check at completion in case two colonies queued this concurrently.
+		if = {
+			limit = { solar_system = { NOT = { has_star_flag = rhodes_stabilized_star } } }
+			solar_system = { set_star_flag = rhodes_stabilized_star }
+		}
+		custom_tooltip = rhodes_star_stabilized_tt
+	}
+	ai_weight = { weight = 0 }
+}

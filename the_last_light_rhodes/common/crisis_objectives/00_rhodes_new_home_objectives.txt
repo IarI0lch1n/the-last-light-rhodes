@@ -1,0 +1,18 @@
+crisobj_rhodes_survival = {
+	reward = { base = 500 }
+	recurring = yes
+}
+
+crisobj_rhodes_colonies = {
+	reward = { base = 100 }
+	recurring = yes
+}
+
+crisobj_rhodes_cooperation = {
+	reward = { base = 250 }
+	recurring = yes
+}
+
+crisobj_rhodes_ark = {
+	reward = { base = 5000 }
+}

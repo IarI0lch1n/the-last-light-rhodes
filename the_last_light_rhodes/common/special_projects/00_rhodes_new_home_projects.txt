@@ -1,0 +1,10 @@
+special_project = {
+	key = "RHODES_STELLAR_STABILIZATION"
+	cost = 12000
+	tech_department = engineering_technology
+	icon = "gfx/interface/icons/situation_log/situation_log_society.dds"
+	picture = GFX_evt_gaia
+	event_scope = country_event
+	requirements = { }
+	on_success = { country_event = { id = rhodes_new_home.31 } }
+}

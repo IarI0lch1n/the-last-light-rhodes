@@ -1,15 +1,47 @@
-can_take_psionic_ascension = {
-	NOT = { has_origin = origin_rhodes_exodus }
+rhodes_prescripted_playable = { always = yes }
+
+rhodes_can_take_restricted_ascension = {
+	custom_tooltip = {
+		fail_text = rhodes_ascension_forbidden_tt
+		NOT = { has_origin = origin_rhodes_exodus }
+	}
 }
 
-can_take_genetic_ascension = {
-	NOT = { has_origin = origin_rhodes_exodus }
+rhodes_can_take_vanilla_ambition = {
+	custom_tooltip = {
+		fail_text = rhodes_ambition_forbidden_tt
+		NOT = { has_origin = origin_rhodes_exodus }
+	}
 }
 
-has_crisis_perk_potential = {
-	NOT = { has_origin = origin_rhodes_exodus }
+rhodes_has_diplomatic_status = {
+	OR = {
+		has_federation = yes
+		is_galactic_custodian = yes
+		is_galactic_emperor = yes
+	}
 }
 
-rhodes_prescripted_playable = {
-    always = yes
+# Four habitable sections must exist in the original home system.
+# Ownership of the system, not colonization of every section, is required.
+rhodes_ark_completed = {
+	any_system_within_border = {
+		has_star_flag = rhodes_home_system
+		count_system_planet = {
+			count >= 4
+			limit = { is_planet_class = pc_ringworld_habitable }
+		}
+	}
+}
+
+# Do not use generic is_player_crisis here: defensive ambitions may also use that machinery.
+rhodes_is_hostile_ambition = {
+	OR = {
+		is_homicidal = yes
+		has_ascension_perk = ap_become_the_crisis
+		has_ascension_perk = ap_cosmogenesis
+		has_ascension_perk = ap_behemoths
+		has_ascension_perk = ap_galactic_hyperthermia
+		has_origin = origin_endbringers
+	}
 }

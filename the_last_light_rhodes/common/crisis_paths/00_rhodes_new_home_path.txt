@@ -1,0 +1,17 @@
+rhodes_new_home_path = {
+	# Reuse the vanilla defender currency and its existing interface/localisation.
+	crisis_currency = "integrity"
+	levels = {
+		crisis_rhodes_level_1
+		crisis_rhodes_level_2
+		crisis_rhodes_level_3
+		crisis_rhodes_level_4
+		crisis_rhodes_level_5
+	}
+	objectives = {
+		crisobj_rhodes_survival
+		crisobj_rhodes_colonies
+		crisobj_rhodes_cooperation
+		crisobj_rhodes_ark
+	}
+}

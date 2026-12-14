@@ -15,3 +15,8 @@ opinion_rhodes_hostile_first_contact = {
 		base = 0
 	}
 }
+
+opinion_rhodes_eternal_ark_hostile = {
+	opinion = { base = -250 }
+	decay = { base = 0 }
+}
