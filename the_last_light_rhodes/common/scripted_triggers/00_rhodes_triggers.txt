@@ -1,0 +1,7 @@
+can_take_psionic_ascension = {
+	NOT = { has_origin = origin_rhodes_exodus }
+}
+
+can_take_genetic_ascension = {
+	NOT = { has_origin = origin_rhodes_exodus }
+}

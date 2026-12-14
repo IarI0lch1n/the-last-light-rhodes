@@ -1,0 +1,69 @@
+portrait_groups = {
+	ark_survivors = {
+		default = human_male_01
+
+		game_setup = {
+			add = {
+				portraits = {
+					human_male_01
+					human_female_01
+				}
+			}
+		}
+
+		species = {
+			add = {
+				portraits = {
+					human_male_01
+					human_female_01
+				}
+			}
+		}
+
+		pop = {
+			add = {
+				portraits = {
+					# Люди (Кай и основное население)
+					human_male_01
+					human_male_02
+					human_male_03
+					human_female_01
+					human_female_02
+					human_female_03
+					# Эльфы (Фрея и Астарес)
+					humanoid_05_male_01
+					humanoid_05_female_01
+					# Орки (Ренессанс / Тварх)
+					humanoid_02_male_01
+					humanoid_02_female_01
+					# Инсектоиды-кхартионы (Кварх-Ал)
+					art14
+					art18
+					# Баргесты / Антропоморфные волки (Фаталисты)
+					mam3
+					# Гарпии / Авиане (Горизонт / Акилреп)
+					avi11
+					avi16
+				}
+			}
+		}
+
+		leader = {
+			add = {
+				portraits = {
+					human_male_01
+					human_male_02
+					human_female_01
+					human_female_02
+					humanoid_05_male_01
+					humanoid_05_female_01
+					humanoid_02_male_01
+					humanoid_02_female_01
+					art14
+					mam3
+					avi11
+				}
+			}
+		}
+	}
+}

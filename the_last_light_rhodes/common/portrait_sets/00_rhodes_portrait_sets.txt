@@ -1,0 +1,6 @@
+ark_survivors_set = {
+	species_class = HUM
+	portraits = {
+		"ark_survivors"
+	}
+}

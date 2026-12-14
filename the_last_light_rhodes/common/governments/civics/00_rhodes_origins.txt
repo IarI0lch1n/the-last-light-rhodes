@@ -1,0 +1,36 @@
+origin_rhodes_exodus = {
+	is_origin = yes
+	icon = "gfx/interface/icons/origins/origins_riftworld.dds"
+	picture = GFX_origin_riftworld
+
+	starting_colony = pc_habitat
+	habitability_preference = pc_habitat
+	initializers = { rhodes_home_system_initializer }
+
+	possible = {
+		authority = {
+			NOT = { value = auth_hive_mind }
+			NOT = { value = auth_machine_intelligence }
+		}
+		ethics = {
+			NOT = { value = ethic_fanatic_xenophobe }
+		}
+	}
+
+	traits = {
+		trait = trait_rhodes_otherworldly
+	}
+
+	modifier = {
+		# Вклад Эволюции и Горизонта на старте
+		ship_hyperlane_range_add = 1
+		astral_rift_speed_mult = 0.25
+	}
+
+	description = "origin_rhodes_exodus_effects"
+	flags = { custom_start_screen }
+
+	random_weight = {
+		base = 0
+	}
+}
