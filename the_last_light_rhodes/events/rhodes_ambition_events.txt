@@ -1,0 +1,49 @@
+namespace = rhodes_ambition
+
+# Событие при принятии амбиции «Новый Дом»: снятие запрета на обычные планеты у всех подвидов «Потусторонних»
+country_event = {
+	id = rhodes_ambition.1
+	title = "rhodes_ambition.1.name"
+	desc = "rhodes_ambition.1.desc"
+	picture = GFX_evt_gaia
+	show_sound = event_celebration
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = rhodes_new_home_adopted
+		# Заменяем признак «Потусторонний» на «Укоренившийся за Завесой» у всех видов в империи
+		every_owned_species = {
+			limit = {
+				has_trait = trait_rhodes_otherworldly
+			}
+			modify_species = {
+				species = this
+				remove_trait = trait_rhodes_otherworldly
+				add_trait = trait_rhodes_acclimated
+			}
+		}
+		# Также обновляем всех лидеров с этим признаком
+		every_owned_leader = {
+			limit = {
+				species = { has_trait = trait_rhodes_otherworldly }
+			}
+			species = {
+				modify_species = {
+					species = this
+					remove_trait = trait_rhodes_otherworldly
+					add_trait = trait_rhodes_acclimated
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "rhodes_ambition.1.a"
+		custom_tooltip = "rhodes_ambition.1.a.tooltip"
+		add_resource = {
+			unity = 2500
+			alloys = 1500
+		}
+	}
+}

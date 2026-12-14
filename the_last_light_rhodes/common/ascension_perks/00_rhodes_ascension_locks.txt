@@ -1,6 +1,34 @@
-# Переопределяем базовые триггеры доступности возвышений для происхождения Родес
-@ap_engineered_evolution_POINTS = 3
-@ap_mind_over_matter_POINTS = 3
+# Эксклюзивная амбиция фракции Родес: «Новый Дом»
+ap_rhodes_new_home = {
+	potential = {
+		has_origin = origin_rhodes_exodus
+		NOT = { has_ascension_perk = ap_rhodes_new_home }
+	}
 
-# Если игрок использует происхождение origin_rhodes_exodus, псионика и генетика скрыты/заблокированы
-# (Более чистый способ без перезаписи всего файла ванильных перков — через scripted_triggers)
+	possible = {
+		custom_tooltip = {
+			fail_text = "requires_ascension_perks_2"
+			num_ascension_perks >= 2
+		}
+	}
+
+	on_enabled = {
+		custom_tooltip = "ap_rhodes_new_home_effect_tooltip"
+		hidden_effect = {
+			country_event = { id = rhodes_ambition.1 }
+		}
+	}
+
+	modifier = {
+		terraform_speed_mult = 0.35
+		terraforming_cost_mult = -0.20
+		megastructure_build_speed_mult = 0.25
+		pop_environment_tolerance = 0.15
+		country_unity_produces_mult = 0.10
+		diplo_weight_mult = 0.15
+	}
+
+	ai_weight = {
+		factor = 100
+	}
+}

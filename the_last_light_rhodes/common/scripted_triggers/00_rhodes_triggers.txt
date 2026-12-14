@@ -5,3 +5,7 @@ can_take_psionic_ascension = {
 can_take_genetic_ascension = {
 	NOT = { has_origin = origin_rhodes_exodus }
 }
+
+has_crisis_perk_potential = {
+	NOT = { has_origin = origin_rhodes_exodus }
+}

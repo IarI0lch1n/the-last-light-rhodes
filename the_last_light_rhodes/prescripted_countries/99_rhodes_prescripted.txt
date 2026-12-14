@@ -1,0 +1,70 @@
+rhodes_united_front = {
+	name = "EMPIRE_DESIGN_rhodes"
+	adjective = "EMPIRE_DESIGN_rhodes_adj"
+	spawn_enabled = no # Не спавнится как ИИ, если игрок не выбрал её сам
+	ignore_portrait_duplication = yes
+
+	ship_prefix = "RUF"
+
+	species = {
+		class = "HUM"
+		portrait = "ark_survivors"
+		name = "NAME_Ark_Survivors"
+		plural = "NAME_Ark_Survivors_plural"
+		adjective = "NAME_Ark_Survivors_adj"
+		name_list = "HUMAN1"
+		trait = "trait_adaptive"
+		trait = "trait_intelligent"
+		trait = "trait_unruly"
+	}
+
+	room = "personality_federation_builders_room"
+
+	authority = "auth_oligarchic"
+	civics = {
+		"civic_technocracy"
+		"civic_citizen_service"
+	}
+	government = "gov_science_directorate"
+
+	ethic = "ethic_materialist"
+	ethic = "ethic_xenophile"
+	ethic = "ethic_militarist"
+
+	origin = "origin_rhodes_exodus"
+
+	planet_name = "NAME_Rhodes_Vanguard"
+	planet_class = "pc_habitat"
+	system_name = "NAME_Rhodes_New_Dawn"
+	initializer = "rhodes_home_system_initializer"
+
+	graphical_culture = "humanoid_01"
+	city_graphical_culture = "humanoid_01"
+
+	empire_flag = {
+		icon = {
+			category = "human"
+			file = "flag_human_9.dds"
+		}
+		background = {
+			category = "backgrounds"
+			file = "circle.dds"
+		}
+		colors = {
+			"dark_blue"
+			"teal"
+			"null"
+			"null"
+		}
+	}
+
+	ruler = {
+		gender = male
+		name = "NAME_Kai_Kailores"
+		portrait = "human_male_01"
+		texture = 0
+		hair = 0
+		clothes = 0
+		leader_class = "commander"
+	}
+}
