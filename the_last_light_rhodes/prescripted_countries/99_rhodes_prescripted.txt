@@ -2,7 +2,7 @@ rhodes_united_front = {
 	name = "EMPIRE_DESIGN_rhodes"
 	adjective = "EMPIRE_DESIGN_rhodes_adj"
 	spawn_enabled = no
-	playable = yes
+	playable = rhodes_prescripted_playable
 	ignore_portrait_duplication = yes
 
 	ship_prefix = "RUF"

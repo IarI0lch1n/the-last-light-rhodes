@@ -9,3 +9,7 @@ can_take_genetic_ascension = {
 has_crisis_perk_potential = {
 	NOT = { has_origin = origin_rhodes_exodus }
 }
+
+rhodes_prescripted_playable = {
+    always = yes
+}

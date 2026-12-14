@@ -12,9 +12,13 @@ country_event = {
 
 	trigger = {
 		has_origin = origin_rhodes_exodus
+		NOT = {
+			has_country_flag = rhodes_initialized
+		}
 	}
 
 	immediate = {
+		set_country_flag = rhodes_initialized
 		rhodes_initialize_empire = yes
 	}
 

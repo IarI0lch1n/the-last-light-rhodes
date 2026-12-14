@@ -14,14 +14,15 @@ rhodes_home_system_initializer = {
 		generate_home_system_resources = yes
 
 		spawn_megastructure = {
-			type = "ring_world_ruined"
-			orbit_angle = 180
-			orbit_distance = 140
-			name = "NAME_New_Ark_Frame"
-			init_effect = {
-				set_megastructure_flag = rhodes_new_ark_ringworld
-			}
-		}
+            type = "ring_world_2"
+            orbit_angle = 180
+            orbit_distance = 140
+            name = "NAME_New_Ark_Frame"
+
+            init_effect = {
+                set_megastructure_flag = rhodes_new_ark_ringworld
+            }
+        }
 
 		# Астральный разлом в системе (точка выхода из вселенной Тепловой смерти)
 		#spawn_astral_rift = {
@@ -91,16 +92,4 @@ rhodes_home_system_initializer = {
 		has_ring = yes
 	}
 
-	
-
-	neighbor_system = {
-		trigger = { num_guaranteed_colonies >= 2 }
-		hyperlane_jumps = { min = 1 max = 3 }
-		initializer = "neighbor_t1"
-	}
-	neighbor_system = {
-		trigger = { num_guaranteed_colonies >= 1 }
-		hyperlane_jumps = { min = 1 max = 3 }
-		initializer = "neighbor_t1_first_colony"
-	}
 }

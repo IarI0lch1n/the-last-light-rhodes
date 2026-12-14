@@ -16,13 +16,10 @@ rhodes_initialize_empire = {
 	}
 
 	# 3. Настройка правителя (Кай / Кайлорес)
-	ruler = {
-		set_name = "NAME_Kai_Kailores"
-		# Верните leader_trait_rhodes_kai, когда пропишете его в common/traits/00_rhodes_leader_traits.txt
-		#add_trait = {
-			#trait = leader_trait_charismatic
-		#}
-	}
+    ruler = {
+        set_name = "NAME_Kai_Kailores"
+        set_leader_flag = rhodes_kai
+    }
 
 	# 4. Создание отдельного подвида для Кварх-Ала (кхартион-инсектоид) и спавн лидера
 	create_species = {
@@ -49,6 +46,11 @@ rhodes_initialize_empire = {
 		}
 	}
 
+    last_created_leader = {
+        set_leader_flag = rhodes_kvarkh
+        set_council_position = councilor_research
+    }
+
 	# 5. Создание отдельного подвида для Фреи (эльфийка) и спавн лидера
 	create_species = {
 		name = "NAME_Ark_Elf"
@@ -72,4 +74,9 @@ rhodes_initialize_empire = {
 			0 = leader_trait_principled
 		}
 	}
+
+    last_created_leader = {
+        set_leader_flag = rhodes_freya
+        set_council_position = councilor_state
+    }
 }

@@ -2,6 +2,7 @@ origin_rhodes_exodus = {
 	is_origin = yes
 	icon = "gfx/interface/icons/origins/origins_riftworld.dds"
 	picture = GFX_origin_riftworld
+    preferred_planet_class_neighbor = no
 
 	starting_colony = pc_habitat
 	habitability_preference = pc_habitat
