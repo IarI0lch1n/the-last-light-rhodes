@@ -89,6 +89,11 @@ country_event = {
 
         set_country_flag = rhodes_traumatized_by_contact
 
+        begin_event_chain = {
+            event_chain = rhodes_overcome_fear_chain
+            target = root
+        }
+
         add_modifier = {
             modifier = rhodes_not_alone_hostile
             days = -1
@@ -118,50 +123,53 @@ country_event = {
 
 # Событие 3: Проверка условий для открытия проекта «За пределами страха» (если был враждебный первый контакт)
 country_event = {
-	id = rhodes_contact.3
-	title = "rhodes_contact.3.name"
-	desc = "rhodes_contact.3.desc"
-	picture = GFX_evt_diplomatic_visit
-	
-	is_triggered_only = yes
+    id = rhodes_contact.3
+    title = "rhodes_contact.3.name"
+    desc = "rhodes_contact.3.desc"
 
-	trigger = {
-		has_origin = origin_rhodes_exodus
-		has_country_flag = rhodes_traumatized_by_contact
-		has_modifier = rhodes_not_alone_hostile
-		NOT = { has_country_flag = rhodes_fear_project_unlocked }
-		# Установлен контакт минимум с 2 не-геноцидными империями
-		count_country = {
-            limit = {
-                OR = {
-                    is_country_type = default
-                    is_nomadic = yes
-                }
+    picture = GFX_evt_diplomatic_visit
 
-                is_homicidal = no
-                has_communications = root
+    is_triggered_only = yes
 
-                NOT = {
-                    is_same_value = root
-                }
+    trigger = {
+        has_origin = origin_rhodes_exodus
+        has_country_flag = rhodes_traumatized_by_contact
+        has_modifier = rhodes_not_alone_hostile
+
+        NOT = {
+            has_country_flag = rhodes_fear_project_unlocked
+        }
+
+        any_country = {
+            OR = {
+                is_country_type = default
+                is_nomadic = yes
             }
 
-            count >= 2
+            is_homicidal = no
+            has_communications = root
+
+            NOT = {
+                is_same_value = root
+            }
         }
-	}
+    }
 
-	immediate = {
-		set_country_flag = rhodes_fear_project_unlocked
-	}
+    immediate = {
+        set_country_flag = rhodes_fear_project_unlocked
+    }
 
-	option = {
-		name = "rhodes_contact.3.a"
-		enable_special_project = {
-			name = "RHODES_OVERCOME_FEAR_PROJECT"
-			location = capital_scope
-			owner = root
-		}
-	}
+    option = {
+        name = "rhodes_contact.3.a"
+
+        end_event_chain = rhodes_overcome_fear_chain
+
+        enable_special_project = {
+            name = "RHODES_OVERCOME_FEAR_PROJECT"
+            location = capital_scope
+            owner = root
+        }
+    }
 }
 
 # Событие 4: Завершение проекта «За пределами страха» — снятие дебаффа и боевого баффа навсегда

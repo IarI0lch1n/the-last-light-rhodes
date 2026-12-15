@@ -1,0 +1,3 @@
+rhodes_overcome_fear_chain = {
+    icon = "gfx/interface/icons/event_chain/event_chain_unknown.dds"
+}
