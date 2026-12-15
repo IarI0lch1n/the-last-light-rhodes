@@ -66,5 +66,6 @@ spriteTypes = {
     spriteType = {
         name = "GFX_crisis_icon_rhodes_legacy"
         texturefile = "gfx/interface/icons/crisis/defenders_icon_integrity.dds"
+        noOfFrames = 2
     }
 }

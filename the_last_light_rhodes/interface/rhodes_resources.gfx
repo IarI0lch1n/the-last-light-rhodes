@@ -1,0 +1,22 @@
+spriteTypes = {
+
+    spriteType = {
+        name = "GFX_resource_rhodes_legacy"
+        texturefile = "gfx/interface/icons/resources/unity.dds"
+    }
+
+    spriteType = {
+        name = "GFX_resource_rhodes_legacy_grey"
+        texturefile = "gfx/interface/icons/resources/unity_grey.dds"
+    }
+
+    spriteType = {
+        name = "GFX_text_resource_rhodes_legacy"
+        texturefile = "gfx/interface/icons/resources/unity.dds"
+    }
+
+    spriteType = {
+        name = "GFX_text_resource_rhodes_legacy_grey"
+        texturefile = "gfx/interface/icons/resources/unity_grey.dds"
+    }
+}
