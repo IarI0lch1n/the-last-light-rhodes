@@ -1,0 +1,35 @@
+namespace = rhodes_ark
+
+country_event = {
+ id = rhodes_ark.1
+ hide_window = yes
+ is_triggered_only = yes
+ trigger = {
+  has_origin = origin_rhodes_exodus
+  NOT = { has_country_flag = rhodes_ark_site_spawned }
+  exists = capital_scope
+  capital_scope = {
+   solar_system = { has_star_flag = rhodes_home_system }
+  }
+ }
+ immediate = {
+  capital_scope = {
+   solar_system = {
+    if = {
+     limit = { NOT = { any_system_megastructure = { is_megastructure_type = ring_world_1 } } }
+     spawn_megastructure = {
+      type = ring_world_1
+      name = "NAME_New_Ark_Site"
+      owner = root
+      graphical_culture = root
+      planet = star
+      orbit_angle = 180
+      orbit_distance = 45
+     }
+     set_star_flag = ring_world_built
+    }
+   }
+  }
+  set_country_flag = rhodes_ark_site_spawned
+ }
+}

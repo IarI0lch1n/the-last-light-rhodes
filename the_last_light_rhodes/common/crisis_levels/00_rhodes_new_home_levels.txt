@@ -1,6 +1,11 @@
 crisis_rhodes_level_1 = {
 	required_crisis_currency = 0
-	perks = { menp_rhodes_new_home_1 }
+	perks = {
+		menp_rhodes_adaptation
+		menp_rhodes_colonization
+		menp_rhodes_habitats
+		menp_rhodes_industry
+	}
 	on_unlock = {
 		hidden_effect = {
 			owner = { country_event = { id = rhodes_new_home.10 } }
@@ -10,7 +15,11 @@ crisis_rhodes_level_1 = {
 
 crisis_rhodes_level_2 = {
 	required_crisis_currency = 2000
-	perks = { menp_rhodes_new_home_2 }
+	perks = {
+		menp_rhodes_crisis_defense
+		menp_rhodes_player_crisis_defense
+		menp_rhodes_science
+	}
 	on_unlock = {
 		hidden_effect = {
 			owner = { country_event = { id = rhodes_new_home.20 } }
@@ -20,7 +29,11 @@ crisis_rhodes_level_2 = {
 
 crisis_rhodes_level_3 = {
 	required_crisis_currency = 6000
-	perks = { menp_rhodes_new_home_3 }
+	perks = {
+		menp_rhodes_construction
+		menp_rhodes_capacity
+		menp_rhodes_stellar
+	}
 	on_unlock = {
 		hidden_effect = {
 			owner = { country_event = { id = rhodes_new_home.30 } }
@@ -37,7 +50,9 @@ crisis_rhodes_level_4 = {
 		}
 	}
 	required_crisis_currency = 18000
-	perks = { menp_rhodes_new_home_4 }
+	perks = {
+		menp_rhodes_federation
+	}
 	on_unlock = {
 		hidden_effect = {
 			owner = { country_event = { id = rhodes_new_home.40 } }
@@ -59,7 +74,12 @@ crisis_rhodes_level_5 = {
 		}
 	}
 	required_crisis_currency = 45000
-	perks = { menp_rhodes_new_home_5 }
+	perks = {
+		menp_rhodes_unity
+		menp_rhodes_knowledge
+		menp_rhodes_fleet
+		menp_rhodes_diplomacy
+	}
 	on_unlock = {
 		hidden_effect = {
 			owner = { country_event = { id = rhodes_new_home.50 } }

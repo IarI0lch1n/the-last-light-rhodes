@@ -19,7 +19,13 @@ country_event = {
 
 	immediate = {
 		set_country_flag = rhodes_initialized
+
 		rhodes_initialize_empire = yes
+
+		country_event = {
+			id = rhodes_ark.1
+			days = 1
+		}
 	}
 
 	option = {

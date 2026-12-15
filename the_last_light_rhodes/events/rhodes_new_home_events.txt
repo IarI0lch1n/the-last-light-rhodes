@@ -1,0 +1,172 @@
+namespace = rhodes_new_home
+
+# Level 1: retain the existing story/trait-conversion event, exactly once.
+country_event = {
+	id = rhodes_new_home.10
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		has_origin = origin_rhodes_exodus
+		NOT = { has_country_flag = rhodes_new_home_level_1 }
+	}
+	immediate = {
+		set_country_flag = rhodes_new_home_level_1
+		if = {
+			limit = { NOT = { has_country_flag = rhodes_new_home_adopted } }
+			country_event = { id = rhodes_ambition.1 }
+		}
+		country_event = { id = rhodes_new_home.100 days = 360 }
+		country_event = { id = rhodes_new_home.101 days = 30 }
+	}
+}
+
+country_event = {
+	id = rhodes_new_home.20
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = { set_country_flag = rhodes_new_home_level_2 }
+}
+
+country_event = {
+	id = rhodes_new_home.30
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { NOT = { has_country_flag = rhodes_new_home_level_3 } }
+	immediate = {
+		set_country_flag = rhodes_new_home_level_3
+		if = {
+			limit = { NOT = { has_technology = tech_mega_engineering } }
+			add_research_option = tech_mega_engineering
+		}
+		capital_scope = {
+			enable_special_project = {
+				name = "RHODES_STELLAR_STABILIZATION"
+				location = this
+				owner = root
+			}
+		}
+	}
+}
+
+country_event = {
+	id = rhodes_new_home.31
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = { set_country_flag = rhodes_stellar_stabilization_researched }
+}
+
+country_event = {
+	id = rhodes_new_home.40
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = { set_country_flag = rhodes_new_home_level_4 }
+}
+
+country_event = {
+	id = rhodes_new_home.50
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = { set_country_flag = rhodes_new_home_level_5 }
+}
+
+# Annual objectives. Independent of vanilla defender events.
+country_event = {
+	id = rhodes_new_home.100
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		has_ascension_perk = ap_rhodes_new_home
+		has_country_flag = rhodes_new_home_level_1
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { has_country_flag = rhodes_new_home_level_5 } }
+			complete_crisis_objective = crisobj_rhodes_survival
+			every_owned_planet = {
+				limit = { is_colony = yes }
+				root = { complete_crisis_objective = crisobj_rhodes_colonies }
+			}
+			if = {
+				limit = { rhodes_has_diplomatic_status = yes }
+				complete_crisis_objective = crisobj_rhodes_cooperation
+			}
+			if = {
+				limit = {
+					rhodes_ark_completed = yes
+					NOT = { has_country_flag = rhodes_ark_objective_awarded }
+				}
+				set_country_flag = rhodes_ark_objective_awarded
+				complete_crisis_objective = crisobj_rhodes_ark
+			}
+			country_event = { id = rhodes_new_home.100 days = 360 }
+		}
+	}
+}
+
+# Monthly maintenance: temporary benefits expire naturally after membership/ownership changes.
+country_event = {
+	id = rhodes_new_home.101
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		has_ascension_perk = ap_rhodes_new_home
+		has_country_flag = rhodes_new_home_level_1
+	}
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = rhodes_new_home_level_3
+				has_technology = tech_mega_engineering
+				NOT = { has_technology = tech_ring_world }
+				NOT = { has_country_flag = rhodes_ringworld_option_granted }
+			}
+			set_country_flag = rhodes_ringworld_option_granted
+			add_research_option = tech_ring_world
+		}
+		if = {
+			limit = { has_country_flag = rhodes_stellar_stabilization_researched }
+			every_owned_planet = {
+				limit = {
+					is_colony = yes
+					solar_system = { has_star_flag = rhodes_stabilized_star }
+				}
+				add_modifier = { modifier = rhodes_stabilized_star_modifier days = 35 }
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = rhodes_new_home_level_4
+				has_federation = yes
+			}
+			add_modifier = { modifier = rhodes_federation_legacy_modifier days = 35 }
+			every_country = {
+				limit = {
+					NOT = { is_same_value = root }
+					is_in_federation_with = root
+				}
+				add_modifier = { modifier = rhodes_federation_legacy_modifier days = 35 }
+			}
+		}
+		if = {
+			limit = { has_country_flag = rhodes_new_home_level_5 }
+			every_country = {
+				limit = { NOT = { is_same_value = root } is_country_type = default }
+				if = {
+					limit = {
+						rhodes_is_hostile_ambition = yes
+						NOT = { has_opinion_modifier = { who = root modifier = opinion_rhodes_eternal_ark_hostile } }
+					}
+					add_opinion_modifier = { who = root modifier = opinion_rhodes_eternal_ark_hostile }
+				}
+				else_if = {
+					limit = {
+						rhodes_is_hostile_ambition = no
+						has_opinion_modifier = { who = root modifier = opinion_rhodes_eternal_ark_hostile }
+					}
+					remove_opinion_modifier = { who = root modifier = opinion_rhodes_eternal_ark_hostile }
+				}
+			}
+		}
+		country_event = { id = rhodes_new_home.101 days = 30 }
+	}
+}

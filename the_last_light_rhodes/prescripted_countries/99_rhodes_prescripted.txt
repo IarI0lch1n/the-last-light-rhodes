@@ -29,7 +29,7 @@ rhodes_united_front = {
 		"civic_technocracy"
 		"civic_citizen_service"
 	}
-	#government = "gov_science_directorate"
+	government = "gov_science_directorate"
 
 	ethic = "ethic_materialist"
 	ethic = "ethic_xenophile"
