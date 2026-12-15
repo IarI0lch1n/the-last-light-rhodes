@@ -1,0 +1,17 @@
+cb_rhodes_uzurpers = {
+    show_in_diplomacy = yes
+    show_notification = no
+    potential = { is_country_type = default }
+    is_valid = {
+        has_communications = from
+        NOT = { is_same_value = from }
+        NOT = { is_in_federation_with = from }
+        NOT = { is_overlord_to = from }
+        OR = { is_subject = no overlord = { NOT = { is_same_value = from } } }
+        from = {
+            is_country_type = default
+            has_origin = origin_rhodes_exodus
+            has_country_flag = rhodes_new_home_level_5
+        }
+    }
+}

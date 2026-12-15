@@ -1,0 +1,54 @@
+rhodes_federation = {
+    base_intel = 60
+    icon = "GFX_research_federation"
+    ownership_limits = default
+    potential = { host_has_dlc = Federations }
+    allow = {
+        federation_check_for_subject_trigger = yes
+        custom_tooltip = {
+            fail_text = rhodes_federation_requires_level_4
+            has_origin = origin_rhodes_exodus
+            has_country_flag = rhodes_new_home_level_4
+        }
+        rhodes_is_hostile_ambition = no
+        NOT = { has_valid_civic = civic_barbaric_despoilers }
+    }
+    levels = {
+        level_1 = {
+            experience = 1200
+            perks = { default_federation_passive rhodes_fed_science rhodes_fed_guard }
+        }
+        level_2 = {
+            experience = 2400
+            perks = { rhodes_fed_settlement extra_envoy_1 }
+        }
+        level_3 = {
+            experience = 4800
+            perks = { rhodes_fed_terraform rhodes_fed_industry }
+        }
+        level_4 = {
+            experience = 9600
+            perks = { rhodes_fed_fleet diplo_weight_1 }
+        }
+        level_5 = {
+            perks = { rhodes_fed_megaprojects rhodes_fed_research_final }
+        }
+    }
+    on_create = {
+		remove_federation_flag = enable_federation_cooldowns
+		set_federation_law = centralization_minimal
+		set_federation_law = succession_type_rotation
+		set_federation_law = succession_term_years_20
+		set_federation_law = fleet_contribution_none
+		set_federation_law = federation_build_fleets_everyone
+		set_federation_law = vote_weight_equal
+		set_federation_law = declare_war_unanimous_vote
+		set_federation_law = invite_members_unanimous_vote
+		set_federation_law = kick_members_majority_vote
+		set_federation_law = free_migration_no
+		set_federation_law = treaties_separate_yes
+		set_federation_law = allow_subjects_to_join_no
+		set_federation_flag = enable_federation_cooldowns
+	}
+    ai_weight = { base = 0 }
+}

@@ -137,6 +137,11 @@ country_event = {
 			limit = {
 				has_country_flag = rhodes_new_home_level_4
 				has_federation = yes
+				federation = {
+					NOT = {
+						has_federation_type = rhodes_federation
+					}
+				}
 			}
 			add_modifier = { modifier = rhodes_federation_legacy_modifier days = 35 }
 			every_country = {

@@ -1,0 +1,12 @@
+resolution_category_rhodes_legacy = {
+    group = environment_technology
+    icon = "GFX_resolution_galactic_studies"
+    multiple_active_resolutions = yes
+    resolution_types = {
+        "resolution_rhodes_defense"
+        "resolution_rhodes_science"
+        "resolution_rhodes_settlement"
+        "resolution_rhodes_industry"
+        "resolution_rhodes_never_again"
+    }
+}

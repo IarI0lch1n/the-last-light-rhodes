@@ -5,5 +5,5 @@ tags={
 	"Leaders"
 	"Events"
 }
-name="The Last Light: Beyond the Veil"
+name="The Last Light: After the End"
 supported_version="4.*"

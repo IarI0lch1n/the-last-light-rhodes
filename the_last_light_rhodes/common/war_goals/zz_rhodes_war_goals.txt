@@ -1,0 +1,33 @@
+wg_rhodes_uzurpers = {
+    casus_belli = cb_rhodes_uzurpers
+    hide = no_cb
+    cede_claims = no
+    surrender_acceptance = -25
+    galactic_empire_joins_defender = {
+        from = { is_galactic_emperor = yes }
+        imperial_authority >= 100
+    }
+    potential = { always = yes }
+    possible = {
+        custom_tooltip = {
+            fail_text = cannot_use_against_emperor
+            OR = { from = { is_galactic_emperor = no } is_galactic_community_member = no }
+        }
+        custom_tooltip = {
+            fail_text = pax_galactica_active
+            NAND = {
+                is_active_resolution = resolution_emperor_pax_galactica
+                is_galactic_community_member = yes
+                from = { is_galactic_community_member = yes }
+            }
+        }
+    }
+    on_accept = {
+        custom_tooltip = wg_rhodes_uzurpers_accept
+        hidden_effect = {
+            add_resource = { influence = 100 }
+            from = { add_modifier = { modifier = humiliated days = 3600 } }
+        }
+    }
+    ai_weight = { weight = 1 }
+}
