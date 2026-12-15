@@ -2,24 +2,27 @@ namespace = rhodes_contact
 
 # Событие 1: Завершение самого первого контакта в новой вселенной
 country_event = {
-	id = rhodes_contact.1
-	title = "rhodes_contact.1.name"
-	desc = {
-		trigger = {
-			from = { is_homicidal = no }
-		}
-		text = "rhodes_contact.1.desc.friendly"
-	}
-	desc = {
-		trigger = {
-			from = { is_homicidal = yes }
-		}
-		text = "rhodes_contact.1.desc.hostile"
-	}
-	picture = GFX_evt_alien_city
-	show_sound = event_radio_chatter
+    id = rhodes_contact.1
+    title = "rhodes_contact.1.name"
 
-	is_triggered_only = yes
+    desc = {
+        trigger = {
+            from = { is_homicidal = no }
+        }
+        text = "rhodes_contact.1.desc.friendly"
+    }
+
+    desc = {
+        trigger = {
+            from = { is_homicidal = yes }
+        }
+        text = "rhodes_contact.1.desc.hostile"
+    }
+
+    picture = GFX_evt_alien_city
+    show_sound = event_radio_chatter
+
+    is_triggered_only = yes
 
     trigger = {
         has_origin = origin_rhodes_exodus
@@ -36,56 +39,81 @@ country_event = {
         }
     }
 
-	immediate = {
-		set_country_flag = rhodes_first_contact_done
-		end_event_chain = "rhodes_first_contact_chain"
-	}
+    immediate = {
+        set_country_flag = rhodes_first_contact_done
+        end_event_chain = "rhodes_first_contact_chain"
+    }
 
-	# Вариант А: Встречена обычная (не-геноцидная) цивилизация
-	option = {
-		name = "rhodes_contact.1.a"
-		trigger = {
-			from = { is_homicidal = no }
-		}
-		add_modifier = {
-			modifier = rhodes_not_alone_friendly
-			days = -1
-		}
-		every_country = {
-			limit = {
-				is_country_type = default
-				is_homicidal = no
-				NOT = { is_same_value = root }
-			}
-			add_opinion_modifier = {
-				who = root
-				modifier = opinion_rhodes_friendly_first_contact
-			}
-		}
-	}
+    # Дружественный первый контакт
+    option = {
+        name = "rhodes_contact.1.a"
 
-	# Вариант Б: Встречены экстерминаторы / рой / поборники чистоты
-	option = {
-		name = "rhodes_contact.1.b"
-		trigger = {
-			from = { is_homicidal = yes }
-		}
-		set_country_flag = rhodes_traumatized_by_contact
-		add_modifier = {
-			modifier = rhodes_not_alone_hostile
-			days = -1
-		}
-		every_country = {
-			limit = {
-				is_country_type = default
-				NOT = { is_same_value = root }
-			}
-			add_opinion_modifier = {
-				who = root
-				modifier = opinion_rhodes_hostile_first_contact
-			}
-		}
-	}
+        trigger = {
+            from = { is_homicidal = no }
+        }
+
+        add_modifier = {
+            modifier = rhodes_not_alone_friendly
+            days = -1
+        }
+
+        every_country = {
+            limit = {
+                OR = {
+                    is_country_type = default
+                    is_nomadic = yes
+                }
+
+                is_homicidal = no
+                has_communications = root
+
+                NOT = {
+                    is_same_value = root
+                }
+            }
+
+            add_opinion_modifier = {
+                who = root
+                modifier = opinion_rhodes_friendly_first_contact
+            }
+        }
+    }
+
+    # Враждебный первый контакт
+    option = {
+        name = "rhodes_contact.1.b"
+
+        trigger = {
+            from = { is_homicidal = yes }
+        }
+
+        set_country_flag = rhodes_traumatized_by_contact
+
+        add_modifier = {
+            modifier = rhodes_not_alone_hostile
+            days = -1
+        }
+
+        every_country = {
+            limit = {
+                OR = {
+                    is_country_type = default
+                    is_nomadic = yes
+                }
+
+                has_communications = root
+
+                NOT = {
+                    is_same_value = root
+                }
+            }
+
+            add_opinion_modifier = {
+                who = root
+                modifier = opinion_rhodes_hostile_first_contact
+            }
+        }
+    }
 }
 
 # Событие 3: Проверка условий для открытия проекта «За пределами страха» (если был враждебный первый контакт)
