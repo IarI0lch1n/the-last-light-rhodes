@@ -1,0 +1,70 @@
+spriteTypes = {
+    spriteType = {
+        name = "GFX_ap_rhodes_new_home"
+        texturefile = "gfx/interface/icons/ascension_perks/ap_defender_of_the_galaxy.dds"
+        alwaystransparent = yes
+    }
+
+    spriteType = {
+        name = "GFX_crisis_rhodes_level_1_btn"
+        texturefile = "gfx/interface/icons/crisis/Defenders_Lvl1_btn.dds"
+    }
+
+    spriteType = {
+        name = "GFX_crisis_rhodes_level_2_btn"
+        texturefile = "gfx/interface/icons/crisis/Defenders_Lvl2_btn.dds"
+    }
+
+    spriteType = {
+        name = "GFX_crisis_rhodes_level_3_btn"
+        texturefile = "gfx/interface/icons/crisis/Defenders_Lvl3_btn.dds"
+    }
+
+    spriteType = {
+        name = "GFX_crisis_rhodes_level_4_btn"
+        texturefile = "gfx/interface/icons/crisis/Defenders_Lvl4_btn.dds"
+    }
+
+    spriteType = {
+        name = "GFX_crisis_rhodes_level_5_btn"
+        texturefile = "gfx/interface/icons/crisis/Defenders_Lvl5_btn.dds"
+    }
+
+    progressbarType = {
+        name = "GFX_rhodes_new_home_path_progressbar"
+        color = { 1.0 1.0 1.0 }
+        colorTwo = { 1.0 1.0 1.0 }
+        textureFile1 = "gfx/interface/crisis/defender_crisis_progress_bar.dds"
+        textureFile2 = "gfx/interface/crisis/Crisis_progressBar_BG.dds"
+        size = { x = 10 y = 432 }
+        effectFile = "gfx/FX/progress.shader"
+        horizontal = no
+        flipdirection = yes
+    }
+
+    spriteType = {
+        name = "GFX_rhodes_new_home_path_level_boxes"
+        texturefile = "gfx/interface/crisis/Defender_LevelBoxes.dds"
+        noOfFrames = 2
+    }
+
+    spriteType = {
+        name = "GFX_rhodes_new_home_path_title_box"
+        texturefile = "gfx/interface/crisis/Defender_Crisis_Title2.dds"
+    }
+
+    spriteType = {
+        name = "GFX_rhodes_new_home_path_levels_frame"
+        texturefile = "gfx/interface/crisis/Defender_Levels_frame.dds"
+    }
+
+    spriteType = {
+        name = "GFX_rhodes_new_home_path_bg"
+        texturefile = "gfx/interface/crisis/Defender_crisisBG.dds"
+    }
+
+    spriteType = {
+        name = "GFX_crisis_icon_rhodes_legacy"
+        texturefile = "gfx/interface/icons/crisis/defenders_icon_integrity.dds"
+    }
+}

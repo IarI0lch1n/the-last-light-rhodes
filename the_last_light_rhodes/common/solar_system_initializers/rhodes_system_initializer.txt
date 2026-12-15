@@ -1,7 +1,7 @@
 rhodes_home_system_initializer = {
 	name = "NAME_Rhodes_New_Dawn"
 	class = "sc_g"
-	usage = custom_empire
+	usage = origin
 	flags = { empire_home_system rhodes_home_system }
 
 	init_effect = {

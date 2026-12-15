@@ -37,10 +37,8 @@ rhodes_united_front = {
 
 	origin = "origin_rhodes_exodus"
 
-	planet_name = "NAME_Rhodes_Vanguard"
-	planet_class = "pc_habitat"
-	system_name = "NAME_Rhodes_New_Dawn"
-	initializer = "rhodes_home_system_initializer"
+    planet_name = "NAME_Rhodes_Vanguard"
+    system_name = "NAME_Rhodes_New_Dawn"
 
 	graphical_culture = "humanoid_01"
 	city_graphical_culture = "humanoid_01"
