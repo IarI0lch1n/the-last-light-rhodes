@@ -16,18 +16,25 @@ country_event = {
 		}
 		text = "rhodes_contact.1.desc.hostile"
 	}
-	picture = GFX_evt_first_contact
+	picture = GFX_evt_alien_city
 	show_sound = event_radio_chatter
 
 	is_triggered_only = yes
 
-	trigger = {
-		has_origin = origin_rhodes_exodus
-		NOT = { has_country_flag = rhodes_first_contact_done }
-		from = {
-			is_country_type = default
-		}
-	}
+    trigger = {
+        has_origin = origin_rhodes_exodus
+
+        NOT = {
+            has_country_flag = rhodes_first_contact_done
+        }
+
+        from = {
+            OR = {
+                is_country_type = default
+                is_nomadic = yes
+            }
+        }
+    }
 
 	immediate = {
 		set_country_flag = rhodes_first_contact_done
@@ -87,8 +94,7 @@ country_event = {
 	title = "rhodes_contact.3.name"
 	desc = "rhodes_contact.3.desc"
 	picture = GFX_evt_diplomatic_visit
-	show_sound = event_incoming_transmission
-
+	
 	is_triggered_only = yes
 
 	trigger = {
@@ -98,14 +104,22 @@ country_event = {
 		NOT = { has_country_flag = rhodes_fear_project_unlocked }
 		# Установлен контакт минимум с 2 не-геноцидными империями
 		count_country = {
-			limit = {
-				is_country_type = default
-				is_homicidal = no
-				has_communications = root
-				NOT = { is_same_value = root }
-			}
-			count >= 2
-		}
+            limit = {
+                OR = {
+                    is_country_type = default
+                    is_nomadic = yes
+                }
+
+                is_homicidal = no
+                has_communications = root
+
+                NOT = {
+                    is_same_value = root
+                }
+            }
+
+            count >= 2
+        }
 	}
 
 	immediate = {

@@ -5,7 +5,7 @@ country_event = {
 	id = rhodes_start.1
 	title = "rhodes_start.1.name"
 	desc = "rhodes_start.1.desc"
-	picture = GFX_evt_astral_rift_1
+	picture = GFX_evt_astral_rift
 	show_sound = event_mystic_reveal
 
 	is_triggered_only = yes

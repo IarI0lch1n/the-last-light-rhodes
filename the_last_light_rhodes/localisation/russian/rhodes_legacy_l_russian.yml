@@ -2,13 +2,13 @@
  rhodes_legacy:0 "Наследие Ковчега"
  rhodes_legacy_name:0 "Наследие: "
  rhodes_legacy_desc:0 "Мера наших достижений на пути к созданию нового дома для народов Ковчега."
- rhodes_legacy_value:0 "£rhodes_legacy£ $VAL|0$"
+ rhodes_legacy_value:0 "£unity£ $VAL|0$"
  rhodes_legacy_gaining:0 "Выполняйте задания амбиции, чтобы накапливать £rhodes_legacy£ Наследие Ковчега."
  rhodes_legacy_current_value:0 "Текущее значение: $VALUE|0$"
 
  rhodes_legacy_crisis_objective:0 "Задания амбиции"
  rhodes_legacy_crisis_objective_gained:0 "Получено наследия"
- rhodes_legacy_crisis_objective_reward:0 "НАГРАДА"
+ rhodes_legacy_crisis_objective_reward:0 "$REWARD$"
  rhodes_legacy_crisis_objective_progress:0 "За выполнение этого задания получено £rhodes_legacy£ $AMOUNT$."
 
  rhodes_legacy_crisis_level_locked:0 "Для открытия этого уровня необходимо:\n"

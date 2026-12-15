@@ -17,6 +17,7 @@ crisis_rhodes_level_2 = {
 	required_crisis_currency = 2000
 	perks = {
 		menp_rhodes_crisis_defense
+		menp_rhodes_space_threat_defense
 		menp_rhodes_player_crisis_defense
 		menp_rhodes_science
 	}
