@@ -123,16 +123,30 @@ country_event = {
 			set_country_flag = rhodes_ringworld_option_granted
 			add_research_option = tech_ring_world
 		}
+		
 		if = {
-			limit = { has_country_flag = rhodes_stellar_stabilization_researched }
+			limit = {
+				has_country_flag = rhodes_stellar_stabilization_researched
+			}
+
 			every_owned_planet = {
 				limit = {
 					is_colony = yes
-					solar_system = { has_star_flag = rhodes_stabilized_star }
+
+					solar_system = {
+						has_star_flag = rhodes_stabilized_star
+					}
 				}
-				add_modifier = { modifier = rhodes_stabilized_star_modifier days = 35 }
+
+				remove_modifier = rhodes_stabilized_star_modifier
+
+				add_modifier = {
+					modifier = rhodes_stabilized_star_modifier
+					days = -1
+				}
 			}
 		}
+
 		if = {
 			limit = {
 				has_country_flag = rhodes_new_home_level_4
