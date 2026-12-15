@@ -14,5 +14,18 @@ on_post_communications_established = {
 on_monthly_pulse_country = {
     events = {
         rhodes_contact.3
+        rhodes_legacy.100
+    }
+}
+
+on_tech_increased = {
+    events = {
+        rhodes_legacy.1
+    }
+}
+
+on_terraforming_complete = {
+    events = {
+        rhodes_legacy.2
     }
 }

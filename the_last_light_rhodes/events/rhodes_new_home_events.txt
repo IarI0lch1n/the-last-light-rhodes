@@ -71,36 +71,22 @@ country_event = {
 
 # Annual objectives. Independent of vanilla defender events.
 country_event = {
-	id = rhodes_new_home.100
-	hide_window = yes
-	is_triggered_only = yes
-	trigger = {
-		has_ascension_perk = ap_rhodes_new_home
-		has_country_flag = rhodes_new_home_level_1
-	}
-	immediate = {
-		if = {
-			limit = { NOT = { has_country_flag = rhodes_new_home_level_5 } }
-			complete_crisis_objective = crisobj_rhodes_survival
-			every_owned_planet = {
-				limit = { is_colony = yes }
-				root = { complete_crisis_objective = crisobj_rhodes_colonies }
-			}
-			if = {
-				limit = { rhodes_has_diplomatic_status = yes }
-				complete_crisis_objective = crisobj_rhodes_cooperation
-			}
-			if = {
-				limit = {
-					rhodes_ark_completed = yes
-					NOT = { has_country_flag = rhodes_ark_objective_awarded }
-				}
-				set_country_flag = rhodes_ark_objective_awarded
-				complete_crisis_objective = crisobj_rhodes_ark
-			}
-			country_event = { id = rhodes_new_home.100 days = 360 }
-		}
-	}
+    id = rhodes_new_home.100
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        rhodes_can_gain_legacy = yes
+    }
+
+    immediate = {
+        complete_crisis_objective = crisobj_rhodes_survival
+
+        country_event = {
+            id = rhodes_new_home.100
+            days = 360
+        }
+    }
 }
 
 # Monthly maintenance: temporary benefits expire naturally after membership/ownership changes.
@@ -123,7 +109,7 @@ country_event = {
 			set_country_flag = rhodes_ringworld_option_granted
 			add_research_option = tech_ring_world
 		}
-		
+
 		if = {
 			limit = {
 				has_country_flag = rhodes_stellar_stabilization_researched

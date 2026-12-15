@@ -12,7 +12,22 @@ rhodes_new_home_path = {
     objectives = {
         crisobj_rhodes_survival
         crisobj_rhodes_colonies
-        crisobj_rhodes_cooperation
+        crisobj_rhodes_ring_colony
+
+        crisobj_rhodes_technology
+        crisobj_rhodes_mega_engineering
+        crisobj_rhodes_contact
+        crisobj_rhodes_research_pact
+
+        crisobj_rhodes_terraforming
+        crisobj_rhodes_stabilized_star
+        crisobj_rhodes_ring_frame
+        crisobj_rhodes_ring_section
         crisobj_rhodes_ark
+
+        crisobj_rhodes_community
+        crisobj_rhodes_federation
+        crisobj_rhodes_custodian
+        crisobj_rhodes_emperor
     }
 }

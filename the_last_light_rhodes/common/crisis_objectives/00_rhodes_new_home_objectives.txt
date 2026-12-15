@@ -1,18 +1,88 @@
+# EVOLUTION
+
 crisobj_rhodes_survival = {
     reward = { base = 50 }
     recurring = yes
 }
 
 crisobj_rhodes_colonies = {
-    reward = { base = 0 }
+    reward = { base = 300 }
     recurring = yes
 }
 
-crisobj_rhodes_cooperation = {
+crisobj_rhodes_ring_colony = {
+    reward = { base = 750 }
+    recurring = yes
+}
+
+# HORIZON
+
+crisobj_rhodes_technology = {
+    reward = { base = 25 }
+    recurring = yes
+}
+
+crisobj_rhodes_mega_engineering = {
+    reward = { base = 1000 }
+}
+
+crisobj_rhodes_contact = {
+    reward = { base = 100 }
+    recurring = yes
+}
+
+crisobj_rhodes_research_pact = {
+    reward = { base = 200 }
+    recurring = yes
+}
+
+# RENAISSANCE
+
+crisobj_rhodes_terraforming = {
     reward = { base = 250 }
+    recurring = yes
+}
+
+crisobj_rhodes_stabilized_star = {
+    reward = { base = 300 }
+    recurring = yes
+}
+
+crisobj_rhodes_ring_frame = {
+    reward = { base = 2000 }
+}
+
+crisobj_rhodes_ring_section = {
+    reward = { base = 1000 }
     recurring = yes
 }
 
 crisobj_rhodes_ark = {
     reward = { base = 5000 }
+}
+
+# GOVERNMENT
+
+crisobj_rhodes_community = {
+    reward = { base = 500 }
+}
+
+crisobj_rhodes_federation = {
+    reward = { base = 1500 }
+}
+
+crisobj_rhodes_custodian = {
+    reward = { base = 3000 }
+}
+
+crisobj_rhodes_emperor = {
+    reward = { base = 4000 }
+}
+
+# LEGACY OBJECTIVE
+# Retained for compatibility with older saves.
+
+crisobj_rhodes_cooperation = {
+    reward = { base = 250 }
+    recurring = yes
 }

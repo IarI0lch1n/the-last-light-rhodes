@@ -1,0 +1,351 @@
+namespace = rhodes_legacy
+
+# ==================================================
+# TECHNOLOGY RESEARCH
+# ==================================================
+
+country_event = {
+    id = rhodes_legacy.1
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        rhodes_can_gain_legacy = yes
+    }
+
+    immediate = {
+        complete_crisis_objective = crisobj_rhodes_technology
+
+        if = {
+            limit = {
+                last_increased_tech = tech_mega_engineering
+                NOT = {
+                    has_country_flag = rhodes_legacy_mega_engineering
+                }
+            }
+
+            set_country_flag = rhodes_legacy_mega_engineering
+
+            complete_crisis_objective = crisobj_rhodes_mega_engineering
+        }
+    }
+}
+
+# ==================================================
+# TERRAFORMING
+# ==================================================
+
+planet_event = {
+    id = rhodes_legacy.2
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        from = {
+            rhodes_can_gain_legacy = yes
+        }
+
+        NOT = {
+            has_planet_flag = rhodes_legacy_terraforming@from
+        }
+    }
+
+    immediate = {
+        set_planet_flag = rhodes_legacy_terraforming@from
+
+        from = {
+            complete_crisis_objective = crisobj_rhodes_terraforming
+        }
+    }
+}
+
+# ==================================================
+# MONTHLY OBJECTIVE CHECK
+# ==================================================
+
+country_event = {
+    id = rhodes_legacy.100
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        rhodes_can_gain_legacy = yes
+    }
+
+    immediate = {
+
+        # ------------------------------------------
+        # INITIALIZATION
+        # Starting capital is not a new colony.
+        # ------------------------------------------
+
+        if = {
+            limit = {
+                NOT = {
+                    has_country_flag = rhodes_legacy_initialized
+                }
+            }
+
+            set_country_flag = rhodes_legacy_initialized
+
+            capital_scope = {
+                set_carrier_flag = rhodes_legacy_colony@root
+            }
+        }
+
+        # ------------------------------------------
+        # COLONIZATION
+        # ------------------------------------------
+
+        every_owned_planet = {
+            limit = {
+                is_colony = yes
+                original_owner = yes
+
+                NOT = {
+                    has_carrier_flag = rhodes_legacy_colony@root
+                }
+            }
+
+            set_carrier_flag = rhodes_legacy_colony@root
+
+            root = {
+                complete_crisis_objective = crisobj_rhodes_colonies
+            }
+
+            # Additional reward for Ark-2 colonies.
+
+            if = {
+                limit = {
+                    is_planet_class = pc_ringworld_habitable
+
+                    solar_system = {
+                        has_star_flag = rhodes_home_system
+                    }
+                }
+
+                root = {
+                    complete_crisis_objective = crisobj_rhodes_ring_colony
+                }
+            }
+        }
+
+        # ------------------------------------------
+        # MEGA-ENGINEERING
+        # Also handles technology researched
+        # before selecting the ambition.
+        # ------------------------------------------
+
+        if = {
+            limit = {
+                has_technology = tech_mega_engineering
+
+                NOT = {
+                    has_country_flag = rhodes_legacy_mega_engineering
+                }
+            }
+
+            set_country_flag = rhodes_legacy_mega_engineering
+
+            complete_crisis_objective = crisobj_rhodes_mega_engineering
+        }
+
+        # ------------------------------------------
+        # CONTACTS AND RESEARCH AGREEMENTS
+        # ------------------------------------------
+
+        every_country = {
+            limit = {
+                NOT = {
+                    is_same_value = root
+                }
+
+                OR = {
+                    is_country_type = default
+                    is_nomadic = yes
+                }
+
+                has_communications = root
+            }
+
+            # One reward per contacted empire.
+
+            if = {
+                limit = {
+                    NOT = {
+                        has_country_flag = rhodes_legacy_contact@root
+                    }
+                }
+
+                set_country_flag = rhodes_legacy_contact@root
+
+                root = {
+                    complete_crisis_objective = crisobj_rhodes_contact
+                }
+            }
+
+            # One research agreement reward
+            # per diplomatic partner.
+
+            if = {
+                limit = {
+                    has_research_agreement = root
+
+                    NOT = {
+                        has_country_flag = rhodes_legacy_research_pact@root
+                    }
+                }
+
+                set_country_flag = rhodes_legacy_research_pact@root
+
+                root = {
+                    complete_crisis_objective = crisobj_rhodes_research_pact
+                }
+            }
+        }
+
+        # ------------------------------------------
+        # GALACTIC COMMUNITY
+        # ------------------------------------------
+
+        if = {
+            limit = {
+                is_galactic_community_member = yes
+
+                NOT = {
+                    has_country_flag = rhodes_legacy_community
+                }
+            }
+
+            set_country_flag = rhodes_legacy_community
+
+            complete_crisis_objective = crisobj_rhodes_community
+        }
+
+        # ------------------------------------------
+        # FEDERATION
+        # ------------------------------------------
+
+        if = {
+            limit = {
+                has_federation = yes
+
+                NOT = {
+                    has_country_flag = rhodes_legacy_federation
+                }
+            }
+
+            set_country_flag = rhodes_legacy_federation
+
+            complete_crisis_objective = crisobj_rhodes_federation
+        }
+
+        # ------------------------------------------
+        # GALACTIC CUSTODIAN
+        # ------------------------------------------
+
+        if = {
+            limit = {
+                is_galactic_custodian = yes
+
+                NOT = {
+                    has_country_flag = rhodes_legacy_custodian
+                }
+            }
+
+            set_country_flag = rhodes_legacy_custodian
+
+            complete_crisis_objective = crisobj_rhodes_custodian
+        }
+
+        # ------------------------------------------
+        # GALACTIC EMPEROR
+        # ------------------------------------------
+
+        if = {
+            limit = {
+                is_galactic_emperor = yes
+
+                NOT = {
+                    has_country_flag = rhodes_legacy_emperor
+                }
+            }
+
+            set_country_flag = rhodes_legacy_emperor
+
+            complete_crisis_objective = crisobj_rhodes_emperor
+        }
+
+        # ------------------------------------------
+        # ARK-2: COMPLETED FRAME
+        # ------------------------------------------
+
+        if = {
+            limit = {
+                NOT = {
+                    has_country_flag = rhodes_legacy_ring_frame
+                }
+
+                any_system_within_border = {
+                    has_star_flag = rhodes_home_system
+
+                    OR = {
+                        has_megastructure = ring_world_2
+
+                        any_system_planet = {
+                            is_planet_class = pc_ringworld_habitable
+                        }
+                    }
+                }
+            }
+
+            set_country_flag = rhodes_legacy_ring_frame
+
+            complete_crisis_objective = crisobj_rhodes_ring_frame
+        }
+
+        # ------------------------------------------
+        # ARK-2: HABITABLE SECTIONS
+        # ------------------------------------------
+
+        every_system_within_border = {
+            limit = {
+                has_star_flag = rhodes_home_system
+            }
+
+            every_system_planet = {
+                limit = {
+                    is_planet_class = pc_ringworld_habitable
+
+                    NOT = {
+                        has_planet_flag = rhodes_legacy_ring_section@root
+                    }
+                }
+
+                set_planet_flag = rhodes_legacy_ring_section@root
+
+                root = {
+                    complete_crisis_objective = crisobj_rhodes_ring_section
+                }
+            }
+        }
+
+        # ------------------------------------------
+        # ARK-2: FULL COMPLETION
+        # ------------------------------------------
+
+        if = {
+            limit = {
+                rhodes_ark_completed = yes
+
+                NOT = {
+                    has_country_flag = rhodes_ark_objective_awarded
+                }
+            }
+
+            set_country_flag = rhodes_ark_objective_awarded
+
+            complete_crisis_objective = crisobj_rhodes_ark
+        }
+    }
+}

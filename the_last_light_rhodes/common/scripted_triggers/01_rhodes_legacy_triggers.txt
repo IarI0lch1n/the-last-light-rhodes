@@ -1,0 +1,9 @@
+rhodes_can_gain_legacy = {
+    has_origin = origin_rhodes_exodus
+    has_ascension_perk = ap_rhodes_new_home
+    has_country_flag = rhodes_new_home_level_1
+
+    NOT = {
+        has_country_flag = rhodes_new_home_level_5
+    }
+}
