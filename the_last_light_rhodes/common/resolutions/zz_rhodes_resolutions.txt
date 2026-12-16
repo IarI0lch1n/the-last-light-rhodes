@@ -115,23 +115,30 @@ resolution_rhodes_never_again = {
     }
 
     target = no
-
-    modifier = {
-        damage_vs_player_crisis_mult = 0.25
-    }
+    fire_and_forget = yes
 
     effect = {
         custom_tooltip = rhodes_never_again_effect_tt
 
         hidden_effect = {
-            random_playable_country = {
+            if = {
                 limit = {
-                    rhodes_can_be_declared_crisis = yes
+                    NOT = {
+                        has_global_flag = rhodes_never_again_passed
+                    }
                 }
 
-                country_event = {
-                    id = rhodes_security.1
-                    days = 1
+                set_global_flag = rhodes_never_again_passed
+
+                random_playable_country = {
+                    limit = {
+                        rhodes_can_be_declared_crisis = yes
+                    }
+
+                    country_event = {
+                        id = rhodes_security.1
+                        days = 1
+                    }
                 }
             }
         }
@@ -147,6 +154,10 @@ resolution_rhodes_never_again = {
 
         has_country_flag = rhodes_new_home_level_4
 
+        NOT = {
+            has_global_flag = rhodes_never_again_passed
+        }
+
         OR = {
             is_galactic_custodian = yes
             is_galactic_emperor = yes
@@ -154,12 +165,15 @@ resolution_rhodes_never_again = {
     }
 
     allow = {
-        custom_tooltip = {
-            fail_text = resolution_already_active
+        NOT = {
+            has_global_flag = rhodes_never_again_passed
+        }
 
-            NOT = {
-                is_active_resolution =
-                    resolution_rhodes_never_again
+        custom_tooltip = {
+            fail_text = rhodes_never_again_no_targets
+
+            any_playable_country = {
+                rhodes_can_be_declared_crisis = yes
             }
         }
     }

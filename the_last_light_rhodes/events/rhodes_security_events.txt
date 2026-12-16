@@ -9,7 +9,11 @@ country_event = {
     is_triggered_only = yes
 
     trigger = {
-        is_active_resolution = resolution_rhodes_never_again
+        has_global_flag = rhodes_never_again_passed
+
+        NOT = {
+            has_global_flag = rhodes_never_again_war_started
+        }
 
         rhodes_can_be_declared_crisis = yes
 
@@ -189,6 +193,12 @@ country_event = {
                 }
 
                 rhodes_fallen_empire_intervention = yes
+
+                event_target:crisis_war = {
+                    set_name = "rhodes_anti_genocide_war_name"
+                }
+
+                set_global_flag = rhodes_never_again_war_started
             }
         }
     }
