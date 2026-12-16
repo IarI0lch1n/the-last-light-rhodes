@@ -1,0 +1,95 @@
+rhodes_fallen_empire_intervention = {
+
+    every_country = {
+        limit = {
+            is_country_type = fallen_empire
+            is_ai = yes
+            is_at_war = no
+
+            NOT = {
+                is_at_war_with = event_target:new_crisis
+            }
+        }
+
+        # Ксенофилы — защитники разумной жизни.
+
+        if = {
+            limit = {
+                has_ethic = ethic_fanatic_xenophile
+            }
+
+            random = {
+                chance = 60
+
+                join_war_on_side = {
+                    war = event_target:crisis_war
+                    side = attackers
+                }
+            }
+        }
+
+        # Материалисты.
+
+        else_if = {
+            limit = {
+                has_ethic = ethic_fanatic_materialist
+            }
+
+            random = {
+                chance = 30
+
+                join_war_on_side = {
+                    war = event_target:crisis_war
+                    side = attackers
+                }
+            }
+        }
+
+        # Спиритуалисты.
+
+        else_if = {
+            limit = {
+                has_ethic = ethic_fanatic_spiritualist
+            }
+
+            random = {
+                chance = 20
+
+                join_war_on_side = {
+                    war = event_target:crisis_war
+                    side = attackers
+                }
+            }
+        }
+
+        # Ксенофобы.
+
+        else_if = {
+            limit = {
+                has_ethic = ethic_fanatic_xenophobe
+            }
+
+            random = {
+                chance = 10
+
+                join_war_on_side = {
+                    war = event_target:crisis_war
+                    side = attackers
+                }
+            }
+        }
+
+        # Древние смотрители и другие угасшие империи.
+
+        else = {
+            random = {
+                chance = 35
+
+                join_war_on_side = {
+                    war = event_target:crisis_war
+                    side = attackers
+                }
+            }
+        }
+    }
+}

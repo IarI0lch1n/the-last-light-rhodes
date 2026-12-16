@@ -1,0 +1,163 @@
+namespace = rhodes_security
+
+# Объявление геноцидного государства кризисом.
+# ROOT — государство, которое объявляется кризисом.
+
+country_event = {
+    id = rhodes_security.1
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        is_active_resolution = resolution_rhodes_never_again
+
+        rhodes_can_be_declared_crisis = yes
+
+        any_playable_country = {
+            is_galactic_community_member = yes
+            is_homicidal = no
+        }
+    }
+
+    immediate = {
+        save_event_target_as = new_crisis
+
+        # Определяем руководителя военной коалиции.
+
+        if = {
+            limit = {
+                has_galactic_custodian = yes
+            }
+
+            galactic_custodian = {
+                save_event_target_as = community_war_leader
+            }
+        }
+        else_if = {
+            limit = {
+                has_galactic_emperor = yes
+            }
+
+            galactic_emperor = {
+                save_event_target_as = community_war_leader
+            }
+        }
+        else = {
+            random_playable_country = {
+                limit = {
+                    is_galactic_community_member = yes
+                    is_homicidal = no
+
+                    NOT = {
+                        is_same_value = ROOT
+                    }
+                }
+
+                weights = {
+                    base = 1
+
+                    modifier = {
+                        add = 10000
+                        galactic_community_rank = 1
+                    }
+
+                    modifier = {
+                        add = 1000
+                        galactic_community_rank = 2
+                    }
+
+                    modifier = {
+                        add = 100
+                        galactic_community_rank = 3
+                    }
+                }
+
+                save_event_target_as = community_war_leader
+            }
+        }
+
+        if = {
+            limit = {
+                exists = event_target:community_war_leader
+
+                event_target:community_war_leader = {
+                    is_homicidal = no
+                }
+            }
+
+            # Исключение из Галактического сообщества.
+
+            if = {
+                limit = {
+                    is_galactic_community_member = yes
+                }
+
+                remove_from_galactic_community = yes
+            }
+
+            if = {
+                limit = {
+                    is_galactic_council_established = yes
+                    is_part_of_galactic_council = yes
+                }
+
+                remove_from_galactic_council = yes
+            }
+
+            # Исключение подчинённых государств.
+            # Аналогично ванильной резолюции.
+
+            every_subject = {
+                if = {
+                    limit = {
+                        is_galactic_community_member = yes
+                    }
+
+                    remove_from_galactic_community = yes
+                }
+
+                if = {
+                    limit = {
+                        is_galactic_council_established = yes
+                        is_part_of_galactic_council = yes
+                    }
+
+                    remove_from_galactic_council = yes
+                }
+            }
+
+            # Исключаем конфликт внутри федерации лидера.
+
+            if = {
+                limit = {
+                    is_in_federation_with =
+                        event_target:community_war_leader
+                }
+
+                leave_alliance = {
+                    override_requirements = yes
+                }
+            }
+
+            # Ванильный флаг объявленного кризиса.
+
+            set_country_flag = declared_crisis
+            set_country_flag = rhodes_declared_genocidal_crisis
+
+            # Запускаем стандартную кризисную войну.
+
+            declare_crisis_war_effect = yes
+
+            # Проверяем возможность вмешательства
+            # угасших империй.
+
+            if = {
+                limit = {
+                    exists = event_target:crisis_war
+                }
+
+                rhodes_fallen_empire_intervention = yes
+            }
+        }
+    }
+}

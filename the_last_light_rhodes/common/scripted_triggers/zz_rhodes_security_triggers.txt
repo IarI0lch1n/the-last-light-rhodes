@@ -1,0 +1,15 @@
+rhodes_is_genocidal_empire = {
+    is_country_type = default
+    is_homicidal = yes
+}
+
+rhodes_can_be_declared_crisis = {
+    rhodes_is_genocidal_empire = yes
+
+    NOT = {
+        has_country_flag = declared_crisis
+    }
+
+    is_galactic_emperor = no
+    is_galactic_custodian = no
+}

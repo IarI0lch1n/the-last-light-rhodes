@@ -105,24 +105,66 @@ resolution_rhodes_industry = {
 
 resolution_rhodes_never_again = {
     icon = "GFX_resolution_united_front"
-    resources = { category = resolutions cost = { influence = 200 } }
+
+    resources = {
+        category = resolutions
+
+        cost = {
+            influence = 200
+        }
+    }
+
     target = no
+
     modifier = {
         damage_vs_player_crisis_mult = 0.25
     }
-    effect = { }
-    fail_effects = { }
+
+    effect = {
+        custom_tooltip = rhodes_never_again_effect_tt
+
+        hidden_effect = {
+            every_playable_country = {
+                limit = {
+                    rhodes_can_be_declared_crisis = yes
+                }
+
+                country_event = {
+                    id = rhodes_security.1
+                    days = 1
+                }
+            }
+        }
+    }
+
+    fail_effects = {
+    }
+
     potential = {
         has_nemesis_or_control_fragment = yes
+
         has_origin = origin_rhodes_exodus
+
         has_country_flag = rhodes_new_home_level_4
-        OR = { is_galactic_custodian = yes is_galactic_emperor = yes }
+
+        OR = {
+            is_galactic_custodian = yes
+            is_galactic_emperor = yes
+        }
     }
+
     allow = {
         custom_tooltip = {
             fail_text = resolution_already_active
-            NOT = { is_active_resolution = resolution_rhodes_never_again }
+
+            NOT = {
+                is_active_resolution =
+                    resolution_rhodes_never_again
+            }
         }
     }
-    ai_weight = { base = 1 }
+
+    ai_weight = {
+        base = 1
+    }
 }
