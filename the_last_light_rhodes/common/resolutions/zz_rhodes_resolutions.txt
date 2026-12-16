@@ -124,7 +124,7 @@ resolution_rhodes_never_again = {
         custom_tooltip = rhodes_never_again_effect_tt
 
         hidden_effect = {
-            every_playable_country = {
+            random_playable_country = {
                 limit = {
                     rhodes_can_be_declared_crisis = yes
                 }

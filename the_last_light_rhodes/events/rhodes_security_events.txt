@@ -148,12 +148,44 @@ country_event = {
 
             declare_crisis_war_effect = yes
 
-            # Проверяем возможность вмешательства
-            # угасших империй.
-
             if = {
                 limit = {
                     exists = event_target:crisis_war
+                }
+
+                every_playable_country = {
+                    limit = {
+                        rhodes_can_be_declared_crisis = yes
+
+                        NOT = {
+                            is_same_value = ROOT
+                        }
+                    }
+
+                    if = {
+                        limit = {
+                            is_galactic_community_member = yes
+                        }
+
+                        remove_from_galactic_community = yes
+                    }
+
+                    if = {
+                        limit = {
+                            is_galactic_council_established = yes
+                            is_part_of_galactic_council = yes
+                        }
+
+                        remove_from_galactic_council = yes
+                    }
+
+                    set_country_flag = declared_crisis
+                    set_country_flag = rhodes_declared_genocidal_crisis
+
+                    join_war_on_side = {
+                        war = event_target:crisis_war
+                        side = defenders
+                    }
                 }
 
                 rhodes_fallen_empire_intervention = yes
