@@ -35,3 +35,9 @@
  resolution_rhodes_industry_desc:0 "Общее развитие производственной инфраструктуры."
  resolution_rhodes_never_again:0 "Никогда больше"
  resolution_rhodes_never_again_desc:0 "Совместное противодействие державам, вставшим на путь кризиса."
+
+ casus_belli_cb_rhodes_uzurpers:0 "Угомонить узурпаторов"
+ casus_belli_cb_rhodes_uzurpers_desc:0 "Могущество Вечного Ковчега вызывает опасения других держав."
+
+ war_goal_wg_rhodes_uzurpers:0 "Угомонить узурпаторов"
+ war_goal_wg_rhodes_uzurpers_desc:0 "Растущее могущество Родеса угрожает сложившемуся галактическому порядку. Необходимо заставить Ковчег признать поражение и умерить свои амбиции."
