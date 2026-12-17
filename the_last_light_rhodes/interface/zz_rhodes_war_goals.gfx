@@ -1,0 +1,15 @@
+spriteTypes = {
+
+    spriteType = {
+        name = "GFX_wg_rhodes_anti_genocide"
+        texturefile = "gfx/interface/icons/diplomacy/diplomacy_war.dds"
+        noOfFrames = 2
+    }
+
+    spriteType = {
+        name = "GFX_wg_rhodes_uzurpers"
+        texturefile = "gfx/interface/icons/diplomacy/diplomacy_war.dds"
+        noOfFrames = 2
+    }
+
+}
