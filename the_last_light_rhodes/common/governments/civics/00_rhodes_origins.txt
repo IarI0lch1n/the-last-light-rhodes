@@ -25,7 +25,7 @@ origin_rhodes_exodus = {
 	modifier = {
 		# Вклад Эволюции и Горизонта на старте
 		ship_hyperlane_range_add = 1
-		astral_rift_speed_mult = 0.25
+		country_astral_rift_speed_mult = 0.25
 	}
 
 	description = "origin_rhodes_exodus_effects"

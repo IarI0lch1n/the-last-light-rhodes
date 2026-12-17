@@ -43,22 +43,31 @@ crisis_rhodes_level_3 = {
 }
 
 crisis_rhodes_level_4 = {
-	allow = {
-		custom_tooltip = {
-			success_text = rhodes_diplomatic_status_ok_tt
-			fail_text = rhodes_diplomatic_status_required_tt
-			rhodes_has_diplomatic_status = yes
-		}
-	}
-	required_crisis_currency = 18000
-	perks = {
-		menp_rhodes_federation
-	}
-	on_unlock = {
-		hidden_effect = {
-			owner = { country_event = { id = rhodes_new_home.40 } }
-		}
-	}
+    allow = {
+        custom_tooltip = {
+            success_text = rhodes_diplomatic_status_ok_tt
+            fail_text = rhodes_diplomatic_status_required_tt
+
+            rhodes_has_diplomatic_status = yes
+        }
+    }
+
+    required_crisis_currency = 18000
+
+    perks = {
+        menp_rhodes_federation
+        menp_rhodes_anti_genocide
+    }
+
+    on_unlock = {
+        hidden_effect = {
+            owner = {
+                country_event = {
+                    id = rhodes_new_home.40
+                }
+            }
+        }
+    }
 }
 
 crisis_rhodes_level_5 = {

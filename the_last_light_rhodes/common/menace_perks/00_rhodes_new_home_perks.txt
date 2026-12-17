@@ -126,3 +126,11 @@ menp_rhodes_diplomacy = {
 	}
 	on_unlock = { custom_tooltip = rhodes_level_5_effects_tt }
 }
+
+menp_rhodes_anti_genocide = {
+    portrait = "GFX_crisis_icon_crisis_damage_2"
+
+    on_unlock = {
+        custom_tooltip = rhodes_anti_genocide_unlock_tt
+    }
+}

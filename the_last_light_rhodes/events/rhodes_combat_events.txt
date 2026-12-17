@@ -1,0 +1,105 @@
+namespace = rhodes_combat
+
+# Apply anti-genocide combat bonus
+country_event = {
+    id = rhodes_combat.1
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        OR = {
+            AND = {
+                has_origin = origin_rhodes_exodus
+                has_country_flag = rhodes_new_home_level_2
+
+                from = {
+                    rhodes_is_genocidal_empire = yes
+                }
+            }
+
+            AND = {
+                rhodes_is_genocidal_empire = yes
+
+                from = {
+                    has_origin = origin_rhodes_exodus
+                    has_country_flag = rhodes_new_home_level_2
+                }
+            }
+        }
+    }
+
+    immediate = {
+        if = {
+            limit = {
+                has_origin = origin_rhodes_exodus
+                has_country_flag = rhodes_new_home_level_2
+
+                from = {
+                    rhodes_is_genocidal_empire = yes
+                }
+            }
+
+            fromfrom = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_modifier = rhodes_anti_genocide_combat_modifier
+                        }
+                    }
+
+                    add_modifier = {
+                        modifier = rhodes_anti_genocide_combat_modifier
+                        days = -1
+                    }
+
+                    log = "RHODES COMBAT: Anti-genocide bonus applied to fleet 1"
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                rhodes_is_genocidal_empire = yes
+
+                from = {
+                    has_origin = origin_rhodes_exodus
+                    has_country_flag = rhodes_new_home_level_2
+                }
+            }
+
+            fromfromfrom = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_modifier = rhodes_anti_genocide_combat_modifier
+                        }
+                    }
+
+                    add_modifier = {
+                        modifier = rhodes_anti_genocide_combat_modifier
+                        days = -1
+                    }
+
+                    log = "RHODES COMBAT: Anti-genocide bonus applied to fleet 2"
+                }
+            }
+        }
+    }
+}
+
+# Remove bonus after combat
+fleet_event = {
+    id = rhodes_combat.2
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        has_modifier = rhodes_anti_genocide_combat_modifier
+    }
+
+    immediate = {
+        remove_modifier = rhodes_anti_genocide_combat_modifier
+
+        log = "RHODES COMBAT: Anti-genocide bonus removed"
+    }
+}

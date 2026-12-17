@@ -1,0 +1,3 @@
+rhodes_anti_genocide_combat_modifier = {
+    ship_weapon_damage = 0.25
+}

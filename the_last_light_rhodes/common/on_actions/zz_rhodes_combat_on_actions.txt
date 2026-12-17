@@ -1,0 +1,11 @@
+on_entering_battle = {
+    events = {
+        rhodes_combat.1
+    }
+}
+
+on_fleet_exit_battle = {
+    events = {
+        rhodes_combat.2
+    }
+}

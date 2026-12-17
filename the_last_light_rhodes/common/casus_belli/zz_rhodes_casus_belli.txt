@@ -15,3 +15,27 @@ cb_rhodes_uzurpers = {
         }
     }
 }
+
+cb_rhodes_anti_genocide = {
+    show_in_diplomacy = yes
+    show_notification = yes
+
+    potential = {
+        is_country_type = default
+    }
+
+    is_valid = {
+        has_origin = origin_rhodes_exodus
+        has_ascension_perk = ap_rhodes_new_home
+        has_country_flag = rhodes_new_home_level_4
+
+        has_communications = from
+
+        NOT = { is_same_value = from }
+        NOT = { is_in_federation_with = from }
+
+        from = {
+            rhodes_is_genocidal_empire = yes
+        }
+    }
+}

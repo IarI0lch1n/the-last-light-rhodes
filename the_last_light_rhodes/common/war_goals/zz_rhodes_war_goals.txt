@@ -31,3 +31,30 @@ wg_rhodes_uzurpers = {
     }
     ai_weight = { weight = 1 }
 }
+
+wg_rhodes_anti_genocide = {
+    casus_belli = cb_rhodes_anti_genocide
+
+    hide = no_cb
+    total_war = yes
+    cede_claims = no
+
+    surrender_acceptance = -1000
+
+    potential = {
+        always = yes
+    }
+
+    possible = {
+        has_origin = origin_rhodes_exodus
+        has_country_flag = rhodes_new_home_level_4
+
+        from = {
+            rhodes_is_genocidal_empire = yes
+        }
+    }
+
+    ai_weight = {
+        weight = 1
+    }
+}
