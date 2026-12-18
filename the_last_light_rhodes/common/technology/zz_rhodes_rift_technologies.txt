@@ -1,10 +1,10 @@
 tech_rhodes_quantum_targeting = {
-    area = physics
+    area = engineering
     cost = 40000
     tier = 5
 
     category = {
-        computing
+        industry
     }
 
     icon = tech_combat_computers_3

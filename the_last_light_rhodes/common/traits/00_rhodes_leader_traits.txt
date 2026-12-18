@@ -54,3 +54,45 @@ leader_trait_rhodes_freya = {
 		ship_anomaly_research_speed_mult = 0.20
 	}
 }
+
+leader_trait_rhodes_precursor = {
+    cost = 0
+
+    icon = "gfx/interface/icons/traits/leader_traits/leader_trait_erudite.dds"
+
+    initial = no
+    randomized = no
+    immortal_leaders = yes
+
+    modifier = {
+        leader_skill_levels = 2
+        leader_exp_gain = 0.50
+        leaders_upkeep_mult = -0.50
+    }
+
+    councilor_modifier = {
+        country_physics_tech_research_speed = 0.25
+        country_society_tech_research_speed = 0.25
+        country_engineering_tech_research_speed = 0.25
+        num_tech_alternatives_add = 2
+    }
+}
+
+leader_trait_rhodes_witness_of_the_end = {
+    cost = 0
+
+    icon = "gfx/interface/icons/traits/leader_traits/leader_trait_maniacal.dds"
+
+    initial = no
+    randomized = no
+
+    modifier = {
+        ship_anomaly_research_speed_mult = 0.50
+        ship_archaeological_site_excavation_speed_mult = 0.50
+        science_ship_survey_speed = 0.30
+    }
+
+    councilor_modifier = {
+        all_technology_research_speed = 0.15
+    }
+}

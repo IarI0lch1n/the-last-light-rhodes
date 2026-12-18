@@ -1,0 +1,47 @@
+rhodes_create_ray = {
+
+    if = {
+        limit = {
+            NOT = {
+                has_country_flag = rhodes_ray_recruited
+            }
+        }
+
+        create_species = {
+            name = "NAME_Rhodes_Precursor"
+            plural = "NAME_Rhodes_Precursors"
+            class = HUM
+            portrait = "human"
+
+            traits = {
+                trait = trait_organic
+                trait = trait_intelligent
+            }
+        }
+
+        create_leader = {
+            class = scientist
+            species = last_created_species
+            name = "NAME_Rhodes_Ray"
+
+            skill = 10
+            gender = male
+            set_age = 35
+            immortal = yes
+
+            traits = {
+                0 = leader_trait_rhodes_precursor
+                1 = leader_trait_rhodes_witness_of_the_end
+            }
+        }
+
+        last_created_leader = {
+            set_leader_flag = rhodes_ray
+            save_global_event_target_as = rhodes_ray_leader
+        }
+
+        set_country_flag = rhodes_ray_recruited
+
+        log = "RHODES RAY: Unique precursor scientist created"
+    }
+}
