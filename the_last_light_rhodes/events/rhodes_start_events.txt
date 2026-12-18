@@ -26,29 +26,6 @@ country_event = {
 			id = rhodes_ark.1
 			days = 1
 		}
-
-		if = {
-            limit = {
-                NOT = {
-                    has_country_flag = rhodes_veil_spawned
-                }
-            }
-
-            capital_scope = {
-                solar_system = {
-                    spawn_astral_rift = {
-                        relative_to = prev
-                        orbit_distance = 60
-                        orbit_angle = 340
-                        tolerance = 360
-                        id = rift_rhodes_veil
-                        spawn_sound = no
-                    }
-                }
-            }
-
-            set_country_flag = rhodes_veil_spawned
-        }
 	}
 
 	option = {
