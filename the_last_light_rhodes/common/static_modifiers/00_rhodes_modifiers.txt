@@ -39,3 +39,14 @@ rhodes_veil_scientific_archives = {
 
     all_technology_research_speed = 0.10
 }
+
+########################################
+# Astral Rift - Mega-Engineering Data
+########################################
+
+rhodes_veil_mega_engineering = {
+    icon = "gfx/interface/icons/modifiers/mod_country_physics_tech_research_speed.dds"
+
+    megastructure_build_speed_mult = 0.20
+    megastructures_cost_mult = -0.10
+}
