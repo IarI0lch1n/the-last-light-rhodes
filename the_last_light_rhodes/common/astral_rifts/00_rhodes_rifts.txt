@@ -1,9 +1,7 @@
 rift_rhodes_veil = {
     name = astral_rift_rhodes_veil
 
-    event_weight = {
-        weight = 0
-    }
+    randomized = no
 
     flags = {
         rhodes_veil_rift
