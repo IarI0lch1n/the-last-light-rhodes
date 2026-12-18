@@ -1,0 +1,312 @@
+namespace = rhodes_ray
+
+########################################
+# Fallen Empire - Ray detection
+########################################
+
+country_event = {
+    id = rhodes_ray.100
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        is_country_type = fallen_empire
+
+        NOT = {
+            has_country_flag = rhodes_ray_reaction_completed
+        }
+
+        NOT = {
+            has_country_flag = rhodes_ray_reaction_pending
+        }
+
+        any_country = {
+            has_origin = origin_rhodes_exodus
+            has_country_flag = rhodes_ray_recruited
+
+            has_communications = root
+
+            any_owned_leader = {
+                has_leader_flag = rhodes_ray
+            }
+        }
+    }
+
+    immediate = {
+        set_country_flag = rhodes_ray_reaction_pending
+
+        log = "RHODES RAY: Fallen Empire detected Ray"
+
+        country_event = {
+            id = rhodes_ray.101
+            days = 30
+            random = 150
+        }
+    }
+}
+
+########################################
+# Fallen Empire - Reaction dispatcher
+########################################
+
+country_event = {
+    id = rhodes_ray.101
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    immediate = {
+
+        remove_country_flag = rhodes_ray_reaction_pending
+
+        if = {
+            limit = {
+                is_country_type = fallen_empire
+
+                NOT = {
+                    has_country_flag = rhodes_ray_reaction_completed
+                }
+
+                any_country = {
+                    has_origin = origin_rhodes_exodus
+                    has_country_flag = rhodes_ray_recruited
+
+                    has_communications = root
+
+                    any_owned_leader = {
+                        has_leader_flag = rhodes_ray
+                    }
+                }
+            }
+
+            random_country = {
+                limit = {
+                    has_origin = origin_rhodes_exodus
+                    has_country_flag = rhodes_ray_recruited
+
+                    has_communications = root
+
+                    any_owned_leader = {
+                        has_leader_flag = rhodes_ray
+                    }
+                }
+
+                save_event_target_as = rhodes_ray_recipient
+            }
+
+            if = {
+                limit = {
+                    has_ethic = ethic_fanatic_materialist
+                }
+
+                log = "RHODES RAY: Materialist FE reaction"
+
+                event_target:rhodes_ray_recipient = {
+                    country_event = {
+                        id = rhodes_ray.1
+                    }
+                }
+            }
+            else_if = {
+                limit = {
+                    has_ethic = ethic_fanatic_spiritualist
+                }
+
+                log = "RHODES RAY: Spiritualist FE reaction"
+
+                event_target:rhodes_ray_recipient = {
+                    country_event = {
+                        id = rhodes_ray.2
+                    }
+                }
+            }
+            else_if = {
+                limit = {
+                    has_ethic = ethic_fanatic_xenophile
+                }
+
+                log = "RHODES RAY: Xenophile FE reaction"
+
+                event_target:rhodes_ray_recipient = {
+                    country_event = {
+                        id = rhodes_ray.3
+                    }
+                }
+            }
+            else_if = {
+                limit = {
+                    has_ethic = ethic_fanatic_xenophobe
+                }
+
+                log = "RHODES RAY: Xenophobe FE reaction"
+
+                event_target:rhodes_ray_recipient = {
+                    country_event = {
+                        id = rhodes_ray.4
+                    }
+                }
+            }
+            else_if = {
+                limit = {
+                    has_ethic = ethic_gestalt_consciousness
+                }
+
+                log = "RHODES RAY: Gestalt FE reaction"
+
+                event_target:rhodes_ray_recipient = {
+                    country_event = {
+                        id = rhodes_ray.5
+                    }
+                }
+            }
+            else = {
+                log = "RHODES RAY: Unsupported Fallen Empire ethics"
+            }
+
+            set_country_flag = rhodes_ray_reaction_completed
+        }
+        else = {
+            log = "RHODES RAY: Reaction cancelled - conditions no longer valid"
+        }
+    }
+}
+
+########################################
+# Materialist Fallen Empire
+########################################
+
+country_event = {
+    id = rhodes_ray.1
+
+    title = rhodes_ray.1.name
+    desc = rhodes_ray.1.desc
+
+    picture = GFX_evt_alien_message
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_ray.1.a
+
+        if = {
+            limit = {
+                NOT = {
+                    has_technology = tech_mega_engineering
+                }
+            }
+
+            add_research_option = tech_mega_engineering
+
+            add_tech_progress = {
+                tech = tech_mega_engineering
+                progress = 0.25
+            }
+        }
+        else = {
+            add_resource = {
+                physics_research = 2000
+                engineering_research = 2000
+            }
+        }
+
+        log = "RHODES RAY: Materialist reward received"
+    }
+}
+
+########################################
+# Spiritualist Fallen Empire
+########################################
+
+country_event = {
+    id = rhodes_ray.2
+
+    title = rhodes_ray.2.name
+    desc = rhodes_ray.2.desc
+
+    picture = GFX_evt_alien_message
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_ray.2.a
+
+        add_resource = {
+            unity = 2000
+        }
+
+        log = "RHODES RAY: Spiritualist reward received"
+    }
+}
+
+########################################
+# Xenophile Fallen Empire
+########################################
+
+country_event = {
+    id = rhodes_ray.3
+
+    title = rhodes_ray.3.name
+    desc = rhodes_ray.3.desc
+
+    picture = GFX_evt_alien_message
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_ray.3.a
+
+        add_resource = {
+            energy = 3000
+            alloys = 1000
+        }
+
+        log = "RHODES RAY: Xenophile reward received"
+    }
+}
+
+########################################
+# Xenophobe Fallen Empire
+########################################
+
+country_event = {
+    id = rhodes_ray.4
+
+    title = rhodes_ray.4.name
+    desc = rhodes_ray.4.desc
+
+    picture = GFX_evt_alien_message
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_ray.4.a
+
+        log = "RHODES RAY: Xenophobe warning received"
+    }
+}
+
+########################################
+# Machine Fallen Empire
+########################################
+
+country_event = {
+    id = rhodes_ray.5
+
+    title = rhodes_ray.5.name
+    desc = rhodes_ray.5.desc
+
+    picture = GFX_evt_alien_message
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_ray.5.a
+
+        add_resource = {
+            physics_research = 3000
+        }
+
+        log = "RHODES RAY: Machine FE reward received"
+    }
+}
