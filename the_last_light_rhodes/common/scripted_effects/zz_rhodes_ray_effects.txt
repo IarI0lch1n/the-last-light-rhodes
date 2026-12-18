@@ -28,16 +28,38 @@ rhodes_create_ray = {
             gender = male
             set_age = 35
             immortal = yes
-
-            traits = {
-                0 = leader_trait_rhodes_precursor
-                1 = leader_trait_rhodes_witness_of_the_end
-            }
         }
 
         last_created_leader = {
+
             set_leader_flag = rhodes_ray
+
             save_global_event_target_as = rhodes_ray_leader
+
+            add_trait = leader_trait_rhodes_precursor
+            add_trait = leader_trait_rhodes_witness_of_the_end
+
+            if = {
+                limit = {
+                    has_trait = leader_trait_rhodes_precursor
+                }
+
+                log = "RHODES RAY: Precursor trait assigned"
+            }
+            else = {
+                log = "RHODES RAY: ERROR - Precursor trait missing"
+            }
+
+            if = {
+                limit = {
+                    has_trait = leader_trait_rhodes_witness_of_the_end
+                }
+
+                log = "RHODES RAY: Shadow of Architect trait assigned"
+            }
+            else = {
+                log = "RHODES RAY: ERROR - Shadow of Architect trait missing"
+            }
         }
 
         set_country_flag = rhodes_ray_recruited

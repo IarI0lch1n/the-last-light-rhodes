@@ -58,14 +58,15 @@ leader_trait_rhodes_freya = {
 leader_trait_rhodes_precursor = {
     cost = 0
 
-    icon = "gfx/interface/icons/traits/leader_traits/leader_trait_erudite.dds"
+    icon = "gfx/interface/icons/traits/leader_traits/leader_trait_maniacal.dds"
+
+    leader_class = { scientist }
 
     initial = no
     randomized = no
     immortal_leaders = yes
 
     modifier = {
-        leader_skill_levels = 2
         leader_exp_gain = 0.50
         leaders_upkeep_mult = -0.50
     }
@@ -82,6 +83,8 @@ leader_trait_rhodes_witness_of_the_end = {
     cost = 0
 
     icon = "gfx/interface/icons/traits/leader_traits/leader_trait_maniacal.dds"
+
+    leader_class = { scientist }
 
     initial = no
     randomized = no
