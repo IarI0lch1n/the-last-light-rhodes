@@ -24,10 +24,12 @@ country_event = {
 
 		country_event = {
 			id = rhodes_ark.1
-			days = 2
+			days = 1
+		}
 
+		country_event = {
 			id = rhodes_rift.100
-    		days = 1
+    		days = 10
 		}
 	}
 

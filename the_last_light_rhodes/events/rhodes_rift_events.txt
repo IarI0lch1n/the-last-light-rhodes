@@ -63,7 +63,7 @@ country_event = {
 }
 
 ########################################
-# Chapter I - Echo of the Lost World
+# Chapter I - Abandoned Ark
 ########################################
 
 astral_rift_event = {
@@ -82,28 +82,63 @@ astral_rift_event = {
 
     immediate = {
         explorer = {
-            log = "RHODES RIFT: Chapter I started"
+            log = "RHODES RIFT: Chapter I - Abandoned Ark"
         }
     }
 
     option = {
         name = rhodes_rift.1.a
 
+        # TEST MODE: Archives branch - 100%
         set_next_astral_rift_event = {
-            id = rhodes_rift.2
+            id = rhodes_rift.10
         }
     }
 }
 
 ########################################
-# Chapter II - Traces of the Past
+# Chapter II - Legacy of the Factions
 ########################################
 
 astral_rift_event = {
-    id = rhodes_rift.2
+    id = rhodes_rift.10
 
-    title = rhodes_rift.2.name
-    desc = rhodes_rift.2.desc
+    title = rhodes_rift.10.name
+    desc = rhodes_rift.10.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+    show_sound = ap_rift_event_6_anchor_retrieval
+
+    difficulty = @astral_rift_easy_difficulty
+
+    astral_rift = yes
+    is_triggered_only = yes
+
+    immediate = {
+        explorer = {
+            log = "RHODES RIFT: Chapter II - Faction buildings"
+        }
+    }
+
+    option = {
+        name = rhodes_rift.10.a
+
+        # TEST MODE: Archives reward - 100%
+        set_next_astral_rift_event = {
+            id = rhodes_rift.20
+        }
+    }
+}
+
+########################################
+# Chapter III - Scientific Archives
+########################################
+
+astral_rift_event = {
+    id = rhodes_rift.20
+
+    title = rhodes_rift.20.name
+    desc = rhodes_rift.20.desc
 
     picture = GFX_evt_astral_rift_riftworld_visit
     show_sound = ap_rift_event_6_anchor_retrieval
@@ -114,12 +149,27 @@ astral_rift_event = {
     is_triggered_only = yes
 
     option = {
-        name = rhodes_rift.2.a
+        name = rhodes_rift.20.a
 
         explorer = {
-            set_country_flag = rhodes_veil_explored
+            if = {
+                limit = {
+                    NOT = {
+                        has_country_flag = rhodes_veil_explored
+                    }
+                }
 
-            log = "RHODES RIFT: Veil exploration completed"
+                add_modifier = {
+                    modifier = rhodes_veil_scientific_archives
+                    days = -1
+                }
+
+                set_country_flag = rhodes_veil_archives_recovered
+                set_country_flag = rhodes_veil_explored
+
+                log = "RHODES RIFT: Scientific archives recovered"
+                log = "RHODES RIFT: Permanent research modifier applied"
+            }
         }
 
         finish_astral_rift = yes
