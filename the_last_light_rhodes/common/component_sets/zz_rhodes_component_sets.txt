@@ -1,0 +1,6 @@
+component_set = {
+    key = "RHODES_QUANTUM_TARGETING"
+
+    icon = "GFX_ship_part_enigmatic_decoder"
+    icon_frame = 1
+}

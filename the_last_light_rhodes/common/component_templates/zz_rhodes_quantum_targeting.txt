@@ -1,0 +1,45 @@
+utility_component_template = {
+    key = "RHODES_QUANTUM_TARGETING"
+
+    size = aux
+
+    icon = "GFX_ship_part_enigmatic_decoder"
+    icon_frame = 1
+
+    power = -10
+
+    resources = {
+        category = ship_components
+
+        cost = {
+            alloys = 40
+            sr_dark_matter = 10
+        }
+
+        upkeep = {
+            alloys = 0.5
+            sr_dark_matter = 0.2
+        }
+    }
+
+    modifier = {
+        ship_fire_rate_mult = 0.15
+        ship_weapon_damage = 0.15
+        ship_weapon_range_mult = 0.20
+
+        ship_accuracy_add = 10
+        ship_tracking_add = 20
+
+        ship_cloaking_detection_add = 6
+    }
+
+    prerequisites = {
+        "tech_rhodes_quantum_targeting"
+    }
+
+    component_set = "RHODES_QUANTUM_TARGETING"
+
+    ai_weight = {
+        weight = 100
+    }
+}

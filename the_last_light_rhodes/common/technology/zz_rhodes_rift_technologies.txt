@@ -1,0 +1,23 @@
+tech_rhodes_quantum_targeting = {
+    area = physics
+    cost = 40000
+    tier = 5
+
+    category = {
+        computing
+    }
+
+    icon = tech_combat_computers_3
+
+    is_rare = yes
+
+    potential = {
+        has_origin = origin_rhodes_exodus
+    }
+
+    weight = 0
+
+    ai_weight = {
+        weight = 100
+    }
+}

@@ -87,11 +87,10 @@ astral_rift_event = {
     }
 
     option = {
-        name = rhodes_rift.10.a
+        name = rhodes_rift.1.a
 
-        # TEST MODE: Mega-engineering reward - 100%
         set_next_astral_rift_event = {
-            id = rhodes_rift.21
+            id = rhodes_rift.10
         }
     }
 }
@@ -123,9 +122,9 @@ astral_rift_event = {
     option = {
         name = rhodes_rift.10.a
 
-        # TEST MODE: Archives reward - 100%
+        # TEST MODE: Quantum targeting reward - 100%
         set_next_astral_rift_event = {
-            id = rhodes_rift.20
+            id = rhodes_rift.22
         }
     }
 }
@@ -235,6 +234,56 @@ astral_rift_event = {
 
                 log = "RHODES RIFT: Mega-engineering data recovered"
                 log = "RHODES RIFT: Permanent mega-engineering modifier applied"
+            }
+        }
+
+        finish_astral_rift = yes
+    }
+}
+
+########################################
+# Chapter III - Quantum Targeting System
+########################################
+
+astral_rift_event = {
+    id = rhodes_rift.22
+
+    title = rhodes_rift.22.name
+    desc = rhodes_rift.22.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+    show_sound = ap_rift_event_6_anchor_retrieval
+
+    difficulty = @astral_rift_easy_difficulty
+
+    astral_rift = yes
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_rift.22.a
+
+        explorer = {
+            if = {
+                limit = {
+                    NOT = {
+                        has_country_flag = rhodes_veil_explored
+                    }
+                }
+
+                if = {
+                    limit = {
+                        NOT = {
+                            has_technology = tech_rhodes_quantum_targeting
+                        }
+                    }
+
+                    add_research_option = tech_rhodes_quantum_targeting
+                }
+
+                set_country_flag = rhodes_veil_quantum_targeting_recovered
+                set_country_flag = rhodes_veil_explored
+
+                log = "RHODES RIFT: Quantum targeting system recovered"
             }
         }
 
