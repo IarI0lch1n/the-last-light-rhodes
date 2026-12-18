@@ -27,7 +27,18 @@ rhodes_create_ray = {
             skill = 10
             gender = male
             set_age = 35
+
             immortal = yes
+            hide_age = yes
+            event_leader = yes
+
+            can_assign_to_council = yes
+
+            skip_background_generation = yes
+            background_ethic = ethic_materialist
+
+            custom_description = rhodes_ray_biography
+            custom_catch_phrase = "RHODES_RAY_CATCH_PHRASE"
         }
 
         last_created_leader = {
