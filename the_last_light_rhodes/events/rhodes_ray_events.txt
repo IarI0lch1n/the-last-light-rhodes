@@ -17,21 +17,15 @@ country_event = {
 
     immediate = {
 
-        log = "RHODES RAY: Monthly scan started"
-
         every_country = {
             limit = {
                 is_country_type = fallen_empire
             }
 
-            log = "RHODES RAY: Fallen Empire found - [This.GetName]"
-
             if = {
                 limit = {
                     has_communications = root
                 }
-
-                log = "RHODES RAY: Communications established"
 
                 if = {
                     limit = {
@@ -44,15 +38,10 @@ country_event = {
                         }
                     }
 
-                    log = "RHODES RAY: Calling reaction detection"
-
                     country_event = {
                         id = rhodes_ray.100
                     }
                 }
-            }
-            else = {
-                log = "RHODES RAY: No communications"
             }
         }
     }
@@ -138,6 +127,8 @@ country_event = {
                 }
             }
 
+            save_event_target_as = rhodes_ray_sender
+
             random_country = {
                 limit = {
                     has_origin = origin_rhodes_exodus
@@ -158,7 +149,7 @@ country_event = {
                     has_ethic = ethic_fanatic_materialist
                 }
 
-                log = "RHODES RAY: Materialist FE reaction"
+                log = "RHODES RAY: Materialist FE reaction - [This.GetName]"
 
                 event_target:rhodes_ray_recipient = {
                     country_event = {
@@ -171,7 +162,7 @@ country_event = {
                     has_ethic = ethic_fanatic_spiritualist
                 }
 
-                log = "RHODES RAY: Spiritualist FE reaction"
+                log = "RHODES RAY: Spiritualist FE reaction - [This.GetName]"
 
                 event_target:rhodes_ray_recipient = {
                     country_event = {
@@ -184,7 +175,7 @@ country_event = {
                     has_ethic = ethic_fanatic_xenophile
                 }
 
-                log = "RHODES RAY: Xenophile FE reaction"
+                log = "RHODES RAY: Xenophile FE reaction - [This.GetName]"
 
                 event_target:rhodes_ray_recipient = {
                     country_event = {
@@ -197,7 +188,7 @@ country_event = {
                     has_ethic = ethic_fanatic_xenophobe
                 }
 
-                log = "RHODES RAY: Xenophobe FE reaction"
+                log = "RHODES RAY: Xenophobe FE reaction - [This.GetName]"
 
                 event_target:rhodes_ray_recipient = {
                     country_event = {
@@ -210,7 +201,7 @@ country_event = {
                     has_ethic = ethic_gestalt_consciousness
                 }
 
-                log = "RHODES RAY: Gestalt FE reaction"
+                log = "RHODES RAY: Gestalt FE reaction - [This.GetName]"
 
                 event_target:rhodes_ray_recipient = {
                     country_event = {
