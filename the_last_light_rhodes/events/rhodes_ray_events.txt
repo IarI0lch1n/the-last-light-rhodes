@@ -1,6 +1,64 @@
 namespace = rhodes_ray
 
 ########################################
+# Rhodes - Fallen Empire reaction scan
+########################################
+
+country_event = {
+    id = rhodes_ray.99
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        has_origin = origin_rhodes_exodus
+        has_country_flag = rhodes_ray_recruited
+    }
+
+    immediate = {
+
+        log = "RHODES RAY: Monthly scan started"
+
+        every_country = {
+            limit = {
+                is_country_type = fallen_empire
+            }
+
+            log = "RHODES RAY: Fallen Empire found - [This.GetName]"
+
+            if = {
+                limit = {
+                    has_communications = root
+                }
+
+                log = "RHODES RAY: Communications established"
+
+                if = {
+                    limit = {
+                        NOT = {
+                            has_country_flag = rhodes_ray_reaction_completed
+                        }
+
+                        NOT = {
+                            has_country_flag = rhodes_ray_reaction_pending
+                        }
+                    }
+
+                    log = "RHODES RAY: Calling reaction detection"
+
+                    country_event = {
+                        id = rhodes_ray.100
+                    }
+                }
+            }
+            else = {
+                log = "RHODES RAY: No communications"
+            }
+        }
+    }
+}
+
+########################################
 # Fallen Empire - Ray detection
 ########################################
 
@@ -182,7 +240,7 @@ country_event = {
     title = rhodes_ray.1.name
     desc = rhodes_ray.1.desc
 
-    picture = GFX_evt_alien_message
+    picture = GFX_evt_astral_rift_riftworld_visit
 
     is_triggered_only = yes
 
@@ -224,7 +282,7 @@ country_event = {
     title = rhodes_ray.2.name
     desc = rhodes_ray.2.desc
 
-    picture = GFX_evt_alien_message
+    picture = GFX_evt_astral_rift_riftworld_visit
 
     is_triggered_only = yes
 
@@ -249,7 +307,7 @@ country_event = {
     title = rhodes_ray.3.name
     desc = rhodes_ray.3.desc
 
-    picture = GFX_evt_alien_message
+    picture = GFX_evt_astral_rift_riftworld_visit
 
     is_triggered_only = yes
 
@@ -275,7 +333,7 @@ country_event = {
     title = rhodes_ray.4.name
     desc = rhodes_ray.4.desc
 
-    picture = GFX_evt_alien_message
+    picture = GFX_evt_astral_rift_riftworld_visit
 
     is_triggered_only = yes
 
@@ -296,7 +354,7 @@ country_event = {
     title = rhodes_ray.5.name
     desc = rhodes_ray.5.desc
 
-    picture = GFX_evt_alien_message
+    picture = GFX_evt_astral_rift_riftworld_visit
 
     is_triggered_only = yes
 

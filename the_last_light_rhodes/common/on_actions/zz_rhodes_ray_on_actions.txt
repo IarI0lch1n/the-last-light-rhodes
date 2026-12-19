@@ -1,5 +1,5 @@
 on_monthly_pulse_country = {
     events = {
-        rhodes_ray.100
+        rhodes_ray.99
     }
 }
