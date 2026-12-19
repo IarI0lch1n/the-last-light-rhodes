@@ -1,0 +1,26 @@
+########################################
+# Rhodes - Project Beast
+########################################
+
+tech_rhodes_beast = {
+    cost = 50000
+    area = engineering
+    tier = 5
+
+    category = {
+        military_theory
+    }
+
+    is_rare = yes
+
+    weight = 0
+
+    potential = {
+        has_origin = origin_rhodes_exodus
+        has_country_flag = rhodes_beast_blueprints_recovered
+    }
+
+    weight_modifier = {
+        factor = 0
+    }
+}

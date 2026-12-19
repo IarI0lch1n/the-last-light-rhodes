@@ -1,0 +1,212 @@
+namespace = rhodes_beast
+
+########################################
+# Technology and construction check
+########################################
+
+country_event = {
+    id = rhodes_beast.100
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        has_origin = origin_rhodes_exodus
+
+        has_technology = tech_rhodes_beast
+
+        exists = capital_scope
+
+        NOT = {
+            has_country_flag = rhodes_beast_construction_started
+        }
+
+        NOT = {
+            has_country_flag = rhodes_beast_ever_created
+        }
+
+        NOT = {
+            has_country_flag = rhodes_beast_offer_pending
+        }
+
+        NOT = {
+            has_country_flag = rhodes_beast_construction_deferred
+        }
+
+        has_resource = {
+            type = alloys
+            amount >= 50000
+        }
+
+        has_resource = {
+            type = minerals
+            amount >= 30000
+        }
+
+        has_resource = {
+            type = energy
+            amount >= 50000
+        }
+
+        has_resource = {
+            type = sr_dark_matter
+            amount >= 250
+        }
+
+        has_resource = {
+            type = volatile_motes
+            amount >= 500
+        }
+    }
+
+    immediate = {
+        set_country_flag = rhodes_beast_offer_pending
+
+        country_event = {
+            id = rhodes_beast.1
+        }
+    }
+}
+
+########################################
+# Reconstruction proposal
+########################################
+
+country_event = {
+    id = rhodes_beast.1
+
+    title = rhodes_beast.1.name
+    desc = rhodes_beast.1.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_beast.1.a
+
+        trigger = {
+            exists = capital_scope
+
+            NOT = {
+                has_country_flag = rhodes_beast_ever_created
+            }
+
+            NOT = {
+                has_country_flag = rhodes_beast_construction_started
+            }
+
+            has_resource = {
+                type = alloys
+                amount >= 50000
+            }
+
+            has_resource = {
+                type = minerals
+                amount >= 30000
+            }
+
+            has_resource = {
+                type = energy
+                amount >= 50000
+            }
+
+            has_resource = {
+                type = sr_dark_matter
+                amount >= 250
+            }
+
+            has_resource = {
+                type = volatile_motes
+                amount >= 500
+            }
+        }
+
+        add_resource = {
+            alloys = -50000
+            minerals = -30000
+            energy = -50000
+            sr_dark_matter = -250
+            volatile_motes = -500
+        }
+
+        remove_country_flag = rhodes_beast_offer_pending
+
+        set_country_flag = rhodes_beast_construction_started
+
+        # Permanent historical flag
+        set_country_flag = rhodes_beast_reconstruction_attempted
+
+        capital_scope = {
+            enable_special_project = {
+                name = "RHODES_BEAST_RECONSTRUCTION"
+                location = this
+                owner = root
+            }
+        }
+
+        log = "RHODES BEAST: Reconstruction attempted"
+        log = "RHODES BEAST: Construction resources deducted"
+        log = "RHODES BEAST: Reconstruction project started"
+    }
+
+    option = {
+        name = rhodes_beast.1.b
+
+        remove_country_flag = rhodes_beast_offer_pending
+
+        set_timed_country_flag = {
+            flag = rhodes_beast_construction_deferred
+            days = 360
+        }
+
+        log = "RHODES BEAST: Reconstruction deferred"
+    }
+}
+
+########################################
+# Beast Awakening
+########################################
+
+country_event = {
+    id = rhodes_beast.3
+
+    title = rhodes_beast.3.name
+    desc = rhodes_beast.3.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    trigger = {
+        has_origin = origin_rhodes_exodus
+
+        has_country_flag = rhodes_beast_construction_started
+
+        NOT = {
+            has_country_flag = rhodes_beast_ever_created
+        }
+
+        exists = capital_scope
+    }
+
+    option = {
+        name = rhodes_beast.3.a
+
+        capital_scope = {
+            create_army = {
+                name = "NAME_Rhodes_Beast"
+                owner = root
+                type = rhodes_beast_army
+            }
+        }
+
+        remove_country_flag = rhodes_beast_construction_started
+
+        set_country_flag = rhodes_beast_ever_created
+        set_country_flag = rhodes_beast_active
+
+        log = "RHODES BEAST: Unique army created"
+        log = "RHODES BEAST: Beast awakened"
+    }
+}

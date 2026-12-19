@@ -89,9 +89,9 @@ astral_rift_event = {
     option = {
         name = rhodes_rift.1.a
 
-        # TEST MODE: Ray path - 100%
+        # TEST MODE: Beast path - 100%
         set_next_astral_rift_event = {
-            id = rhodes_rift.11
+            id = rhodes_rift.12
         }
     }
 }
@@ -159,6 +159,39 @@ astral_rift_event = {
 
         set_next_astral_rift_event = {
             id = rhodes_rift.23
+        }
+    }
+}
+
+########################################
+# Chapter II - Ghost of the Fatalists
+########################################
+
+astral_rift_event = {
+    id = rhodes_rift.12
+
+    title = rhodes_rift.12.name
+    desc = rhodes_rift.12.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+    show_sound = ap_rift_event_6_anchor_retrieval
+
+    difficulty = @astral_rift_easy_difficulty
+
+    astral_rift = yes
+    is_triggered_only = yes
+
+    immediate = {
+        explorer = {
+            log = "RHODES BEAST: Remains discovered"
+        }
+    }
+
+    option = {
+        name = rhodes_rift.12.a
+
+        set_next_astral_rift_event = {
+            id = rhodes_rift.24
         }
     }
 }
@@ -360,6 +393,49 @@ astral_rift_event = {
                 set_country_flag = rhodes_veil_explored
 
                 log = "RHODES RIFT: Ray recovered from the abandoned Ark"
+            }
+        }
+
+        finish_astral_rift = yes
+    }
+}
+
+########################################
+# Chapter III - Project Beast
+########################################
+
+astral_rift_event = {
+    id = rhodes_rift.24
+
+    title = rhodes_rift.24.name
+    desc = rhodes_rift.24.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+    show_sound = ap_rift_event_6_anchor_retrieval
+
+    difficulty = @astral_rift_easy_difficulty
+
+    astral_rift = yes
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_rift.24.a
+
+        explorer = {
+            if = {
+                limit = {
+                    NOT = {
+                        has_country_flag = rhodes_veil_explored
+                    }
+                }
+
+                set_country_flag = rhodes_beast_blueprints_recovered
+                set_country_flag = rhodes_veil_explored
+
+                add_research_option = tech_rhodes_beast
+
+                log = "RHODES BEAST: Blueprints recovered"
+                log = "RHODES BEAST: Research option granted"
             }
         }
 
