@@ -3,11 +3,11 @@
 ########################################
 
 rhodes_beast_army = {
-    damage = 5000
-    health = 20000
-    morale = 1
+    damage = 2222.2222
+    health = 100
 
-    morale_damage = 5000
+    morale = 1
+    morale_damage = 1
     morale_immune = yes
 
     collateral_damage = 5.0

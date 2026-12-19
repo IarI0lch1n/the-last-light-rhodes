@@ -8,10 +8,12 @@ tech_rhodes_beast = {
     tier = 5
 
     category = {
-        military_theory
+        industry
     }
 
-    is_rare = yes
+    icon = tech_mega_engineering
+
+    is_dangerous = yes
 
     weight = 0
 
