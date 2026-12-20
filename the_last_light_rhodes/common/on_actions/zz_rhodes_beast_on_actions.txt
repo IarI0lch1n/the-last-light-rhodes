@@ -1,5 +1,39 @@
+########################################
+# Construction check
+########################################
+
 on_monthly_pulse_country = {
     events = {
         rhodes_beast.100
+    }
+}
+
+########################################
+# Ground combat destruction
+########################################
+
+on_army_killed_in_combat = {
+    events = {
+        rhodes_beast.200
+    }
+}
+
+########################################
+# Non-combat destruction
+########################################
+
+on_army_killed_no_combat = {
+    events = {
+        rhodes_beast.210
+    }
+}
+
+########################################
+# Manual disbanding
+########################################
+
+on_army_disbanded = {
+    events = {
+        rhodes_beast.220
     }
 }

@@ -1,0 +1,40 @@
+########################################
+# Rhodes - Create Beast Transport
+########################################
+
+rhodes_create_beast_army = {
+
+    capital_scope = {
+        save_event_target_as = rhodes_beast_transport_location
+    }
+
+    create_fleet = {
+        name = "NAME_Rhodes_Beast"
+
+        effect = {
+            set_owner = root
+
+            create_army_transport = {
+                ship_name = "NAME_Rhodes_Beast"
+                army_name = "NAME_Rhodes_Beast"
+                army_type = "rhodes_beast_army"
+            }
+
+            set_location = {
+                target = event_target:rhodes_beast_transport_location
+                distance = 0
+                angle = random
+            }
+
+            set_fleet_flag = rhodes_beast_transport_fleet
+
+            every_owned_ship = {
+                set_ship_flag = rhodes_beast_transport_ship
+            }
+        }
+    }
+
+    set_country_flag = rhodes_beast_active
+
+    log = "RHODES BEAST: Transport fleet created"
+}

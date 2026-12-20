@@ -193,20 +193,104 @@ country_event = {
     option = {
         name = rhodes_beast.3.a
 
-        capital_scope = {
-            create_army = {
-                name = "NAME_Rhodes_Beast"
-                owner = root
-                type = rhodes_beast_army
+        trigger = {
+            exists = capital_scope
+
+            NOT = {
+                has_country_flag = rhodes_beast_ever_created
             }
         }
+
+        rhodes_create_beast_army = yes
 
         remove_country_flag = rhodes_beast_construction_started
 
         set_country_flag = rhodes_beast_ever_created
-        set_country_flag = rhodes_beast_active
 
         log = "RHODES BEAST: Unique army created"
         log = "RHODES BEAST: Beast awakened"
+    }
+}
+
+########################################
+# Beast destroyed in ground combat
+########################################
+
+country_event = {
+    id = rhodes_beast.200
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        from = {
+            army_type = rhodes_beast_army
+        }
+    }
+
+    immediate = {
+        log = "RHODES BEAST: Ground combat destruction detected"
+
+        if = {
+            limit = {
+                exists = fromfrom
+            }
+
+            log = "RHODES BEAST: Ground combat opponent scope exists"
+        }
+
+        if = {
+            limit = {
+                exists = fromfromfrom
+            }
+
+            fromfromfrom = {
+                save_global_event_target_as = rhodes_beast_crash_site
+            }
+
+            log = "RHODES BEAST: Crash site saved"
+        }
+    }
+}
+
+########################################
+# Beast destroyed outside ground combat
+########################################
+
+country_event = {
+    id = rhodes_beast.210
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        from = {
+            army_type = rhodes_beast_army
+        }
+    }
+
+    immediate = {
+        log = "RHODES BEAST: Non-combat destruction detected"
+    }
+}
+
+########################################
+# Beast manually disbanded
+########################################
+
+country_event = {
+    id = rhodes_beast.220
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        from = {
+            army_type = rhodes_beast_army
+        }
+    }
+
+    immediate = {
+        log = "RHODES BEAST: Manual disband detected"
     }
 }

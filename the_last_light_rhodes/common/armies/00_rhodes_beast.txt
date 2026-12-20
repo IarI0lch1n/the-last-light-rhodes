@@ -1,28 +1,23 @@
-########################################
-# Rhodes - Beast
-########################################
-
 rhodes_beast_army = {
     damage = 2222.2222
     health = 100
 
-    morale = 1
-    morale_damage = 1
-    morale_immune = yes
+    has_morale = no
+    has_species = no
 
+    morale_damage = 1.0
     collateral_damage = 5.0
-
     war_exhaustion = 0.5
 
     time = 1800
 
-    icon = GFX_army_robotic
+    icon = GFX_army_type_machine_assault
 
-    potential = {
-        always = no
+    army_modifier = {
+        army_experience_gain_mult = -1.0
     }
 
-    allow = {
+    potential_country = {
         always = no
     }
 
