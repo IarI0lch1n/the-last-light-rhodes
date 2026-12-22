@@ -296,7 +296,7 @@ country_event = {
 }
 
 ########################################
-# Beast transport destroyed
+# Beast - Ship destruction diagnostics
 ########################################
 
 country_event = {
@@ -307,27 +307,35 @@ country_event = {
 
     trigger = {
         has_country_flag = rhodes_beast_active
-
-        fromfrom = {
-            OR = {
-                has_ship_flag = rhodes_beast_transport_ship
-
-                has_army = {
-                    army_type = rhodes_beast_army
-                }
-            }
-        }
     }
 
     immediate = {
-        log = "RHODES BEAST: Transport destruction detected"
+        log = "RHODES BEAST: Ship destruction callback fired"
 
         if = {
             limit = {
                 exists = from
             }
 
-            log = "RHODES BEAST: Attacker country detected"
+            log = "RHODES BEAST: Attacker country exists"
+        }
+
+        if = {
+            limit = {
+                exists = fromfrom
+            }
+
+            log = "RHODES BEAST: Destroyed ship scope exists"
+
+            fromfrom = {
+                if = {
+                    limit = {
+                        has_ship_flag = rhodes_beast_transport_ship
+                    }
+
+                    log = "RHODES BEAST: Destroyed ship is Beast transport"
+                }
+            }
         }
 
         if = {
@@ -335,7 +343,7 @@ country_event = {
                 exists = fromfromfrom
             }
 
-            log = "RHODES BEAST: Attacker ship detected"
+            log = "RHODES BEAST: Attacker ship scope exists"
 
             fromfromfrom = {
                 if = {
@@ -343,7 +351,7 @@ country_event = {
                         exists = fleet
                     }
 
-                    log = "RHODES BEAST: Attacker fleet detected"
+                    log = "RHODES BEAST: Attacker fleet scope exists"
                 }
             }
         }
@@ -351,7 +359,7 @@ country_event = {
 }
 
 ########################################
-# Beast transport disbanded
+# Beast - Ship disband diagnostics
 ########################################
 
 country_event = {
@@ -362,20 +370,28 @@ country_event = {
 
     trigger = {
         has_country_flag = rhodes_beast_active
-
-        from = {
-            OR = {
-                has_ship_flag = rhodes_beast_transport_ship
-
-                has_army = {
-                    army_type = rhodes_beast_army
-                }
-            }
-        }
     }
 
     immediate = {
-        log = "RHODES BEAST: Transport disband detected"
+        log = "RHODES BEAST: Ship disband callback fired"
+
+        if = {
+            limit = {
+                exists = from
+            }
+
+            log = "RHODES BEAST: Disbanded ship scope exists"
+
+            from = {
+                if = {
+                    limit = {
+                        has_ship_flag = rhodes_beast_transport_ship
+                    }
+
+                    log = "RHODES BEAST: Disbanded ship is Beast transport"
+                }
+            }
+        }
     }
 }
 
@@ -407,5 +423,64 @@ country_event = {
         set_country_flag = rhodes_beast_missing_detected
 
         log = "RHODES BEAST: Watchdog detected missing army"
+    }
+}
+
+########################################
+# Beast - Attacker side diagnostics
+########################################
+
+country_event = {
+    id = rhodes_beast.232
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        exists = from
+
+        from = {
+            has_country_flag = rhodes_beast_active
+        }
+    }
+
+    immediate = {
+        log = "RHODES BEAST: Attacker callback fired"
+
+        if = {
+            limit = {
+                exists = fromfrom
+            }
+
+            log = "RHODES BEAST: Attacking ship exists"
+
+            fromfrom = {
+                if = {
+                    limit = {
+                        exists = fleet
+                    }
+
+                    log = "RHODES BEAST: Attacking fleet exists"
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                exists = fromfromfrom
+            }
+
+            log = "RHODES BEAST: Victim ship exists"
+
+            fromfromfrom = {
+                if = {
+                    limit = {
+                        has_ship_flag = rhodes_beast_transport_ship
+                    }
+
+                    log = "RHODES BEAST: Victim is Beast transport"
+                }
+            }
+        }
     }
 }

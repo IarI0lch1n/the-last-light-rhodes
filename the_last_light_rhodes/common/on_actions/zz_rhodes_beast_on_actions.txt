@@ -34,3 +34,9 @@ on_ship_disbanded = {
         rhodes_beast.231
     }
 }
+
+on_ship_destroyed_perp = {
+    events = {
+        rhodes_beast.232
+    }
+}
