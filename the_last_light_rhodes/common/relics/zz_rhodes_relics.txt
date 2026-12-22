@@ -1,0 +1,63 @@
+r_rhodes_beast_core = {
+
+    activation_duration = 3600
+
+    portrait = "GFX_relic_the_modularium"
+    sound = "relic_activation_modularium"
+
+    resources = {
+        category = relics
+
+        cost = {
+            unity = 5000
+        }
+    }
+
+    score = 10000
+
+    ai_weight = {
+        weight = 100
+    }
+
+    triggered_country_modifier = {
+
+        potential = {
+            always = yes
+        }
+
+        ship_sensor_range_add = 1
+        ship_cloaking_detection_add = 1
+        ship_fire_rate_mult = 0.10
+        ship_speed_mult = 0.15
+        ship_ftl_jumpdrive_range_mult = 0.15
+        ship_jumpdrive_cooldown_mult = -0.10
+    }
+
+    active_effect = {
+
+        add_modifier = {
+            modifier = rhodes_beast_core_active
+            days = 3600
+        }
+
+        custom_tooltip = rhodes_beast_core_cooldown_tt
+
+        hidden_effect = {
+
+            add_modifier = {
+                modifier = relic_activation_cooldown
+                days = 10800
+            }
+
+            log = "RHODES BEAST: Beast Core activated"
+        }
+    }
+
+    possible = {
+
+        inline_script = {
+            script = relics/activation_checks
+            RELIC = r_rhodes_beast_core
+        }
+    }
+}

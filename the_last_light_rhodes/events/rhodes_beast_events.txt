@@ -695,10 +695,10 @@ ship_event = {
 
             log = "RHODES BEAST: Wreckage research completed"
 
-            # TEST MODE: Technology reward - 100%
+            # TEST MODE: Relic reward - 100%
 
             country_event = {
-                id = rhodes_beast.263
+                id = rhodes_beast.264
             }
         }
 
@@ -1002,6 +1002,131 @@ country_event = {
 
             hidden_effect = {
                 log = "RHODES BEAST: Technology reward granted to foreign empire"
+            }
+        }
+    }
+}
+
+########################################
+# Beast wreckage - Relic reward
+# Event dispatcher
+########################################
+
+country_event = {
+    id = rhodes_beast.264
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    immediate = {
+
+        if = {
+            limit = {
+                has_global_flag = rhodes_beast_core_recovered
+            }
+
+            log = "RHODES BEAST: Beast Core already recovered"
+
+            country_event = {
+                id = rhodes_beast.263
+            }
+        }
+        else_if = {
+            limit = {
+                has_origin = origin_rhodes_exodus
+            }
+
+            country_event = {
+                id = rhodes_beast.2641
+            }
+        }
+        else = {
+            country_event = {
+                id = rhodes_beast.2642
+            }
+        }
+    }
+}
+
+########################################
+# Relic reward - Rhodes
+########################################
+
+country_event = {
+    id = rhodes_beast.2641
+
+    title = rhodes_beast.264.rhodes.name
+    desc = rhodes_beast.264.rhodes.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_beast.264.rhodes.a
+
+        if = {
+            limit = {
+                NOT = {
+                    has_global_flag = rhodes_beast_core_recovered
+                }
+            }
+
+            add_relic = r_rhodes_beast_core
+
+            hidden_effect = {
+
+                set_global_flag = rhodes_beast_core_recovered
+
+                log = "RHODES BEAST: Beast Core relic granted to Rhodes"
+            }
+        }
+        else = {
+
+            country_event = {
+                id = rhodes_beast.263
+            }
+        }
+    }
+}
+
+########################################
+# Relic reward - Foreign empire
+########################################
+
+country_event = {
+    id = rhodes_beast.2642
+
+    title = rhodes_beast.264.foreign.name
+    desc = rhodes_beast.264.foreign.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_beast.264.foreign.a
+
+        if = {
+            limit = {
+                NOT = {
+                    has_global_flag = rhodes_beast_core_recovered
+                }
+            }
+
+            add_relic = r_rhodes_beast_core
+
+            hidden_effect = {
+
+                set_global_flag = rhodes_beast_core_recovered
+
+                log = "RHODES BEAST: Beast Core relic granted to foreign empire"
+            }
+        }
+        else = {
+
+            country_event = {
+                id = rhodes_beast.263
             }
         }
     }
