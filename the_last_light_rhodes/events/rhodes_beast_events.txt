@@ -695,8 +695,10 @@ ship_event = {
 
             log = "RHODES BEAST: Wreckage research completed"
 
+            # TEST MODE: Material reward - 100%
+
             country_event = {
-                id = rhodes_beast.261
+                id = rhodes_beast.262
             }
         }
 
@@ -798,6 +800,94 @@ country_event = {
 
         hidden_effect = {
             log = "RHODES BEAST: Scientific reward granted to foreign empire"
+        }
+    }
+}
+
+########################################
+# Beast wreckage - Material reward
+# Event dispatcher
+########################################
+
+country_event = {
+    id = rhodes_beast.262
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    immediate = {
+
+        if = {
+            limit = {
+                has_origin = origin_rhodes_exodus
+            }
+
+            country_event = {
+                id = rhodes_beast.2621
+            }
+        }
+        else = {
+            country_event = {
+                id = rhodes_beast.2622
+            }
+        }
+    }
+}
+
+########################################
+# Material reward - Rhodes
+########################################
+
+country_event = {
+    id = rhodes_beast.2621
+
+    title = rhodes_beast.262.rhodes.name
+    desc = rhodes_beast.262.rhodes.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_beast.262.rhodes.a
+
+        add_resource = {
+            alloys = 10000
+            minerals = 15000
+            sr_dark_matter = 100
+        }
+
+        hidden_effect = {
+            log = "RHODES BEAST: Material reward granted to Rhodes"
+        }
+    }
+}
+
+########################################
+# Material reward - Foreign empire
+########################################
+
+country_event = {
+    id = rhodes_beast.2622
+
+    title = rhodes_beast.262.foreign.name
+    desc = rhodes_beast.262.foreign.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_beast.262.foreign.a
+
+        add_resource = {
+            alloys = 7000
+            minerals = 10000
+            sr_dark_matter = 70
+        }
+
+        hidden_effect = {
+            log = "RHODES BEAST: Material reward granted to foreign empire"
         }
     }
 }
