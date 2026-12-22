@@ -296,7 +296,7 @@ country_event = {
 }
 
 ########################################
-# Beast - Ship destruction diagnostics
+# Beast destroyed in space
 ########################################
 
 country_event = {
@@ -307,52 +307,88 @@ country_event = {
 
     trigger = {
         has_country_flag = rhodes_beast_active
+
+        NOT = {
+            has_country_flag = rhodes_beast_destroyed
+        }
+
+        exists = fromfrom
+
+        fromfrom = {
+            has_ship_flag = rhodes_beast_transport_ship
+        }
     }
 
     immediate = {
-        log = "RHODES BEAST: Ship destruction callback fired"
+
+        save_event_target_as = rhodes_beast_owner
+
+        remove_country_flag = rhodes_beast_active
+
+        set_country_flag = rhodes_beast_destroyed
+        set_country_flag = rhodes_beast_space_destroyed
+
+        log = "RHODES BEAST: Space destruction confirmed"
 
         if = {
             limit = {
                 exists = from
             }
 
-            log = "RHODES BEAST: Attacker country exists"
-        }
-
-        if = {
-            limit = {
-                exists = fromfrom
+            from = {
+                save_event_target_as = rhodes_beast_killer
             }
 
-            log = "RHODES BEAST: Destroyed ship scope exists"
-
-            fromfrom = {
-                if = {
-                    limit = {
-                        has_ship_flag = rhodes_beast_transport_ship
-                    }
-
-                    log = "RHODES BEAST: Destroyed ship is Beast transport"
-                }
-            }
+            log = "RHODES BEAST: Killer country saved"
         }
 
         if = {
             limit = {
                 exists = fromfromfrom
+
+                fromfromfrom = {
+                    exists = fleet
+                }
             }
 
-            log = "RHODES BEAST: Attacker ship scope exists"
-
             fromfromfrom = {
-                if = {
-                    limit = {
-                        exists = fleet
-                    }
-
-                    log = "RHODES BEAST: Attacker fleet scope exists"
+                fleet = {
+                    save_event_target_as = rhodes_beast_killer_fleet
                 }
+            }
+
+            log = "RHODES BEAST: Killer fleet saved"
+        }
+
+        fromfrom = {
+            solar_system = {
+                save_global_event_target_as = rhodes_beast_wreck_system
+            }
+        }
+
+        if = {
+            limit = {
+                exists = event_target:rhodes_beast_killer_fleet
+            }
+
+            random_list = {
+                30 = {
+                    country_event = {
+                        id = rhodes_beast.250
+                    }
+                }
+
+                70 = {
+                    country_event = {
+                        id = rhodes_beast.251
+                    }
+                }
+            }
+        }
+
+        else = {
+            country_event = {
+                id = rhodes_beast.251
             }
         }
     }
@@ -396,7 +432,7 @@ country_event = {
 }
 
 ########################################
-# Beast existence watchdog
+# Beast - Missing army watchdog
 ########################################
 
 country_event = {
@@ -415,14 +451,26 @@ country_event = {
         }
 
         NOT = {
-            has_country_flag = rhodes_beast_missing_detected
+            has_country_flag = rhodes_beast_critical
+        }
+
+        NOT = {
+            has_country_flag = rhodes_beast_repairing
+        }
+
+        NOT = {
+            has_country_flag = rhodes_beast_destroyed
         }
     }
 
     immediate = {
-        set_country_flag = rhodes_beast_missing_detected
 
-        log = "RHODES BEAST: Watchdog detected missing army"
+        remove_country_flag = rhodes_beast_active
+
+        set_country_flag = rhodes_beast_missing_detected
+        set_country_flag = rhodes_beast_destroyed
+
+        log = "RHODES BEAST: Unclassified permanent loss"
     }
 }
 
@@ -482,5 +530,79 @@ country_event = {
                 }
             }
         }
+    }
+}
+
+########################################
+# Beast - Core detonation
+########################################
+
+country_event = {
+    id = rhodes_beast.250
+
+    title = rhodes_beast.250.name
+    desc = rhodes_beast.250.desc
+
+    picture = GFX_evt_ship_explosion
+
+    is_triggered_only = yes
+
+    immediate = {
+
+        set_country_flag = rhodes_beast_core_detonated
+
+        if = {
+            limit = {
+                exists = event_target:rhodes_beast_killer_fleet
+            }
+
+            destroy_fleet = {
+                target = event_target:rhodes_beast_killer_fleet
+                kill_leader = yes
+                destroy_template = no
+            }
+
+            log = "RHODES BEAST: Attacking fleet destroyed"
+        }
+
+        log = "RHODES BEAST: Core detonated"
+    }
+
+    option = {
+        name = rhodes_beast.250.a
+    }
+}
+
+########################################
+# Beast - Wreckage survived
+########################################
+
+country_event = {
+    id = rhodes_beast.251
+
+    title = rhodes_beast.251.name
+    desc = rhodes_beast.251.desc
+
+    picture = GFX_evt_ship_explosion
+
+    is_triggered_only = yes
+
+    immediate = {
+
+        set_country_flag = rhodes_beast_wreck_created
+
+        log = "RHODES BEAST: Wreckage outcome selected"
+
+        if = {
+            limit = {
+                exists = event_target:rhodes_beast_wreck_system
+            }
+
+            log = "RHODES BEAST: Wreck system saved"
+        }
+    }
+
+    option = {
+        name = rhodes_beast.251.a
     }
 }
