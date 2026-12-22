@@ -1,0 +1,122 @@
+########################################
+# Grant Beast technology reward
+########################################
+
+rhodes_beast_grant_technology = {
+
+    add_research_option = $TECH$
+
+    if = {
+        limit = {
+            has_origin = origin_rhodes_exodus
+        }
+
+        add_tech_progress = {
+            tech = $TECH$
+            progress = 0.5
+        }
+
+        log = "RHODES BEAST: Technology $TECH$ granted to Rhodes (50%)"
+    }
+    else = {
+
+        add_tech_progress = {
+            tech = $TECH$
+            progress = 0.25
+        }
+
+        log = "RHODES BEAST: Technology $TECH$ granted to foreign empire (25%)"
+    }
+}
+
+########################################
+# Select random Beast technology
+########################################
+
+rhodes_beast_random_technology = {
+
+    random_list = {
+
+        # Dark Matter Propulsion
+
+        1 = {
+            modifier = {
+                factor = 0
+                has_technology = tech_dark_matter_propulsion
+            }
+
+            rhodes_beast_grant_technology = {
+                TECH = tech_dark_matter_propulsion
+            }
+        }
+
+        # Dark Matter Deflectors
+
+        1 = {
+            modifier = {
+                factor = 0
+                has_technology = tech_dark_matter_deflector
+            }
+
+            rhodes_beast_grant_technology = {
+                TECH = tech_dark_matter_deflector
+            }
+        }
+
+        # Dark Matter Power
+
+        1 = {
+            modifier = {
+                factor = 0
+                has_technology = tech_dark_matter_power_core
+            }
+
+            rhodes_beast_grant_technology = {
+                TECH = tech_dark_matter_power_core
+            }
+        }
+
+        # Neutronium Armor
+
+        1 = {
+            modifier = {
+                factor = 0
+                has_technology = tech_ship_armor_5
+            }
+
+            rhodes_beast_grant_technology = {
+                TECH = tech_ship_armor_5
+            }
+        }
+
+        # Nanite Repair System
+
+        1 = {
+            modifier = {
+                factor = 0
+                has_technology = tech_nanite_repair_system
+            }
+
+            rhodes_beast_grant_technology = {
+                TECH = tech_nanite_repair_system
+            }
+        }
+
+        # Malevelon Quantum Targeting
+
+        1 = {
+            modifier = {
+                factor = 0
+                has_technology = tech_rhodes_quantum_targeting
+            }
+
+            hidden_effect = {
+                set_country_flag = rhodes_beast_quantum_targeting_access
+            }
+
+            rhodes_beast_grant_technology = {
+                TECH = tech_rhodes_quantum_targeting
+            }
+        }
+    }
+}

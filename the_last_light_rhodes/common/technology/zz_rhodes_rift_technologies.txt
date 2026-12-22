@@ -12,7 +12,10 @@ tech_rhodes_quantum_targeting = {
     is_rare = yes
 
     potential = {
-        has_origin = origin_rhodes_exodus
+        OR = {
+            has_origin = origin_rhodes_exodus
+            has_country_flag = rhodes_beast_quantum_targeting_access
+        }
     }
 
     weight = 0

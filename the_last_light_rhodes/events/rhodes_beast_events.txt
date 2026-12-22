@@ -695,10 +695,10 @@ ship_event = {
 
             log = "RHODES BEAST: Wreckage research completed"
 
-            # TEST MODE: Material reward - 100%
+            # TEST MODE: Technology reward - 100%
 
             country_event = {
-                id = rhodes_beast.262
+                id = rhodes_beast.263
             }
         }
 
@@ -888,6 +888,121 @@ country_event = {
 
         hidden_effect = {
             log = "RHODES BEAST: Material reward granted to foreign empire"
+        }
+    }
+}
+
+########################################
+# Beast wreckage - Technology reward
+# Event dispatcher
+########################################
+
+country_event = {
+    id = rhodes_beast.263
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    immediate = {
+
+        if = {
+            limit = {
+                rhodes_beast_all_reward_technologies_researched = yes
+            }
+
+            log = "RHODES BEAST: All reward technologies already researched"
+
+            country_event = {
+                id = rhodes_beast.261
+            }
+        }
+        else_if = {
+            limit = {
+                has_origin = origin_rhodes_exodus
+            }
+
+            country_event = {
+                id = rhodes_beast.2631
+            }
+        }
+        else = {
+            country_event = {
+                id = rhodes_beast.2632
+            }
+        }
+    }
+}
+
+########################################
+# Technology reward - Rhodes
+########################################
+
+country_event = {
+    id = rhodes_beast.2631
+
+    title = rhodes_beast.263.rhodes.name
+    desc = rhodes_beast.263.rhodes.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_beast.263.rhodes.a
+
+        if = {
+            limit = {
+                rhodes_beast_all_reward_technologies_researched = yes
+            }
+
+            country_event = {
+                id = rhodes_beast.261
+            }
+        }
+        else = {
+
+            rhodes_beast_random_technology = yes
+
+            hidden_effect = {
+                log = "RHODES BEAST: Technology reward granted to Rhodes"
+            }
+        }
+    }
+}
+
+########################################
+# Technology reward - Foreign empire
+########################################
+
+country_event = {
+    id = rhodes_beast.2632
+
+    title = rhodes_beast.263.foreign.name
+    desc = rhodes_beast.263.foreign.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_beast.263.foreign.a
+
+        if = {
+            limit = {
+                rhodes_beast_all_reward_technologies_researched = yes
+            }
+
+            country_event = {
+                id = rhodes_beast.261
+            }
+        }
+        else = {
+
+            rhodes_beast_random_technology = yes
+
+            hidden_effect = {
+                log = "RHODES BEAST: Technology reward granted to foreign empire"
+            }
         }
     }
 }

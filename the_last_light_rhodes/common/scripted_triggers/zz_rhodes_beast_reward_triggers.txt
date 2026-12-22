@@ -1,0 +1,18 @@
+########################################
+# All Beast reward technologies researched
+########################################
+
+rhodes_beast_all_reward_technologies_researched = {
+
+    has_technology = tech_dark_matter_propulsion
+
+    has_technology = tech_dark_matter_deflector
+
+    has_technology = tech_dark_matter_power_core
+
+    has_technology = tech_ship_armor_5
+
+    has_technology = tech_nanite_repair_system
+
+    has_technology = tech_rhodes_quantum_targeting
+}
