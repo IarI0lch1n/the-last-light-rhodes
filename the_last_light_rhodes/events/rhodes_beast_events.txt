@@ -758,7 +758,8 @@ country_event = {
 
     is_triggered_only = yes
 
-    immediate = {
+    option = {
+        name = rhodes_beast.261.rhodes.a
 
         add_resource = {
             physics_research = 5000
@@ -766,11 +767,9 @@ country_event = {
             engineering_research = 10000
         }
 
-        log = "RHODES BEAST: Scientific reward granted to Rhodes"
-    }
-
-    option = {
-        name = rhodes_beast.261.rhodes.a
+        hidden_effect = {
+            log = "RHODES BEAST: Scientific reward granted to Rhodes"
+        }
     }
 }
 
@@ -788,7 +787,8 @@ country_event = {
 
     is_triggered_only = yes
 
-    immediate = {
+    option = {
+        name = rhodes_beast.261.foreign.a
 
         add_resource = {
             physics_research = 5000
@@ -796,10 +796,8 @@ country_event = {
             engineering_research = 10000
         }
 
-        log = "RHODES BEAST: Scientific reward granted to foreign empire"
-    }
-
-    option = {
-        name = rhodes_beast.261.foreign.a
+        hidden_effect = {
+            log = "RHODES BEAST: Scientific reward granted to foreign empire"
+        }
     }
 }
