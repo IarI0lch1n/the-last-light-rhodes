@@ -716,48 +716,45 @@ ship_event = {
 
 ########################################
 # Beast wreckage - Scientific reward
+# Event dispatcher
 ########################################
 
 country_event = {
     id = rhodes_beast.261
 
-    title = {
-        trigger = {
-            has_origin = origin_rhodes_exodus
-        }
+    hide_window = yes
+    is_triggered_only = yes
 
-        text = rhodes_beast.261.name
-    }
+    immediate = {
 
-    title = {
-        trigger = {
-            NOT = {
+        if = {
+            limit = {
                 has_origin = origin_rhodes_exodus
             }
-        }
 
-        text = rhodes_beast.261.foreign.name
-    }
-
-    desc = {
-        trigger = {
-            has_origin = origin_rhodes_exodus
-        }
-
-        text = rhodes_beast.261.desc
-    }
-
-    desc = {
-        trigger = {
-            NOT = {
-                has_origin = origin_rhodes_exodus
+            country_event = {
+                id = rhodes_beast.2611
             }
         }
-
-        text = rhodes_beast.261.foreign.desc
+        else = {
+            country_event = {
+                id = rhodes_beast.2612
+            }
+        }
     }
+}
 
-    picture = GFX_evt_ship_travel
+########################################
+# Scientific reward - Rhodes
+########################################
+
+country_event = {
+    id = rhodes_beast.2611
+
+    title = rhodes_beast.261.rhodes.name
+    desc = rhodes_beast.261.rhodes.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
 
     is_triggered_only = yes
 
@@ -769,24 +766,40 @@ country_event = {
             engineering_research = 10000
         }
 
-        log = "RHODES BEAST: Scientific reward granted"
+        log = "RHODES BEAST: Scientific reward granted to Rhodes"
     }
 
     option = {
-        name = rhodes_beast.261.a
+        name = rhodes_beast.261.rhodes.a
+    }
+}
 
-        trigger = {
-            has_origin = origin_rhodes_exodus
+########################################
+# Scientific reward - Foreign empire
+########################################
+
+country_event = {
+    id = rhodes_beast.2612
+
+    title = rhodes_beast.261.foreign.name
+    desc = rhodes_beast.261.foreign.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    immediate = {
+
+        add_resource = {
+            physics_research = 5000
+            society_research = 5000
+            engineering_research = 10000
         }
+
+        log = "RHODES BEAST: Scientific reward granted to foreign empire"
     }
 
     option = {
         name = rhodes_beast.261.foreign.a
-
-        trigger = {
-            NOT = {
-                has_origin = origin_rhodes_exodus
-            }
-        }
     }
 }
