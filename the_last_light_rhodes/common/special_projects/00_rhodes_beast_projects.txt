@@ -8,24 +8,11 @@ special_project = {
     cost = 0
     days_to_research = 1800
 
-    tech_department = engineering
+    tech_department = engineering_technology
 
     picture = GFX_evt_astral_rift_riftworld_visit
 
     event_scope = planet_event
-
-    requirements = {
-        owner = {
-            has_origin = origin_rhodes_exodus
-            has_technology = tech_rhodes_beast
-
-            has_country_flag = rhodes_beast_construction_started
-
-            NOT = {
-                has_country_flag = rhodes_beast_ever_created
-            }
-        }
-    }
 
     on_success = {
         owner = {

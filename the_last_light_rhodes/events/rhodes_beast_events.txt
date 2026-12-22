@@ -294,3 +294,118 @@ country_event = {
         log = "RHODES BEAST: Manual disband detected"
     }
 }
+
+########################################
+# Beast transport destroyed
+########################################
+
+country_event = {
+    id = rhodes_beast.230
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        has_country_flag = rhodes_beast_active
+
+        fromfrom = {
+            OR = {
+                has_ship_flag = rhodes_beast_transport_ship
+
+                has_army = {
+                    army_type = rhodes_beast_army
+                }
+            }
+        }
+    }
+
+    immediate = {
+        log = "RHODES BEAST: Transport destruction detected"
+
+        if = {
+            limit = {
+                exists = from
+            }
+
+            log = "RHODES BEAST: Attacker country detected"
+        }
+
+        if = {
+            limit = {
+                exists = fromfromfrom
+            }
+
+            log = "RHODES BEAST: Attacker ship detected"
+
+            fromfromfrom = {
+                if = {
+                    limit = {
+                        exists = fleet
+                    }
+
+                    log = "RHODES BEAST: Attacker fleet detected"
+                }
+            }
+        }
+    }
+}
+
+########################################
+# Beast transport disbanded
+########################################
+
+country_event = {
+    id = rhodes_beast.231
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        has_country_flag = rhodes_beast_active
+
+        from = {
+            OR = {
+                has_ship_flag = rhodes_beast_transport_ship
+
+                has_army = {
+                    army_type = rhodes_beast_army
+                }
+            }
+        }
+    }
+
+    immediate = {
+        log = "RHODES BEAST: Transport disband detected"
+    }
+}
+
+########################################
+# Beast existence watchdog
+########################################
+
+country_event = {
+    id = rhodes_beast.240
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        has_country_flag = rhodes_beast_active
+
+        NOT = {
+            any_owned_army = {
+                army_type = rhodes_beast_army
+            }
+        }
+
+        NOT = {
+            has_country_flag = rhodes_beast_missing_detected
+        }
+    }
+
+    immediate = {
+        set_country_flag = rhodes_beast_missing_detected
+
+        log = "RHODES BEAST: Watchdog detected missing army"
+    }
+}
