@@ -1,0 +1,30 @@
+########################################
+# Beast wreckage research
+########################################
+
+special_project = {
+    key = "RHODES_BEAST_WRECK_RESEARCH"
+
+    days_to_research = 180
+
+    tech_department = engineering_technology
+
+    timelimit = -1
+
+    picture = GFX_evt_ship_travel
+
+    icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+
+    event_scope = ship_event
+
+    requirements = {
+        shipclass_science_ship = 1
+        leader = scientist
+    }
+
+    on_success = {
+        ship_event = {
+            id = rhodes_beast.260
+        }
+    }
+}

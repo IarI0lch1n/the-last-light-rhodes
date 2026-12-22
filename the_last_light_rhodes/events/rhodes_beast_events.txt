@@ -543,7 +543,7 @@ country_event = {
     title = rhodes_beast.250.name
     desc = rhodes_beast.250.desc
 
-    picture = GFX_evt_ship_explosion
+    picture = GFX_evt_nuclear_explosion
 
     is_triggered_only = yes
 
@@ -583,26 +583,210 @@ country_event = {
     title = rhodes_beast.251.name
     desc = rhodes_beast.251.desc
 
-    picture = GFX_evt_ship_explosion
+    picture = GFX_evt_ship_travel
 
     is_triggered_only = yes
 
     immediate = {
 
-        set_country_flag = rhodes_beast_wreck_created
-
-        log = "RHODES BEAST: Wreckage outcome selected"
+        save_event_target_as = rhodes_beast_owner
 
         if = {
             limit = {
                 exists = event_target:rhodes_beast_wreck_system
+
+                NOT = {
+                    has_country_flag = rhodes_beast_wreck_created
+                }
             }
 
-            log = "RHODES BEAST: Wreck system saved"
+            set_country_flag = rhodes_beast_wreck_created
+
+            create_ambient_object = {
+                type = "large_debris_object"
+                location = event_target:rhodes_beast_wreck_system
+            }
+
+            last_created_ambient_object = {
+                save_global_event_target_as = rhodes_beast_wreck
+
+                enable_special_project = {
+                    name = "RHODES_BEAST_WRECK_RESEARCH"
+                    location = this
+                    owner = root
+                }
+            }
+
+            log = "RHODES BEAST: Physical wreckage created"
+            log = "RHODES BEAST: Rhodes research project enabled"
+
+            # Foreign empires may study the wreckage
+            # unless Rhodes has Enigmatic Engineering.
+
+            if = {
+                limit = {
+                    NOT = {
+                        has_ascension_perk = ap_enigmatic_engineering
+                    }
+                }
+
+                every_country = {
+                    limit = {
+                        is_country_type = default
+
+                        NOT = {
+                            is_same_value = root
+                        }
+
+                        has_communications = root
+                    }
+
+                    save_event_target_as = rhodes_beast_researcher
+
+                    event_target:rhodes_beast_wreck = {
+                        enable_special_project = {
+                            name = "RHODES_BEAST_WRECK_RESEARCH"
+                            location = this
+                            owner = event_target:rhodes_beast_researcher
+                        }
+                    }
+
+                    log = "RHODES BEAST: Foreign research project enabled"
+                }
+            }
+
+            else = {
+                log = "RHODES BEAST: Enigmatic Engineering protects wreckage"
+            }
         }
     }
 
     option = {
         name = rhodes_beast.251.a
+    }
+}
+
+########################################
+# Beast wreckage research completed
+########################################
+
+ship_event = {
+    id = rhodes_beast.260
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        exists = owner
+
+        exists = event_target:rhodes_beast_wreck
+
+        NOT = {
+            has_global_flag = rhodes_beast_wreck_researched
+        }
+    }
+
+    immediate = {
+
+        set_global_flag = rhodes_beast_wreck_researched
+
+        owner = {
+            set_country_flag = rhodes_beast_wreck_research_winner
+
+            log = "RHODES BEAST: Wreckage research completed"
+
+            country_event = {
+                id = rhodes_beast.261
+            }
+        }
+
+        every_country = {
+            abort_special_project = {
+                type = "RHODES_BEAST_WRECK_RESEARCH"
+                location = event_target:rhodes_beast_wreck
+            }
+        }
+
+        destroy_ambient_object = event_target:rhodes_beast_wreck
+
+        log = "RHODES BEAST: Remaining research projects cancelled"
+        log = "RHODES BEAST: Physical wreckage removed"
+    }
+}
+
+########################################
+# Beast wreckage - Scientific reward
+########################################
+
+country_event = {
+    id = rhodes_beast.261
+
+    title = {
+        trigger = {
+            has_origin = origin_rhodes_exodus
+        }
+
+        text = rhodes_beast.261.name
+    }
+
+    title = {
+        trigger = {
+            NOT = {
+                has_origin = origin_rhodes_exodus
+            }
+        }
+
+        text = rhodes_beast.261.foreign.name
+    }
+
+    desc = {
+        trigger = {
+            has_origin = origin_rhodes_exodus
+        }
+
+        text = rhodes_beast.261.desc
+    }
+
+    desc = {
+        trigger = {
+            NOT = {
+                has_origin = origin_rhodes_exodus
+            }
+        }
+
+        text = rhodes_beast.261.foreign.desc
+    }
+
+    picture = GFX_evt_ship_travel
+
+    is_triggered_only = yes
+
+    immediate = {
+
+        add_resource = {
+            physics_research = 5000
+            society_research = 5000
+            engineering_research = 10000
+        }
+
+        log = "RHODES BEAST: Scientific reward granted"
+    }
+
+    option = {
+        name = rhodes_beast.261.a
+
+        trigger = {
+            has_origin = origin_rhodes_exodus
+        }
+    }
+
+    option = {
+        name = rhodes_beast.261.foreign.a
+
+        trigger = {
+            NOT = {
+                has_origin = origin_rhodes_exodus
+            }
+        }
     }
 }
