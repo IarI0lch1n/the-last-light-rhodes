@@ -695,10 +695,43 @@ ship_event = {
 
             log = "RHODES BEAST: Wreckage research completed"
 
-            # TEST MODE: Relic reward - 100%
+            random_list = {
 
-            country_event = {
-                id = rhodes_beast.264
+                # Scientific reward - 40%
+                40 = {
+                    log = "RHODES BEAST: Scientific reward selected"
+
+                    country_event = {
+                        id = rhodes_beast.261
+                    }
+                }
+
+                # Material reward - 30%
+                30 = {
+                    log = "RHODES BEAST: Material reward selected"
+
+                    country_event = {
+                        id = rhodes_beast.262
+                    }
+                }
+
+                # Technology reward - 20%
+                20 = {
+                    log = "RHODES BEAST: Technology reward selected"
+
+                    country_event = {
+                        id = rhodes_beast.263
+                    }
+                }
+
+                # Beast Core relic - 10%
+                10 = {
+                    log = "RHODES BEAST: Relic reward selected"
+
+                    country_event = {
+                        id = rhodes_beast.264
+                    }
+                }
             }
         }
 
