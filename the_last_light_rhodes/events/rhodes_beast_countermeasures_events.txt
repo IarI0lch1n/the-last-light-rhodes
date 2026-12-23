@@ -1,0 +1,123 @@
+namespace = rhodes_beast_countermeasures
+
+planet_event = {
+    id = rhodes_beast_countermeasures.100
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        has_ground_combat = yes
+
+        OR = {
+            any_ground_combat_attacker = {
+                army_type = rhodes_beast_army
+            }
+
+            any_ground_combat_defender = {
+                army_type = rhodes_beast_army
+            }
+        }
+    }
+
+    immediate = {
+
+        # Beast is attacking
+
+        every_ground_combat_attacker = {
+            limit = {
+                army_type = rhodes_beast_army
+                is_in_frontline = yes
+
+                owner = {
+                    has_origin = origin_rhodes_exodus
+                }
+            }
+
+            save_event_target_as = rhodes_counter_beast
+
+            owner = {
+                save_event_target_as = rhodes_counter_owner
+            }
+
+            root = {
+                random_ground_combat_defender = {
+                    limit = {
+                        owner = {
+                            is_at_war_with = event_target:rhodes_counter_owner
+                        }
+                    }
+
+                    owner = {
+                        save_event_target_as = rhodes_counter_enemy
+                    }
+
+                    log = "RHODES COUNTER: Enemy defender detected"
+
+                    event_target:rhodes_counter_beast = {
+                        if = {
+                            limit = {
+                                event_target:rhodes_counter_enemy = {
+                                    has_country_flag = rhodes_beast_counter_test
+                                }
+                            }
+
+                            damage_army = 250
+
+                            log = "RHODES COUNTER: Test damage applied to attacking Beast"
+                        }
+                    }
+                }
+            }
+        }
+
+        # Beast is defending
+
+        every_ground_combat_defender = {
+            limit = {
+                army_type = rhodes_beast_army
+                is_in_frontline = yes
+
+                owner = {
+                    has_origin = origin_rhodes_exodus
+                }
+            }
+
+            save_event_target_as = rhodes_counter_beast
+
+            owner = {
+                save_event_target_as = rhodes_counter_owner
+            }
+
+            root = {
+                random_ground_combat_attacker = {
+                    limit = {
+                        owner = {
+                            is_at_war_with = event_target:rhodes_counter_owner
+                        }
+                    }
+
+                    owner = {
+                        save_event_target_as = rhodes_counter_enemy
+                    }
+
+                    log = "RHODES COUNTER: Enemy attacker detected"
+
+                    event_target:rhodes_counter_beast = {
+                        if = {
+                            limit = {
+                                event_target:rhodes_counter_enemy = {
+                                    has_country_flag = rhodes_beast_counter_test
+                                }
+                            }
+
+                            damage_army = 250
+
+                            log = "RHODES COUNTER: Test damage applied to defending Beast"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

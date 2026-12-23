@@ -89,25 +89,27 @@ astral_rift_event = {
     option = {
         name = rhodes_rift.1.a
 
-        random_list = {
-            # Legacy of the Factions - 80%
-            80 = {
-                set_next_astral_rift_event = {
-                    id = rhodes_rift.10
+        hidden_effect = {
+            random_list = {
+                # Legacy of the Factions - 80%
+                80 = {
+                    set_next_astral_rift_event = {
+                        id = rhodes_rift.10
+                    }
                 }
-            }
 
-            # Ray - 15%
-            15 = {
-                set_next_astral_rift_event = {
-                    id = rhodes_rift.11
+                # Ray - 15%
+                15 = {
+                    set_next_astral_rift_event = {
+                        id = rhodes_rift.11
+                    }
                 }
-            }
 
-            # Beast - 5%
-            5 = {
-                set_next_astral_rift_event = {
-                    id = rhodes_rift.12
+                # Beast - 5%
+                5 = {
+                    set_next_astral_rift_event = {
+                        id = rhodes_rift.12
+                    }
                 }
             }
         }
@@ -141,25 +143,27 @@ astral_rift_event = {
     option = {
         name = rhodes_rift.10.a
 
-        random_list = {
-            # Scientific Archives
-            50 = {
-                set_next_astral_rift_event = {
-                    id = rhodes_rift.20
+        hidden_effect = {
+            random_list = {
+                # Scientific Archives
+                50 = {
+                    set_next_astral_rift_event = {
+                        id = rhodes_rift.20
+                    }
                 }
-            }
 
-            # Mega-Engineering
-            30 = {
-                set_next_astral_rift_event = {
-                    id = rhodes_rift.21
+                # Mega-Engineering
+                30 = {
+                    set_next_astral_rift_event = {
+                        id = rhodes_rift.21
+                    }
                 }
-            }
 
-            # Quantum Targeting System
-            20 = {
-                set_next_astral_rift_event = {
-                    id = rhodes_rift.22
+                # Quantum Targeting System
+                20 = {
+                    set_next_astral_rift_event = {
+                        id = rhodes_rift.22
+                    }
                 }
             }
         }

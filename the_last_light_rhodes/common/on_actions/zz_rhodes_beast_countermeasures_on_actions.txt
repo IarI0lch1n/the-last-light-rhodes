@@ -1,0 +1,5 @@
+on_ground_combat_devastation = {
+    events = {
+        rhodes_beast_countermeasures.100
+    }
+}
