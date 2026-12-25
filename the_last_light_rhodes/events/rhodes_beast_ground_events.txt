@@ -30,3 +30,313 @@ country_event = {
         }
     }
 }
+
+########################################
+# Recovery project manager
+########################################
+
+country_event = {
+    id = rhodes_beast_ground.100
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        OR = {
+            rhodes_beast_recovery_available = yes
+
+            has_special_project = RHODES_BEAST_EVACUATION
+            has_special_project = RHODES_BEAST_CAPTURE
+        }
+    }
+
+    immediate = {
+
+        # Remove projects when recovery is no longer possible
+
+        if = {
+            limit = {
+                NOT = {
+                    rhodes_beast_can_recover = yes
+                }
+            }
+
+            if = {
+                limit = {
+                    has_special_project = RHODES_BEAST_EVACUATION
+                }
+
+                abort_special_project = {
+                    type = RHODES_BEAST_EVACUATION
+                    location = event_target:rhodes_beast_crash_site
+                }
+
+                log = "RHODES BEAST GROUND: Evacuation project cancelled"
+            }
+
+            if = {
+                limit = {
+                    has_special_project = RHODES_BEAST_CAPTURE
+                }
+
+                abort_special_project = {
+                    type = RHODES_BEAST_CAPTURE
+                    location = event_target:rhodes_beast_crash_site
+                }
+
+                log = "RHODES BEAST GROUND: Capture project cancelled"
+            }
+        }
+
+        # Enable project for the current controller
+
+        else = {
+
+            # Rhodes evacuation
+
+            if = {
+                limit = {
+                    has_origin = origin_rhodes_exodus
+
+                    NOT = {
+                        has_special_project = RHODES_BEAST_EVACUATION
+                    }
+                }
+
+                event_target:rhodes_beast_crash_site = {
+                    enable_special_project = {
+                        name = "RHODES_BEAST_EVACUATION"
+                        location = this
+                        owner = root
+                    }
+                }
+
+                log = "RHODES BEAST GROUND: Evacuation project enabled"
+            }
+
+            # Foreign capture
+
+            else_if = {
+                limit = {
+                    NOT = {
+                        has_origin = origin_rhodes_exodus
+                    }
+
+                    NOT = {
+                        has_special_project = RHODES_BEAST_CAPTURE
+                    }
+                }
+
+                event_target:rhodes_beast_crash_site = {
+                    enable_special_project = {
+                        name = "RHODES_BEAST_CAPTURE"
+                        location = this
+                        owner = root
+                    }
+                }
+
+                log = "RHODES BEAST GROUND: Capture project enabled"
+
+                country_event = {
+                    id = rhodes_beast_ground.10
+                }
+            }
+        }
+    }
+}
+
+########################################
+# Foreign empire discovers damaged Beast
+########################################
+
+country_event = {
+    id = rhodes_beast_ground.10
+
+    title = rhodes_beast_ground.10.name
+    desc = rhodes_beast_ground.10.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    trigger = {
+        rhodes_beast_can_recover = yes
+
+        NOT = {
+            has_origin = origin_rhodes_exodus
+        }
+    }
+
+    option = {
+        name = rhodes_beast_ground.10.a
+
+        custom_tooltip = rhodes_beast_ground.capture_tt
+    }
+}
+
+########################################
+# Successful extraction
+########################################
+
+country_event = {
+    id = rhodes_beast_ground.20
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        rhodes_beast_can_recover = yes
+    }
+
+    immediate = {
+
+        # Lock recovery state immediately
+
+        event_target:rhodes_beast_crash_owner = {
+            remove_country_flag = rhodes_beast_critical
+            remove_country_flag = rhodes_beast_recovery_window
+            remove_country_flag = rhodes_beast_active
+        }
+
+        # Register the new owner
+
+        save_global_event_target_as = rhodes_beast_repair_owner
+
+        set_country_flag = rhodes_beast_repairing
+
+        set_timed_country_flag = {
+            flag = rhodes_beast_repair_timer
+            days = 7200
+        }
+
+        log = "RHODES BEAST GROUND: Extraction successful"
+        log = "RHODES BEAST GROUND: Repair owner saved"
+        log = "RHODES BEAST GROUND: Twenty-year repair started"
+
+        # Cancel all competing projects
+
+        every_country = {
+
+            if = {
+                limit = {
+                    has_special_project = RHODES_BEAST_EVACUATION
+                }
+
+                abort_special_project = {
+                    type = RHODES_BEAST_EVACUATION
+                    location = event_target:rhodes_beast_crash_site
+                }
+            }
+
+            if = {
+                limit = {
+                    has_special_project = RHODES_BEAST_CAPTURE
+                }
+
+                abort_special_project = {
+                    type = RHODES_BEAST_CAPTURE
+                    location = event_target:rhodes_beast_crash_site
+                }
+            }
+        }
+
+        log = "RHODES BEAST GROUND: Competing projects cancelled"
+
+        # Rhodes recovered the Beast
+
+        if = {
+            limit = {
+                has_origin = origin_rhodes_exodus
+            }
+
+            remove_country_flag = rhodes_beast_captured
+
+            log = "RHODES BEAST GROUND: Beast recovered by Rhodes"
+
+            country_event = {
+                id = rhodes_beast_ground.21
+            }
+        }
+
+        # Foreign empire captured the Beast
+
+        else = {
+            set_country_flag = rhodes_beast_captured
+
+            event_target:rhodes_beast_crash_owner = {
+                set_country_flag = rhodes_beast_lost_to_foreign_empire
+
+                country_event = {
+                    id = rhodes_beast_ground.23
+                }
+            }
+
+            log = "RHODES BEAST GROUND: Beast captured by foreign empire"
+
+            country_event = {
+                id = rhodes_beast_ground.22
+            }
+        }
+    }
+}
+
+########################################
+# Rhodes - Successful evacuation
+########################################
+
+country_event = {
+    id = rhodes_beast_ground.21
+
+    title = rhodes_beast_ground.21.name
+    desc = rhodes_beast_ground.21.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_beast_ground.21.a
+
+        custom_tooltip = rhodes_beast_ground.repair_tt
+    }
+}
+
+########################################
+# Foreign empire - Successful capture
+########################################
+
+country_event = {
+    id = rhodes_beast_ground.22
+
+    title = rhodes_beast_ground.22.name
+    desc = rhodes_beast_ground.22.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_beast_ground.22.a
+
+        custom_tooltip = rhodes_beast_ground.foreign_repair_tt
+    }
+}
+
+########################################
+# Rhodes - Beast lost to another empire
+########################################
+
+country_event = {
+    id = rhodes_beast_ground.23
+
+    title = rhodes_beast_ground.23.name
+    desc = rhodes_beast_ground.23.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_beast_ground.23.a
+    }
+}

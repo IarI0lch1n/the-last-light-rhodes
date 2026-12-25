@@ -1,0 +1,59 @@
+########################################
+# Beast - Emergency evacuation
+########################################
+
+special_project = {
+    key = "RHODES_BEAST_EVACUATION"
+
+    cost = 0
+    days_to_research = 180
+    timelimit = -1
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+    location = yes
+
+    event_scope = ship_event
+
+    requirements = {
+        shipclass_transport = 1
+        assault_armies = 1
+    }
+
+    on_success = {
+        owner = {
+            country_event = {
+                id = rhodes_beast_ground.20
+            }
+        }
+    }
+}
+
+########################################
+# Beast - Foreign capture
+########################################
+
+special_project = {
+    key = "RHODES_BEAST_CAPTURE"
+
+    cost = 0
+    days_to_research = 180
+    timelimit = -1
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+    location = yes
+
+    event_scope = ship_event
+
+    requirements = {
+        shipclass_transport = 1
+        assault_armies = 1
+    }
+
+    on_success = {
+        owner = {
+            country_event = {
+                id = rhodes_beast_ground.20
+            }
+        }
+    }
+}

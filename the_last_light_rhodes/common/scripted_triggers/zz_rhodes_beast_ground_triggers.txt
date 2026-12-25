@@ -1,0 +1,34 @@
+########################################
+# Beast - Recovery window
+########################################
+
+rhodes_beast_recovery_available = {
+    exists = event_target:rhodes_beast_crash_owner
+    exists = event_target:rhodes_beast_crash_site
+
+    event_target:rhodes_beast_crash_owner = {
+        has_country_flag = rhodes_beast_critical
+        has_country_flag = rhodes_beast_recovery_window
+
+        NOT = {
+            has_country_flag = rhodes_beast_destroyed
+        }
+    }
+}
+
+########################################
+# Beast - Recovery eligibility
+# Scope: country
+########################################
+
+rhodes_beast_can_recover = {
+    rhodes_beast_recovery_available = yes
+
+    event_target:rhodes_beast_crash_site = {
+        exists = controller
+
+        controller = {
+            is_same_value = root
+        }
+    }
+}
