@@ -1,6 +1,42 @@
+########################################
+# Original Beast
+########################################
+
 rhodes_beast_army = {
     damage = 2222.2222
     health = 100
+
+    has_morale = no
+    has_species = no
+
+    morale_damage = 1.0
+    collateral_damage = 5.0
+    war_exhaustion = 0.5
+
+    time = 1800
+
+    icon = GFX_army_type_machine_assault
+
+    army_modifier = {
+        army_experience_gain_mult = -1.0
+    }
+
+    potential_country = {
+        always = no
+    }
+
+    resources = {
+        category = armies
+    }
+}
+
+########################################
+# Captured Beast
+########################################
+
+rhodes_beast_captured_army = {
+    damage = 1111.1111
+    health = 50
 
     has_morale = no
     has_species = no

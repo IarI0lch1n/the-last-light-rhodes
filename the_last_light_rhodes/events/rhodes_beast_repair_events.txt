@@ -1,0 +1,129 @@
+namespace = rhodes_beast_repair
+
+########################################
+# Repair completion manager
+########################################
+
+country_event = {
+    id = rhodes_beast_repair.100
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        has_country_flag = rhodes_beast_repairing
+
+        NOT = {
+            has_country_flag = rhodes_beast_repair_timer
+        }
+
+        NOT = {
+            has_country_flag = rhodes_beast_active
+        }
+
+        NOT = {
+            has_country_flag = rhodes_beast_destroyed
+        }
+
+        exists = capital_scope
+
+        exists = event_target:rhodes_beast_repair_owner
+
+        is_same_value = event_target:rhodes_beast_repair_owner
+
+        NOT = {
+            any_country = {
+                any_owned_army = {
+                    OR = {
+                        army_type = rhodes_beast_army
+                        army_type = rhodes_beast_captured_army
+                    }
+                }
+            }
+        }
+    }
+
+    immediate = {
+
+        log = "RHODES BEAST REPAIR: Repair timer completed"
+
+        remove_country_flag = rhodes_beast_repairing
+        remove_country_flag = rhodes_beast_repair_timer
+        remove_country_flag = rhodes_beast_critical
+        remove_country_flag = rhodes_beast_recovery_window
+        remove_country_flag = rhodes_beast_missing_detected
+
+        rhodes_create_beast_army = yes
+
+        log = "RHODES BEAST REPAIR: Beast restored"
+
+        if = {
+            limit = {
+                has_origin = origin_rhodes_exodus
+            }
+
+            remove_country_flag = rhodes_beast_captured
+            remove_country_flag = rhodes_beast_lost_to_foreign_empire
+
+            set_country_flag = rhodes_beast_ever_created
+
+            log = "RHODES BEAST REPAIR: Original Beast restored"
+
+            country_event = {
+                id = rhodes_beast_repair.1
+            }
+        }
+
+        else = {
+            set_country_flag = rhodes_beast_captured
+
+            log = "RHODES BEAST REPAIR: Captured Beast restored"
+
+            country_event = {
+                id = rhodes_beast_repair.2
+            }
+        }
+    }
+}
+
+########################################
+# Original Beast restored
+########################################
+
+country_event = {
+    id = rhodes_beast_repair.1
+
+    title = rhodes_beast_repair.1.name
+    desc = rhodes_beast_repair.1.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_beast_repair.1.a
+
+        custom_tooltip = rhodes_beast_repair.original_tt
+    }
+}
+
+########################################
+# Captured Beast restored
+########################################
+
+country_event = {
+    id = rhodes_beast_repair.2
+
+    title = rhodes_beast_repair.2.name
+    desc = rhodes_beast_repair.2.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_beast_repair.2.a
+
+        custom_tooltip = rhodes_beast_repair.captured_tt
+    }
+}

@@ -1,5 +1,6 @@
 ########################################
-# Rhodes - Create Beast Transport
+# Create Beast Transport
+# Scope: country
 ########################################
 
 rhodes_create_beast_army = {
@@ -14,10 +15,26 @@ rhodes_create_beast_army = {
         effect = {
             set_owner = root
 
-            create_army_transport = {
-                ship_name = "NAME_Rhodes_Beast"
-                army_name = "NAME_Rhodes_Beast"
-                army_type = "rhodes_beast_army"
+            if = {
+                limit = {
+                    root = {
+                        has_origin = origin_rhodes_exodus
+                    }
+                }
+
+                create_army_transport = {
+                    ship_name = "NAME_Rhodes_Beast"
+                    army_name = "NAME_Rhodes_Beast"
+                    army_type = "rhodes_beast_army"
+                }
+            }
+
+            else = {
+                create_army_transport = {
+                    ship_name = "NAME_Rhodes_Beast"
+                    army_name = "NAME_Rhodes_Beast"
+                    army_type = "rhodes_beast_captured_army"
+                }
             }
 
             set_location = {
@@ -33,6 +50,8 @@ rhodes_create_beast_army = {
             }
         }
     }
+
+    save_global_event_target_as = rhodes_beast_current_owner
 
     set_country_flag = rhodes_beast_active
 

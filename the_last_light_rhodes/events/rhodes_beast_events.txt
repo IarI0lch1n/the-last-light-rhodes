@@ -226,7 +226,10 @@ country_event = {
         has_country_flag = rhodes_beast_active
 
         from = {
-            army_type = rhodes_beast_army
+            OR = {
+                army_type = rhodes_beast_army
+                army_type = rhodes_beast_captured_army
+            }
         }
 
         exists = fromfromfrom
@@ -302,8 +305,9 @@ country_event = {
     is_triggered_only = yes
 
     trigger = {
-        from = {
+        OR = {
             army_type = rhodes_beast_army
+            army_type = rhodes_beast_captured_army
         }
     }
 
@@ -324,7 +328,10 @@ country_event = {
 
     trigger = {
         from = {
-            army_type = rhodes_beast_army
+            OR = {
+                army_type = rhodes_beast_army
+                army_type = rhodes_beast_captured_army
+            }
         }
     }
 
@@ -484,7 +491,10 @@ country_event = {
 
         NOT = {
             any_owned_army = {
-                army_type = rhodes_beast_army
+                OR = {
+                    army_type = rhodes_beast_army
+                    army_type = rhodes_beast_captured_army
+                }
             }
         }
 
