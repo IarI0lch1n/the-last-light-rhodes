@@ -118,12 +118,13 @@ rhodes_beast_counter_encounter = {
 rhodes_beast_counter_reset = {
 
     remove_country_flag = rhodes_counter_active
+
     remove_country_flag = rhodes_counter_stage_1
     remove_country_flag = rhodes_counter_stage_2
     remove_country_flag = rhodes_counter_stage_3
     remove_country_flag = rhodes_counter_stage_4
-    remove_country_flag = rhodes_counter_warning_sent
 
+    remove_country_flag = rhodes_counter_warning_sent
     remove_country_flag = rhodes_beast_counter_test
 
     if = {

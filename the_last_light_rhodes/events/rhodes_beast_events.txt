@@ -213,7 +213,7 @@ country_event = {
 }
 
 ########################################
-# Beast destroyed in ground combat
+# Beast critically damaged in ground combat
 ########################################
 
 country_event = {
@@ -223,32 +223,71 @@ country_event = {
     is_triggered_only = yes
 
     trigger = {
+        has_country_flag = rhodes_beast_active
+
         from = {
             army_type = rhodes_beast_army
+        }
+
+        exists = fromfromfrom
+
+        NOT = {
+            has_country_flag = rhodes_beast_critical
+        }
+
+        NOT = {
+            has_country_flag = rhodes_beast_destroyed
         }
     }
 
     immediate = {
-        log = "RHODES BEAST: Ground combat destruction detected"
+
+        # Save the current owner
+
+        save_global_event_target_as = rhodes_beast_crash_owner
+
+        # Save the opposing empire
 
         if = {
             limit = {
                 exists = fromfrom
             }
 
-            log = "RHODES BEAST: Ground combat opponent scope exists"
+            fromfrom = {
+                save_global_event_target_as = rhodes_beast_crash_enemy
+            }
+
+            log = "RHODES BEAST GROUND: Enemy saved"
         }
 
-        if = {
-            limit = {
-                exists = fromfromfrom
-            }
+        # Update Beast state
 
-            fromfromfrom = {
-                save_global_event_target_as = rhodes_beast_crash_site
-            }
+        remove_country_flag = rhodes_beast_active
 
-            log = "RHODES BEAST: Crash site saved"
+        set_country_flag = rhodes_beast_critical
+
+        # Save the crash location
+
+        fromfromfrom = {
+
+            save_global_event_target_as = rhodes_beast_crash_site
+
+            set_planet_flag = rhodes_beast_crash_site
+
+            set_timed_planet_flag = {
+                flag = rhodes_beast_recovery_window
+                days = 1800
+            }
+        }
+
+        log = "RHODES BEAST GROUND: Critical damage confirmed"
+        log = "RHODES BEAST GROUND: Active flag removed"
+        log = "RHODES BEAST GROUND: Critical flag applied"
+        log = "RHODES BEAST GROUND: Crash site saved"
+        log = "RHODES BEAST GROUND: Recovery countdown started"
+
+        country_event = {
+            id = rhodes_beast_ground.1
         }
     }
 }

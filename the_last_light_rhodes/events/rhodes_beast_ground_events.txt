@@ -1,0 +1,32 @@
+namespace = rhodes_beast_ground
+
+########################################
+# Critical damage notification
+########################################
+
+country_event = {
+    id = rhodes_beast_ground.1
+
+    title = rhodes_beast_ground.1.name
+    desc = rhodes_beast_ground.1.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    trigger = {
+        has_country_flag = rhodes_beast_critical
+
+        exists = event_target:rhodes_beast_crash_site
+    }
+
+    option = {
+        name = rhodes_beast_ground.1.a
+
+        custom_tooltip = rhodes_beast_ground.critical_tt
+
+        hidden_effect = {
+            log = "RHODES BEAST GROUND: Owner notified"
+        }
+    }
+}
