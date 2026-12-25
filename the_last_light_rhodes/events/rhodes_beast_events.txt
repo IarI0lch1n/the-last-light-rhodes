@@ -242,11 +242,11 @@ country_event = {
 
     immediate = {
 
-        # Save the current owner
+        # Save original owner
 
         save_global_event_target_as = rhodes_beast_crash_owner
 
-        # Save the opposing empire
+        # Save opposing empire
 
         if = {
             limit = {
@@ -266,18 +266,17 @@ country_event = {
 
         set_country_flag = rhodes_beast_critical
 
-        # Save the crash location
+        # Save crash location
 
         fromfromfrom = {
-
             save_global_event_target_as = rhodes_beast_crash_site
+        }
 
-            set_planet_flag = rhodes_beast_crash_site
+        # Start five-year recovery countdown
 
-            set_timed_planet_flag = {
-                flag = rhodes_beast_recovery_window
-                days = 1800
-            }
+        set_timed_country_flag = {
+            flag = rhodes_beast_recovery_window
+            days = 1800
         }
 
         log = "RHODES BEAST GROUND: Critical damage confirmed"
