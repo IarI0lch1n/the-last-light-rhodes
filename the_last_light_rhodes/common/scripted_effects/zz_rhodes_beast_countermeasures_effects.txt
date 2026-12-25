@@ -1,0 +1,172 @@
+########################################
+# Encounter with the Beast
+# Scope: enemy country
+########################################
+
+rhodes_beast_counter_encounter = {
+
+    # First encounter during the war
+
+    if = {
+        limit = {
+            NOT = {
+                has_country_flag = rhodes_counter_active
+            }
+        }
+
+        set_country_flag = rhodes_counter_active
+
+        enable_special_project = {
+            name = "RHODES_COUNTER_STAGE_1"
+            owner = this
+            location = this
+        }
+
+        country_event = {
+            id = rhodes_beast_countermeasures.1
+        }
+
+        log = "RHODES COUNTER: First encounter registered"
+        log = "RHODES COUNTER: Stage I project enabled"
+    }
+
+    # Warn Rhodes after the enemy completes stage I
+    # and encounters the Beast again
+
+    if = {
+        limit = {
+            has_country_flag = rhodes_counter_stage_1
+
+            NOT = {
+                has_country_flag = rhodes_counter_warning_sent
+            }
+        }
+
+        set_country_flag = rhodes_counter_warning_sent
+
+        event_target:rhodes_counter_owner = {
+            country_event = {
+                id = rhodes_beast_countermeasures.2
+            }
+        }
+
+        log = "RHODES COUNTER: Warning sent to Rhodes"
+    }
+
+    # Stage IV - 100%
+
+    if = {
+        limit = {
+            has_country_flag = rhodes_counter_stage_4
+        }
+
+        event_target:rhodes_counter_beast = {
+            damage_army = 250
+
+            log = "RHODES COUNTER: Stage IV damage applied"
+        }
+    }
+
+    # Stage III - 75%
+
+    else_if = {
+        limit = {
+            has_country_flag = rhodes_counter_stage_3
+        }
+
+        event_target:rhodes_counter_beast = {
+            damage_army = 187.5
+
+            log = "RHODES COUNTER: Stage III damage applied"
+        }
+    }
+
+    # Stage II - 50%
+
+    else_if = {
+        limit = {
+            has_country_flag = rhodes_counter_stage_2
+        }
+
+        event_target:rhodes_counter_beast = {
+            damage_army = 125
+
+            log = "RHODES COUNTER: Stage II damage applied"
+        }
+    }
+
+    # Stage I - 25%
+
+    else_if = {
+        limit = {
+            has_country_flag = rhodes_counter_stage_1
+        }
+
+        event_target:rhodes_counter_beast = {
+            damage_army = 62.5
+
+            log = "RHODES COUNTER: Stage I damage applied"
+        }
+    }
+}
+
+########################################
+# Reset countermeasures after war
+# Scope: enemy country
+########################################
+
+rhodes_beast_counter_reset = {
+
+    remove_country_flag = rhodes_counter_active
+    remove_country_flag = rhodes_counter_stage_1
+    remove_country_flag = rhodes_counter_stage_2
+    remove_country_flag = rhodes_counter_stage_3
+    remove_country_flag = rhodes_counter_stage_4
+    remove_country_flag = rhodes_counter_warning_sent
+
+    remove_country_flag = rhodes_beast_counter_test
+
+    if = {
+        limit = {
+            has_special_project = RHODES_COUNTER_STAGE_1
+        }
+
+        abort_special_project = {
+            type = RHODES_COUNTER_STAGE_1
+            location = this
+        }
+    }
+
+    if = {
+        limit = {
+            has_special_project = RHODES_COUNTER_STAGE_2
+        }
+
+        abort_special_project = {
+            type = RHODES_COUNTER_STAGE_2
+            location = this
+        }
+    }
+
+    if = {
+        limit = {
+            has_special_project = RHODES_COUNTER_STAGE_3
+        }
+
+        abort_special_project = {
+            type = RHODES_COUNTER_STAGE_3
+            location = this
+        }
+    }
+
+    if = {
+        limit = {
+            has_special_project = RHODES_COUNTER_STAGE_4
+        }
+
+        abort_special_project = {
+            type = RHODES_COUNTER_STAGE_4
+            location = this
+        }
+    }
+}

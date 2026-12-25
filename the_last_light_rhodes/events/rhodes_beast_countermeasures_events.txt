@@ -1,5 +1,9 @@
 namespace = rhodes_beast_countermeasures
 
+########################################
+# Ground combat detection
+########################################
+
 planet_event = {
     id = rhodes_beast_countermeasures.100
 
@@ -49,23 +53,7 @@ planet_event = {
                     }
 
                     owner = {
-                        save_event_target_as = rhodes_counter_enemy
-                    }
-
-                    log = "RHODES COUNTER: Enemy defender detected"
-
-                    event_target:rhodes_counter_beast = {
-                        if = {
-                            limit = {
-                                event_target:rhodes_counter_enemy = {
-                                    has_country_flag = rhodes_beast_counter_test
-                                }
-                            }
-
-                            damage_army = 250
-
-                            log = "RHODES COUNTER: Test damage applied to attacking Beast"
-                        }
+                        rhodes_beast_counter_encounter = yes
                     }
                 }
             }
@@ -98,26 +86,223 @@ planet_event = {
                     }
 
                     owner = {
-                        save_event_target_as = rhodes_counter_enemy
-                    }
-
-                    log = "RHODES COUNTER: Enemy attacker detected"
-
-                    event_target:rhodes_counter_beast = {
-                        if = {
-                            limit = {
-                                event_target:rhodes_counter_enemy = {
-                                    has_country_flag = rhodes_beast_counter_test
-                                }
-                            }
-
-                            damage_army = 250
-
-                            log = "RHODES COUNTER: Test damage applied to defending Beast"
-                        }
+                        rhodes_beast_counter_encounter = yes
                     }
                 }
             }
         }
+    }
+}
+
+########################################
+# First encounter notification
+########################################
+
+country_event = {
+    id = rhodes_beast_countermeasures.1
+
+    title = rhodes_beast_countermeasures.1.name
+    desc = rhodes_beast_countermeasures.1.desc
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_beast_countermeasures.1.a
+    }
+}
+
+########################################
+# Warning for Rhodes
+########################################
+
+country_event = {
+    id = rhodes_beast_countermeasures.2
+
+    title = rhodes_beast_countermeasures.2.name
+    desc = rhodes_beast_countermeasures.2.desc
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_beast_countermeasures.2.a
+    }
+}
+
+########################################
+# Research stage I completed
+########################################
+
+country_event = {
+    id = rhodes_beast_countermeasures.11
+
+    title = rhodes_beast_countermeasures.11.name
+    desc = rhodes_beast_countermeasures.11.desc
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    trigger = {
+        has_country_flag = rhodes_counter_active
+
+        NOT = {
+            has_country_flag = rhodes_counter_stage_1
+        }
+    }
+
+    immediate = {
+        set_country_flag = rhodes_counter_stage_1
+
+        enable_special_project = {
+            name = "RHODES_COUNTER_STAGE_2"
+            owner = this
+            location = this
+        }
+
+        log = "RHODES COUNTER: Stage I completed"
+    }
+
+    option = {
+        name = rhodes_beast_countermeasures.11.a
+    }
+}
+
+########################################
+# Research stage II completed
+########################################
+
+country_event = {
+    id = rhodes_beast_countermeasures.12
+
+    title = rhodes_beast_countermeasures.12.name
+    desc = rhodes_beast_countermeasures.12.desc
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    trigger = {
+        has_country_flag = rhodes_counter_active
+        has_country_flag = rhodes_counter_stage_1
+
+        NOT = {
+            has_country_flag = rhodes_counter_stage_2
+        }
+    }
+
+    immediate = {
+        set_country_flag = rhodes_counter_stage_2
+
+        enable_special_project = {
+            name = "RHODES_COUNTER_STAGE_3"
+            owner = this
+            location = this
+        }
+
+        log = "RHODES COUNTER: Stage II completed"
+    }
+
+    option = {
+        name = rhodes_beast_countermeasures.12.a
+    }
+}
+
+########################################
+# Research stage III completed
+########################################
+
+country_event = {
+    id = rhodes_beast_countermeasures.13
+
+    title = rhodes_beast_countermeasures.13.name
+    desc = rhodes_beast_countermeasures.13.desc
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    trigger = {
+        has_country_flag = rhodes_counter_active
+        has_country_flag = rhodes_counter_stage_2
+
+        NOT = {
+            has_country_flag = rhodes_counter_stage_3
+        }
+    }
+
+    immediate = {
+        set_country_flag = rhodes_counter_stage_3
+
+        enable_special_project = {
+            name = "RHODES_COUNTER_STAGE_4"
+            owner = this
+            location = this
+        }
+
+        log = "RHODES COUNTER: Stage III completed"
+    }
+
+    option = {
+        name = rhodes_beast_countermeasures.13.a
+    }
+}
+
+########################################
+# Research stage IV completed
+########################################
+
+country_event = {
+    id = rhodes_beast_countermeasures.14
+
+    title = rhodes_beast_countermeasures.14.name
+    desc = rhodes_beast_countermeasures.14.desc
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    trigger = {
+        has_country_flag = rhodes_counter_active
+        has_country_flag = rhodes_counter_stage_3
+
+        NOT = {
+            has_country_flag = rhodes_counter_stage_4
+        }
+    }
+
+    immediate = {
+        set_country_flag = rhodes_counter_stage_4
+
+        log = "RHODES COUNTER: Stage IV completed"
+    }
+
+    option = {
+        name = rhodes_beast_countermeasures.14.a
+    }
+}
+
+########################################
+# Peace cleanup
+########################################
+
+country_event = {
+    id = rhodes_beast_countermeasures.200
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        has_country_flag = rhodes_counter_active
+
+        NOT = {
+            any_country = {
+                has_origin = origin_rhodes_exodus
+                is_at_war_with = root
+            }
+        }
+    }
+
+    immediate = {
+        rhodes_beast_counter_reset = yes
+
+        log = "RHODES COUNTER: War ended, countermeasures reset"
     }
 }
