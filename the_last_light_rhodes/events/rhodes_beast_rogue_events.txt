@@ -14,7 +14,7 @@ country_event = {
         has_country_flag = rhodes_beast_critical
 
         exists = event_target:rhodes_beast_crash_owner
-        exists = event_target:rhodes_beast_crash_site
+        exists = event_target:rhodes_beast_rogue_site
 
         is_same_value = event_target:rhodes_beast_crash_owner
 
@@ -81,10 +81,11 @@ country_event = {
 
         # Destroy the colony at the crash site
 
-        event_target:rhodes_beast_crash_site = {
+        event_target:rhodes_beast_rogue_site = {
 
             if = {
                 limit = {
+                    is_colony = yes
                     exists = owner
                 }
 
@@ -102,6 +103,8 @@ country_event = {
 
                 log = "RHODES BEAST ROGUE: Colony destroyed"
             }
+
+            set_carrier_flag = can_have_scripted_bombardment
         }
 
         # Notify Rhodes and enable liquidation
@@ -131,7 +134,7 @@ country_event = {
 
             save_global_event_target_as = rhodes_beast_liquidation_owner
 
-            event_target:rhodes_beast_crash_site = {
+            event_target:rhodes_beast_rogue_site = {
 
                 enable_special_project = {
                     name = "RHODES_BEAST_LIQUIDATION"
@@ -226,6 +229,16 @@ country_event = {
         remove_country_flag = rhodes_beast_repair_timer
         remove_country_flag = rhodes_beast_recovery_window
 
+        if = {
+            limit = {
+                exists = event_target:rhodes_beast_rogue_site
+            }
+
+            event_target:rhodes_beast_rogue_site = {
+                remove_carrier_flag = can_have_scripted_bombardment
+            }
+        }
+
         log = "RHODES BEAST ROGUE: Beast permanently liquidated"
     }
 
@@ -252,7 +265,11 @@ country_event = {
         has_global_flag = rhodes_beast_rogue
         has_global_flag = rhodes_beast_liquidation_pending
 
-        exists = event_target:rhodes_beast_crash_site
+        NOT = {
+            has_global_flag = rhodes_beast_liquidated
+        }
+
+        exists = event_target:rhodes_beast_rogue_site
 
         NOT = {
             has_special_project = RHODES_BEAST_LIQUIDATION
@@ -261,7 +278,9 @@ country_event = {
 
     immediate = {
 
-        event_target:rhodes_beast_crash_site = {
+        event_target:rhodes_beast_rogue_site = {
+
+            set_carrier_flag = can_have_scripted_bombardment
 
             enable_special_project = {
                 name = "RHODES_BEAST_LIQUIDATION"

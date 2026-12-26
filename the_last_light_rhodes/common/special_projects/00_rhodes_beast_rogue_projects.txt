@@ -24,8 +24,10 @@ special_project = {
 
     on_success = {
         owner = {
+            log = "RHODES BEAST ROGUE: Bombardment completed"
+
             country_event = {
-                id = rhodes_beast_rogue.2
+                id = rhodes_beast_rogue.3
             }
         }
     }

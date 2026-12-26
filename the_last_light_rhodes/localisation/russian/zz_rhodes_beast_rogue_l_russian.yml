@@ -20,3 +20,9 @@
  rhodes_beast_rogue.colony_destroyed_tt:0 "§RКолония уничтожена.§!"
 
  rhodes_beast_rogue.destroyed_tt:0 "§RЗверь окончательно уничтожен.§!\nПовторное создание или восстановление машины невозможно."
+
+ rhodes_beast_bombardment_damage:0 "Последствия орбитальной бомбардировки"
+ rhodes_beast_bombardment_damage_desc:0 "Поверхность планеты сильно пострадала в результате операции по окончательному уничтожению Зверя."
+
+ d_rhodes_beast_remains:0 "Остов Зверя"
+ d_rhodes_beast_remains_desc:0 "Огромные останки боевой машины препятствуют дальнейшему освоению поверхности этого мира."
