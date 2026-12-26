@@ -19,6 +19,18 @@ decision_rhodes_beast_install_trap = {
             has_origin = origin_rhodes_exodus
 
             has_country_flag = rhodes_beast_interception_unlocked
+
+            NOT = {
+                has_country_flag = rhodes_beast_extraction_pending
+            }
+
+            NOT = {
+                has_country_flag = rhodes_beast_repairing
+            }
+
+            NOT = {
+                has_country_flag = rhodes_beast_active
+            }
         }
 
         NOT = {
@@ -27,18 +39,6 @@ decision_rhodes_beast_install_trap = {
 
         NOT = {
             has_planet_flag = rhodes_beast_trap_pending
-        }
-
-        NOT = {
-            has_country_flag = rhodes_beast_extraction_pending
-        }
-
-        NOT = {
-            has_country_flag = rhodes_beast_interception_repair
-        }
-
-        NOT = {
-            has_country_flag = rhodes_beast_active
         }
     }
 

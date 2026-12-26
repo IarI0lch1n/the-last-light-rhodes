@@ -69,24 +69,23 @@ country_event = {
 
             log = "RHODES BEAST REPAIR: Original Beast restored"
 
-            country_event = {
-                if = {
-                    limit = {
-                        has_country_flag = rhodes_beast_interception_repair
-                    }
-
-                    remove_country_flag = rhodes_beast_interception_repair
-
-                    log = "RHODES INTERCEPTION: Original Beast fully restored"
-
-                    country_event = {
-                        id = rhodes_beast_interception.7
-                    }
+            if = {
+                limit = {
+                    has_country_flag = rhodes_beast_interception_repair
                 }
-                else = {
-                    country_event = {
-                        id = rhodes_beast_repair.1
-                    }
+
+                remove_country_flag = rhodes_beast_interception_repair
+
+                log = "RHODES INTERCEPTION: Original Beast fully restored"
+
+                country_event = {
+                    id = rhodes_beast_interception.7
+                }
+            }
+
+            else = {
+                country_event = {
+                    id = rhodes_beast_repair.1
                 }
             }
         }

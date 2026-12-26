@@ -458,22 +458,8 @@ country_event = {
             days = 3600
         }
 
-        every_owned_planet = {
-
-            if = {
-                limit = {
-                    has_planet_flag = rhodes_beast_trap_installed
-                }
-
-                remove_planet_flag = rhodes_beast_trap_installed
-
-                remove_modifier = rhodes_beast_interception_trap
-            }
-        }
-
         log = "RHODES INTERCEPTION: Beast successfully extracted"
         log = "RHODES INTERCEPTION: Ten-year repair started"
-        log = "RHODES INTERCEPTION: Remaining traps deactivated"
     }
 
     option = {
