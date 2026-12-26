@@ -28,6 +28,18 @@ decision_rhodes_beast_install_trap = {
         NOT = {
             has_planet_flag = rhodes_beast_trap_pending
         }
+
+        NOT = {
+            has_country_flag = rhodes_beast_extraction_pending
+        }
+
+        NOT = {
+            has_country_flag = rhodes_beast_interception_repair
+        }
+
+        NOT = {
+            has_country_flag = rhodes_beast_active
+        }
     }
 
     allow = {

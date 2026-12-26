@@ -256,3 +256,286 @@ country_event = {
         }
     }
 }
+
+########################################
+# Beast trap activation
+########################################
+
+planet_event = {
+    id = rhodes_beast_interception.110
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        has_planet_flag = rhodes_beast_trap_installed
+
+        exists = owner
+
+        owner = {
+            has_origin = origin_rhodes_exodus
+            has_country_flag = rhodes_beast_interception_unlocked
+
+            NOT = {
+                has_country_flag = rhodes_beast_extraction_pending
+            }
+
+            NOT = {
+                has_country_flag = rhodes_beast_repairing
+            }
+
+            NOT = {
+                has_country_flag = rhodes_beast_active
+            }
+        }
+
+        any_ground_combat_attacker = {
+            army_type = rhodes_beast_captured_army
+
+            owner = {
+                is_at_war_with = root.owner
+            }
+        }
+    }
+
+    immediate = {
+
+        save_global_event_target_as = rhodes_beast_interception_site
+
+        owner = {
+            save_event_target_as = rhodes_interception_recipient
+
+            set_country_flag = rhodes_beast_intercepted
+            set_country_flag = rhodes_beast_extraction_pending
+        }
+
+        random_ground_combat_attacker = {
+            limit = {
+                army_type = rhodes_beast_captured_army
+
+                owner = {
+                    is_at_war_with = root.owner
+                }
+            }
+
+            owner = {
+                save_event_target_as = rhodes_interception_previous_owner
+
+                remove_country_flag = rhodes_beast_active
+                remove_country_flag = rhodes_beast_captured
+                remove_country_flag = rhodes_beast_critical
+                remove_country_flag = rhodes_beast_recovery_window
+                remove_country_flag = rhodes_beast_repairing
+                remove_country_flag = rhodes_beast_repair_timer
+
+                set_country_flag = rhodes_beast_lost_to_rhodes
+
+                log = "RHODES INTERCEPTION: Previous owner state cleared"
+            }
+
+            remove_army = yes
+        }
+
+        log = "RHODES INTERCEPTION: Captured Beast disabled"
+
+        remove_planet_flag = rhodes_beast_trap_installed
+
+        remove_modifier = rhodes_beast_interception_trap
+
+        enable_special_project = {
+            name = "RHODES_BEAST_INTERCEPTION_EXTRACTION"
+            location = this
+            owner = event_target:rhodes_interception_recipient
+        }
+
+        event_target:rhodes_interception_recipient = {
+            country_event = {
+                id = rhodes_beast_interception.4
+            }
+        }
+
+        event_target:rhodes_interception_previous_owner = {
+            country_event = {
+                id = rhodes_beast_interception.5
+            }
+        }
+
+        log = "RHODES INTERCEPTION: Extraction project enabled"
+    }
+}
+
+########################################
+# Rhodes - Beast intercepted
+########################################
+
+country_event = {
+    id = rhodes_beast_interception.4
+
+    title = rhodes_beast_interception.4.name
+    desc = rhodes_beast_interception.4.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_beast_interception.4.a
+
+        custom_tooltip = rhodes_beast_interception.extraction_tt
+    }
+}
+
+########################################
+# Foreign empire - Beast lost
+########################################
+
+country_event = {
+    id = rhodes_beast_interception.5
+
+    title = rhodes_beast_interception.5.name
+    desc = rhodes_beast_interception.5.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_beast_interception.5.a
+
+        custom_tooltip = rhodes_beast_interception.lost_tt
+    }
+}
+
+########################################
+# Intercepted Beast successfully extracted
+########################################
+
+country_event = {
+    id = rhodes_beast_interception.6
+
+    title = rhodes_beast_interception.6.name
+    desc = rhodes_beast_interception.6.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    trigger = {
+        has_origin = origin_rhodes_exodus
+
+        has_country_flag = rhodes_beast_extraction_pending
+
+        NOT = {
+            has_country_flag = rhodes_beast_repairing
+        }
+
+        NOT = {
+            has_country_flag = rhodes_beast_active
+        }
+    }
+
+    immediate = {
+
+        remove_country_flag = rhodes_beast_extraction_pending
+
+        remove_country_flag = rhodes_beast_destroyed
+        remove_country_flag = rhodes_beast_critical
+        remove_country_flag = rhodes_beast_missing_detected
+        remove_country_flag = rhodes_beast_recovery_window
+        remove_country_flag = rhodes_beast_captured
+        remove_country_flag = rhodes_beast_lost_to_foreign_empire
+
+        set_country_flag = rhodes_beast_reclaimed
+        set_country_flag = rhodes_beast_ever_created
+        set_country_flag = rhodes_beast_interception_repair
+
+        save_global_event_target_as = rhodes_beast_repair_owner
+
+        set_country_flag = rhodes_beast_repairing
+
+        set_timed_country_flag = {
+            flag = rhodes_beast_repair_timer
+            days = 3600
+        }
+
+        every_owned_planet = {
+
+            if = {
+                limit = {
+                    has_planet_flag = rhodes_beast_trap_installed
+                }
+
+                remove_planet_flag = rhodes_beast_trap_installed
+
+                remove_modifier = rhodes_beast_interception_trap
+            }
+        }
+
+        log = "RHODES INTERCEPTION: Beast successfully extracted"
+        log = "RHODES INTERCEPTION: Ten-year repair started"
+        log = "RHODES INTERCEPTION: Remaining traps deactivated"
+    }
+
+    option = {
+        name = rhodes_beast_interception.6.a
+
+        custom_tooltip = rhodes_beast_interception.repair_tt
+    }
+}
+
+########################################
+# Interception extraction project watchdog
+########################################
+
+country_event = {
+    id = rhodes_beast_interception.120
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        has_origin = origin_rhodes_exodus
+
+        has_country_flag = rhodes_beast_extraction_pending
+
+        exists = event_target:rhodes_beast_interception_site
+
+        NOT = {
+            has_special_project = RHODES_BEAST_INTERCEPTION_EXTRACTION
+        }
+    }
+
+    immediate = {
+        event_target:rhodes_beast_interception_site = {
+
+            enable_special_project = {
+                name = "RHODES_BEAST_INTERCEPTION_EXTRACTION"
+                location = this
+                owner = root
+            }
+        }
+
+        log = "RHODES INTERCEPTION: Missing extraction project restored"
+    }
+}
+
+########################################
+# Reclaimed Beast restored
+########################################
+
+country_event = {
+    id = rhodes_beast_interception.7
+
+    title = rhodes_beast_interception.7.name
+    desc = rhodes_beast_interception.7.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_beast_interception.7.a
+
+        custom_tooltip = rhodes_beast_interception.restored_tt
+    }
+}
