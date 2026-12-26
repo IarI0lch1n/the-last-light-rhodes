@@ -216,3 +216,43 @@ planet_event = {
         name = rhodes_beast_interception.3.a
     }
 }
+
+########################################
+# Automatic captured Beast detection
+# Scope: Rhodes country
+########################################
+
+country_event = {
+    id = rhodes_beast_interception.101
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        has_origin = origin_rhodes_exodus
+
+        NOT = {
+            has_country_flag = rhodes_beast_interception_started
+        }
+
+        NOT = {
+            has_country_flag = rhodes_beast_interception_unlocked
+        }
+
+        any_country = {
+            is_at_war_with = root
+
+            any_owned_army = {
+                army_type = rhodes_beast_captured_army
+            }
+        }
+    }
+
+    immediate = {
+        log = "RHODES INTERCEPTION: Hostile captured Beast detected automatically"
+
+        country_event = {
+            id = rhodes_beast_interception.1
+        }
+    }
+}
