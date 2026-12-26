@@ -1,0 +1,3 @@
+rhodes_beast_bombardment_damage = {
+    pop_environment_tolerance = -0.50
+}

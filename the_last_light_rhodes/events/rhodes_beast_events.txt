@@ -18,6 +18,14 @@ country_event = {
         exists = capital_scope
 
         NOT = {
+            has_global_flag = rhodes_beast_rogue
+        }
+
+        NOT = {
+            has_global_flag = rhodes_beast_liquidated
+        }
+
+        NOT = {
             has_country_flag = rhodes_beast_construction_started
         }
 
@@ -273,6 +281,10 @@ country_event = {
 
         fromfromfrom = {
             save_global_event_target_as = rhodes_beast_crash_site
+
+            carrier = {
+                save_global_event_target_as = rhodes_beast_rogue_site
+            }
         }
 
         # Start five-year recovery countdown

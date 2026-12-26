@@ -32,3 +32,16 @@ rhodes_beast_can_recover = {
         }
     }
 }
+
+rhodes_beast_can_excavate_ground = {
+    OR = {
+        has_origin = origin_rhodes_exodus
+
+        NOT = {
+            any_country = {
+                has_origin = origin_rhodes_exodus
+                has_ascension_perk = ap_enigmatic_engineering
+            }
+        }
+    }
+}

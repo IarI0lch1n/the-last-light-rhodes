@@ -1,0 +1,275 @@
+namespace = rhodes_beast_rogue
+
+########################################
+# Recovery deadline expired
+########################################
+
+country_event = {
+    id = rhodes_beast_rogue.100
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        has_country_flag = rhodes_beast_critical
+
+        exists = event_target:rhodes_beast_crash_owner
+        exists = event_target:rhodes_beast_crash_site
+
+        is_same_value = event_target:rhodes_beast_crash_owner
+
+        NOT = {
+            has_country_flag = rhodes_beast_recovery_window
+        }
+
+        NOT = {
+            has_country_flag = rhodes_beast_repairing
+        }
+
+        NOT = {
+            has_country_flag = rhodes_beast_destroyed
+        }
+
+        NOT = {
+            has_global_flag = rhodes_beast_rogue
+        }
+    }
+
+    immediate = {
+
+        log = "RHODES BEAST ROGUE: Recovery deadline expired"
+
+        remove_country_flag = rhodes_beast_critical
+        remove_country_flag = rhodes_beast_recovery_window
+        remove_country_flag = rhodes_beast_active
+
+        set_country_flag = rhodes_beast_destroyed
+
+        set_global_flag = rhodes_beast_rogue
+        set_global_flag = rhodes_beast_liquidation_pending
+
+        log = "RHODES BEAST ROGUE: Uncontrolled activation"
+
+        # Cancel all competing recovery projects
+
+        every_country = {
+
+            if = {
+                limit = {
+                    has_special_project = RHODES_BEAST_EVACUATION
+                }
+
+                abort_special_project = {
+                    type = RHODES_BEAST_EVACUATION
+                    location = event_target:rhodes_beast_crash_site
+                }
+            }
+
+            if = {
+                limit = {
+                    has_special_project = RHODES_BEAST_CAPTURE
+                }
+
+                abort_special_project = {
+                    type = RHODES_BEAST_CAPTURE
+                    location = event_target:rhodes_beast_crash_site
+                }
+            }
+        }
+
+        log = "RHODES BEAST ROGUE: Recovery projects cancelled"
+
+        # Destroy the colony at the crash site
+
+        event_target:rhodes_beast_crash_site = {
+
+            if = {
+                limit = {
+                    exists = owner
+                }
+
+                owner = {
+                    save_event_target_as = rhodes_beast_rogue_victim
+
+                    country_event = {
+                        id = rhodes_beast_rogue.2
+                    }
+                }
+
+                destroy_colony = yes
+
+                set_global_flag = rhodes_beast_colony_destroyed
+
+                log = "RHODES BEAST ROGUE: Colony destroyed"
+            }
+        }
+
+        # Notify Rhodes and enable liquidation
+
+        every_country = {
+            limit = {
+                has_origin = origin_rhodes_exodus
+            }
+
+            set_country_flag = rhodes_beast_destroyed
+
+            remove_country_flag = rhodes_beast_active
+
+            set_country_flag = rhodes_beast_ever_created
+
+            if = {
+                limit = {
+                    NOT = {
+                        is_same_value = event_target:rhodes_beast_rogue_victim
+                    }
+                }
+
+                country_event = {
+                    id = rhodes_beast_rogue.1
+                }
+            }
+
+            save_global_event_target_as = rhodes_beast_liquidation_owner
+
+            event_target:rhodes_beast_crash_site = {
+
+                enable_special_project = {
+                    name = "RHODES_BEAST_LIQUIDATION"
+                    location = this
+                    owner = event_target:rhodes_beast_liquidation_owner
+                }
+            }
+
+            log = "RHODES BEAST ROGUE: Liquidation project enabled"
+        }
+    }
+}
+
+########################################
+# Rhodes - Uncontrolled Beast
+########################################
+
+country_event = {
+    id = rhodes_beast_rogue.1
+
+    title = rhodes_beast_rogue.1.name
+    desc = rhodes_beast_rogue.1.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_beast_rogue.1.a
+
+        custom_tooltip = rhodes_beast_rogue.liquidation_tt
+    }
+}
+
+########################################
+# Colony owner - Catastrophe
+########################################
+
+country_event = {
+    id = rhodes_beast_rogue.2
+
+    title = rhodes_beast_rogue.2.name
+    desc = rhodes_beast_rogue.2.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    option = {
+        name = rhodes_beast_rogue.2.a
+
+        custom_tooltip = rhodes_beast_rogue.colony_destroyed_tt
+    }
+}
+
+########################################
+# Final liquidation
+########################################
+
+country_event = {
+    id = rhodes_beast_rogue.3
+
+    title = rhodes_beast_rogue.3.name
+    desc = rhodes_beast_rogue.3.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    trigger = {
+        has_global_flag = rhodes_beast_rogue
+        has_global_flag = rhodes_beast_liquidation_pending
+
+        NOT = {
+            has_global_flag = rhodes_beast_liquidated
+        }
+    }
+
+    immediate = {
+
+        remove_global_flag = rhodes_beast_rogue
+        remove_global_flag = rhodes_beast_liquidation_pending
+
+        set_global_flag = rhodes_beast_liquidated
+
+        set_country_flag = rhodes_beast_destroyed
+        set_country_flag = rhodes_beast_ever_created
+
+        remove_country_flag = rhodes_beast_active
+        remove_country_flag = rhodes_beast_critical
+        remove_country_flag = rhodes_beast_repairing
+        remove_country_flag = rhodes_beast_repair_timer
+        remove_country_flag = rhodes_beast_recovery_window
+
+        log = "RHODES BEAST ROGUE: Beast permanently liquidated"
+    }
+
+    option = {
+        name = rhodes_beast_rogue.3.a
+
+        custom_tooltip = rhodes_beast_rogue.destroyed_tt
+    }
+}
+
+########################################
+# Liquidation project watchdog
+########################################
+
+country_event = {
+    id = rhodes_beast_rogue.101
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        has_origin = origin_rhodes_exodus
+
+        has_global_flag = rhodes_beast_rogue
+        has_global_flag = rhodes_beast_liquidation_pending
+
+        exists = event_target:rhodes_beast_crash_site
+
+        NOT = {
+            has_special_project = RHODES_BEAST_LIQUIDATION
+        }
+    }
+
+    immediate = {
+
+        event_target:rhodes_beast_crash_site = {
+
+            enable_special_project = {
+                name = "RHODES_BEAST_LIQUIDATION"
+                location = this
+                owner = root
+            }
+        }
+
+        log = "RHODES BEAST ROGUE: Liquidation project restored"
+    }
+}

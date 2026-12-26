@@ -1,0 +1,32 @@
+########################################
+# Beast - Final liquidation
+########################################
+
+special_project = {
+    key = "RHODES_BEAST_LIQUIDATION"
+
+    cost = 0
+    days_to_research = 180
+    timelimit = -1
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    location = yes
+    remove_when_completed = yes
+
+    project_type = project_type_bombardment
+    event_scope = ship_event
+
+    requirements = {
+        shipclass_military = 1
+        fleet_power >= 1000
+    }
+
+    on_success = {
+        owner = {
+            country_event = {
+                id = rhodes_beast_rogue.2
+            }
+        }
+    }
+}
