@@ -13,7 +13,10 @@ country_event = {
 		set_country_flag = rhodes_new_home_level_1
 		if = {
 			limit = { NOT = { has_country_flag = rhodes_new_home_adopted } }
-			country_event = { id = rhodes_ambition.1 }
+			country_event = {
+				id = rhodes_ambition.1
+				days = 1
+			}
 		}
 		country_event = { id = rhodes_new_home.100 days = 360 }
 		country_event = { id = rhodes_new_home.101 days = 30 }

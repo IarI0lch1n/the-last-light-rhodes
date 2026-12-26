@@ -1,53 +1,81 @@
-# Модуль Ренессанса (Тварх) — термоядерная энергетика и сплавы
+# Термоядерный узел Ренессанса
 building_rhodes_renaissance_core = {
-	base_buildtime = 360
-	can_build = no
-	can_demolish = no
-	category = manufacturing
+    base_buildtime = 360
 
-	potential = {
-		owner = { has_origin = origin_rhodes_exodus }
-	}
+    can_build = no
+    can_demolish = no
 
-	planet_modifier = {
-		planet_housing_add = 600
-		planet_amenities_add = 800
-		planet_metallurgists_produces_mult = 0.15
-	}
+    category = manufacturing
 
-	resources = {
-		category = planet_buildings
-		produces = {
-			energy = 15
-			alloys = 6
-			engineering_research = 8
-		}
-	}
+    potential = {
+        owner = {
+            has_origin = origin_rhodes_exodus
+        }
+    }
+
+    planet_modifier = {
+        planet_housing_add = 600
+        planet_amenities_add = 800
+
+        planet_metallurgists_produces_mult = 0.15
+
+        # Рабочие места
+        job_technician_add = 300
+        job_foundry_add = 200
+        job_artisan_add = 200
+    }
+
+    resources = {
+        category = planet_buildings
+
+        produces = {
+            energy = 15
+            alloys = 6
+            engineering_research = 8
+        }
+    }
 }
 
-# Модуль Эволюции и Горизонта (АМЭН / Акилреп) — купола «Заря» и навигация
+# Сектор Горизонт — Эволюция
 building_rhodes_horizon_evolution_hub = {
-	base_buildtime = 360
-	can_build = no
-	can_demolish = no
-	category = research
+    base_buildtime = 360
 
-	potential = {
-		owner = { has_origin = origin_rhodes_exodus }
-	}
+    can_build = no
+    can_demolish = no
 
-	planet_modifier = {
-		planet_housing_add = 600
-		pop_environment_tolerance = 0.15
-		planet_researchers_produces_mult = 0.10
-	}
+    category = research
 
-	resources = {
-		category = planet_buildings
-		produces = {
-			physics_research = 10
-			society_research = 10
-			unity = 6
-		}
-	}
+    potential = {
+        owner = {
+            has_origin = origin_rhodes_exodus
+        }
+    }
+
+    planet_modifier = {
+        planet_housing_add = 600
+
+        pop_environment_tolerance = 0.15
+        planet_researchers_produces_mult = 0.10
+
+        # Научные рабочие места
+        job_physicist_add = 200
+        job_biologist_add = 200
+        job_engineer_add = 200
+
+        # Изучение и извлечение малых артефактов
+        planet_biologists_minor_artifacts_produces_add = 0.15
+
+        # Дополнительное содержание археоинженеров
+        planet_biologists_consumer_goods_upkeep_add = 0.5
+    }
+
+    resources = {
+        category = planet_buildings
+
+        produces = {
+            physics_research = 10
+            society_research = 10
+            unity = 6
+        }
+    }
 }

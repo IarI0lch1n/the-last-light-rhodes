@@ -15,10 +15,12 @@ rhodes_initialize_empire = {
 		add_building = building_rhodes_horizon_evolution_hub
 	}
 
-	# 3. Настройка правителя (Кай / Кайлорес)
+	# 3. Настройка правителя (Кай)
     ruler = {
         set_name = "NAME_Kai_Kailores"
         set_leader_flag = rhodes_kai
+
+        rhodes_apply_named_leader_trait = yes
     }
 
 	# 4. Создание отдельного подвида для Кварх-Ала (кхартион-инсектоид) и спавн лидера
@@ -48,6 +50,9 @@ rhodes_initialize_empire = {
 
     last_created_leader = {
         set_leader_flag = rhodes_kvarkh
+
+        rhodes_apply_named_leader_trait = yes
+
         set_council_position = councilor_research
     }
 
@@ -77,6 +82,59 @@ rhodes_initialize_empire = {
 
     last_created_leader = {
         set_leader_flag = rhodes_freya
+
+        rhodes_apply_named_leader_trait = yes
+
         set_council_position = councilor_state
+    }
+}
+
+rhodes_apply_named_leader_trait = {
+    if = {
+        limit = {
+            has_leader_flag = rhodes_kai
+            NOT = {
+                has_trait = leader_trait_rhodes_kai
+            }
+        }
+
+        add_trait = {
+            trait = leader_trait_rhodes_kai
+            show_message = no
+        }
+
+        log = "RHODES LEADERS: Kai unique trait assigned"
+    }
+
+    if = {
+        limit = {
+            has_leader_flag = rhodes_kvarkh
+            NOT = {
+                has_trait = leader_trait_rhodes_kvarkh
+            }
+        }
+
+        add_trait = {
+            trait = leader_trait_rhodes_kvarkh
+            show_message = no
+        }
+
+        log = "RHODES LEADERS: Kvarkh-Al unique trait assigned"
+    }
+
+    if = {
+        limit = {
+            has_leader_flag = rhodes_freya
+            NOT = {
+                has_trait = leader_trait_rhodes_freya
+            }
+        }
+
+        add_trait = {
+            trait = leader_trait_rhodes_freya
+            show_message = no
+        }
+
+        log = "RHODES LEADERS: Freya unique trait assigned"
     }
 }

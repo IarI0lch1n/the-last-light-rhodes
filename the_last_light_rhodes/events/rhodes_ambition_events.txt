@@ -12,6 +12,7 @@ country_event = {
 
     trigger = {
         has_origin = origin_rhodes_exodus
+        has_ascension_perk = ap_rhodes_new_home
 
         NOT = {
             has_country_flag = rhodes_new_home_adopted

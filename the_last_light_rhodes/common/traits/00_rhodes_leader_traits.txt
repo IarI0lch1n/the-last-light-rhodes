@@ -1,58 +1,106 @@
-# Черта Кая (Кайлореса) — Правитель / Командующий
+# Кай 
 leader_trait_rhodes_kai = {
-	cost = 0
-	icon = "gfx/interface/icons/traits/leader_traits/leader_trait_fleet_organizer.dds"
-	initial = no
-	randomized = no
-	immortal_leaders = no
+    cost = 0
 
-	councilor_modifier = {
-		country_unity_produces_mult = 0.10
-		ship_fire_rate_mult = 0.08
-		#edict_fund_add = 25
-	}
-	modifier = {
-		ship_disengage_chance_mult = 0.15
-		army_morale = 0.20
-	}
+    inline_script = {
+        script = trait/icon
+        CLASS = commander
+        ICON = "GFX_leader_trait_fleet_organizer"
+        RARITY = common
+        COUNCIL = yes
+        TIER = none
+    }
+
+    leader_class = { commander }
+
+    randomized = no
+    selectable_weight = 0
+    immortal_leaders = no
+
+    leader_potential_add = {
+        has_leader_flag = rhodes_kai
+    }
+
+    councilor_modifier = {
+        country_unity_produces_mult = 0.10
+        ship_fire_rate_mult = 0.08
+    }
+
+    fleet_modifier = {
+        ship_disengage_chance_mult = 0.15
+    }
+
+    army_modifier = {
+        army_morale = 0.20
+    }
 }
 
-# Черта Кварх-Ала — Бессмертный учёный Последнего Дня
+# Кварх-Ал
 leader_trait_rhodes_kvarkh = {
-	cost = 0
-	icon = "gfx/interface/icons/traits/leader_traits/leader_trait_maniacal.dds"
-	initial = no
-	randomized = no
-	immortal_leaders = yes
+    cost = 0
 
-	councilor_modifier = {
-		all_technology_research_speed = 0.12
-		megastructure_build_speed_mult = 0.25
-		country_engineering_tech_research_speed = 0.15
-	}
-	modifier = {
-		science_ship_survey_speed = 0.25
-		ship_archaeological_site_excavation_speed_mult = 0.25
-	}
+    inline_script = {
+        script = trait/icon
+        CLASS = scientist
+        ICON = "GFX_leader_trait_maniacal"
+        RARITY = common
+        COUNCIL = yes
+        TIER = none
+    }
+
+    leader_class = { scientist }
+
+    randomized = no
+    selectable_weight = 0
+    immortal_leaders = yes
+
+    leader_potential_add = {
+        has_leader_flag = rhodes_kvarkh
+    }
+
+    councilor_modifier = {
+        all_technology_research_speed = 0.12
+        megastructure_build_speed_mult = 0.25
+        country_engineering_tech_research_speed = 0.15
+    }
+
+    fleet_modifier = {
+        science_ship_survey_speed = 0.25
+        ship_archaeological_site_excavation_speed_mult = 0.25
+    }
 }
 
-# Черта Фреи — Куратор Проекта «Заря» и разведки
+# Фрея
 leader_trait_rhodes_freya = {
-	cost = 0
-	icon = "gfx/interface/icons/traits/leader_traits/leader_trait_expertise_biology.dds"
-	initial = no
-	randomized = no
-	immortal_leaders = no
+    cost = 0
 
-	councilor_modifier = {
-		pop_environment_tolerance = 0.10
-		spy_network_daily_value_mult = 0.20
-		country_society_tech_research_speed = 0.12
-	}
-	modifier = {
-		intel_decryption_add = 1
-		ship_anomaly_research_speed_mult = 0.20
-	}
+    inline_script = {
+        script = trait/icon
+        CLASS = official
+        ICON = "GFX_leader_trait_expertise_biology"
+        RARITY = common
+        COUNCIL = yes
+        TIER = none
+    }
+
+    leader_class = { official }
+
+    randomized = no
+    selectable_weight = 0
+    immortal_leaders = no
+
+    leader_potential_add = {
+        has_leader_flag = rhodes_freya
+    }
+
+    councilor_modifier = {
+        pop_environment_tolerance = 0.10
+        spy_network_daily_value_mult = 0.20
+        country_society_tech_research_speed = 0.12
+
+        intel_decryption_add = 1
+        ship_anomaly_research_speed_mult = 0.20
+    }
 }
 
 leader_trait_rhodes_precursor = {
