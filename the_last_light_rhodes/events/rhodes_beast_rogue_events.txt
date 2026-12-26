@@ -125,8 +125,6 @@ country_event = {
 
                 log = "RHODES BEAST ROGUE: Colony destroyed"
             }
-
-            set_carrier_flag = can_have_scripted_bombardment
         }
 
         # Notify Rhodes and enable liquidation
@@ -309,8 +307,6 @@ country_event = {
     immediate = {
 
         event_target:rhodes_beast_rogue_site = {
-
-            set_carrier_flag = can_have_scripted_bombardment
 
             enable_special_project = {
                 name = "RHODES_BEAST_LIQUIDATION"

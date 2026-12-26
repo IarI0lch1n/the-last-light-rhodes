@@ -14,7 +14,7 @@ special_project = {
     location = yes
     remove_when_completed = yes
 
-    project_type = project_type_bombardment
+    project_type = project_type_research
     event_scope = ship_event
 
     requirements = {
@@ -24,17 +24,11 @@ special_project = {
 
     on_success = {
         owner = {
-            log = "RHODES BEAST ROGUE: Bombardment completed"
+            log = "RHODES BEAST ROGUE: Liquidation operation completed"
 
             country_event = {
                 id = rhodes_beast_rogue.3
             }
-        }
-
-        fleet = {
-            clear_orders = yes
-
-            log = "RHODES BEAST ROGUE: Bombardment fleet orders cleared"
         }
     }
 }
