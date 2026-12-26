@@ -97,6 +97,28 @@ country_event = {
                     }
                 }
 
+                # Check habitability before destroying the colony
+
+                remove_carrier_flag = rhodes_beast_tomb_world_required
+
+                if = {
+                    limit = {
+                        habitability = {
+                            who = owner_main_species
+                            value <= 0.50
+                        }
+                    }
+
+                    set_carrier_flag = rhodes_beast_tomb_world_required
+
+                    log = "RHODES BEAST ROGUE: Critical habitability threshold reached"
+                }
+                else = {
+                    log = "RHODES BEAST ROGUE: Planet can survive final bombardment"
+                }
+
+                set_carrier_flag = rhodes_beast_habitability_checked
+
                 destroy_colony = yes
 
                 set_global_flag = rhodes_beast_colony_destroyed
@@ -235,8 +257,16 @@ country_event = {
             }
 
             event_target:rhodes_beast_rogue_site = {
+
                 remove_carrier_flag = can_have_scripted_bombardment
+
+                log = "RHODES BEAST ROGUE: Scripted bombardment flag removed"
+
+                rhodes_beast_apply_ground_liquidation = yes
             }
+        }
+        else = {
+            log = "RHODES BEAST ROGUE: ERROR - Physical crash site missing"
         }
 
         log = "RHODES BEAST ROGUE: Beast permanently liquidated"

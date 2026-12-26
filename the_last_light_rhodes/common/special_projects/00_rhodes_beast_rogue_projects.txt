@@ -30,5 +30,11 @@ special_project = {
                 id = rhodes_beast_rogue.3
             }
         }
+
+        fleet = {
+            clear_orders = yes
+
+            log = "RHODES BEAST ROGUE: Bombardment fleet orders cleared"
+        }
     }
 }

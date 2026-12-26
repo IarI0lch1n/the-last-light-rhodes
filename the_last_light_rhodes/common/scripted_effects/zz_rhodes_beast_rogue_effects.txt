@@ -1,0 +1,98 @@
+########################################
+# Beast - Final bombardment consequences
+# Scope: planet
+########################################
+
+rhodes_beast_apply_ground_liquidation = {
+
+    if = {
+        limit = {
+            NOT = {
+                has_carrier_flag = rhodes_beast_ground_consequences_applied
+            }
+
+            is_colonizable = yes
+
+            NOR = {
+                is_planet_class = pc_habitat
+                is_ringworld = yes
+                is_planet_class = pc_cosmogenesis_world
+            }
+        }
+
+        set_carrier_flag = rhodes_beast_ground_consequences_applied
+
+        log = "RHODES BEAST ROGUE: Applying planetary consequences"
+
+        ########################################
+        # Ecumenopolis
+        ########################################
+
+        if = {
+            limit = {
+                is_planet_class = pc_city
+            }
+
+            change_pc = pc_relic
+
+            log = "RHODES BEAST ROGUE: Ecumenopolis turned into Relic World"
+        }
+
+        ########################################
+        # Tomb World
+        ########################################
+
+        else_if = {
+            limit = {
+                has_carrier_flag = rhodes_beast_tomb_world_required
+            }
+
+            change_pc = pc_nuked
+
+            log = "RHODES BEAST ROGUE: Planet turned into Tomb World"
+        }
+
+        ########################################
+        # Ordinary planetary damage
+        ########################################
+
+        else = {
+
+            if = {
+                limit = {
+                    NOT = {
+                        has_modifier = rhodes_beast_bombardment_damage
+                    }
+                }
+
+                add_modifier = {
+                    modifier = rhodes_beast_bombardment_damage
+                    days = -1
+                }
+            }
+
+            log = "RHODES BEAST ROGUE: Permanent habitability penalty applied"
+        }
+
+        ########################################
+        # Beast remains
+        ########################################
+
+        if = {
+            limit = {
+                NOT = {
+                    has_deposit = d_rhodes_beast_remains
+                }
+            }
+
+            add_deposit = d_rhodes_beast_remains
+
+            log = "RHODES BEAST ROGUE: Beast remains deposited"
+        }
+
+        remove_carrier_flag = rhodes_beast_tomb_world_required
+        remove_carrier_flag = rhodes_beast_habitability_checked
+
+        log = "RHODES BEAST ROGUE: Planetary consequences completed"
+    }
+}
