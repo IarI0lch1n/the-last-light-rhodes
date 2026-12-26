@@ -318,3 +318,54 @@ country_event = {
         log = "RHODES BEAST ROGUE: Liquidation project restored"
     }
 }
+
+########################################
+# Ringworld reconstruction availability
+########################################
+
+country_event = {
+    id = rhodes_beast_rogue.102
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+
+        exists = event_target:rhodes_beast_damaged_ring
+
+        has_technology = tech_mega_engineering
+
+        NOT = {
+            has_special_project = RHODES_BEAST_RING_RECONSTRUCTION
+        }
+
+        event_target:rhodes_beast_damaged_ring = {
+
+            is_planet_class = pc_ringworld_habitable_damaged
+
+            has_carrier_flag = rhodes_beast_ring_repair_required
+
+            solar_system = {
+                exists = owner
+
+                owner = {
+                    is_same_value = root
+                }
+            }
+        }
+    }
+
+    immediate = {
+
+        event_target:rhodes_beast_damaged_ring = {
+
+            enable_special_project = {
+                name = "RHODES_BEAST_RING_RECONSTRUCTION"
+                location = this
+                owner = root
+            }
+        }
+
+        log = "RHODES BEAST ROGUE: Ringworld reconstruction project enabled"
+    }
+}

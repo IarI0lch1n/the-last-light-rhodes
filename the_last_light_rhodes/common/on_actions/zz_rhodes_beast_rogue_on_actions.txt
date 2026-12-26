@@ -2,5 +2,6 @@ on_monthly_pulse_country = {
     events = {
         rhodes_beast_rogue.100
         rhodes_beast_rogue.101
+        rhodes_beast_rogue.102
     }
 }

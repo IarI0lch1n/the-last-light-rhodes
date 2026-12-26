@@ -3,7 +3,7 @@
 # Scope: planet
 ########################################
 
-rhodes_beast_apply_ground_liquidation = {
+rhodes_beast_apply_natural_liquidation = {
 
     if = {
         limit = {
@@ -90,9 +90,150 @@ rhodes_beast_apply_ground_liquidation = {
             log = "RHODES BEAST ROGUE: Beast remains deposited"
         }
 
+        ########################################
+        # Orbital bombardment craters
+        ########################################
+
+        if = {
+            limit = {
+                is_planet_class = pc_nuked
+            }
+
+            add_deposit = d_bomb_crater
+            add_deposit = d_bomb_crater
+        }
+        else = {
+            add_deposit = d_crater
+            add_deposit = d_crater
+        }
+
+        log = "RHODES BEAST ROGUE: Two bombardment craters added"
+
         remove_carrier_flag = rhodes_beast_tomb_world_required
         remove_carrier_flag = rhodes_beast_habitability_checked
 
         log = "RHODES BEAST ROGUE: Planetary consequences completed"
+    }
+}
+
+########################################
+# Beast - World destruction dispatcher
+# Scope: planet
+########################################
+
+rhodes_beast_apply_ground_liquidation = {
+
+    if = {
+        limit = {
+            is_colonizable = yes
+
+            NOT = {
+                has_carrier_flag = rhodes_beast_ground_consequences_applied
+            }
+        }
+
+        ########################################
+        # Habitat destruction
+        ########################################
+
+        if = {
+            limit = {
+                is_planet_class = pc_habitat
+            }
+
+            set_carrier_flag = rhodes_beast_ground_consequences_applied
+
+            remove_carrier_flag = can_have_scripted_bombardment
+
+            log = "RHODES BEAST ROGUE: Habitat destruction initiated"
+
+            spawn_habitat_cracker_effect = yes
+        }
+
+        ########################################
+        # Ringworld segment destruction
+        ########################################
+
+        else_if = {
+            limit = {
+                OR = {
+                    is_planet_class = pc_ringworld_habitable
+                    is_planet_class = pc_shattered_ring_habitable
+                }
+            }
+
+            set_carrier_flag = rhodes_beast_ground_consequences_applied
+
+            if = {
+                limit = {
+                    is_planet_class = pc_shattered_ring_habitable
+                }
+
+                set_carrier_flag = rhodes_beast_original_shattered_ring
+            }
+
+            remove_carrier_flag = can_have_scripted_bombardment
+
+            set_carrier_flag = rhodes_beast_ring_repair_required
+
+            save_global_event_target_as = rhodes_beast_damaged_ring
+
+            spawn_ringworld_cracker_effect = yes
+
+            change_pc = pc_ringworld_habitable_damaged
+
+            log = "RHODES BEAST ROGUE: Ringworld segment destroyed"
+        }
+
+        ########################################
+        # Natural worlds and Ecumenopolis
+        ########################################
+
+        else = {
+            rhodes_beast_apply_natural_liquidation = yes
+        }
+    }
+}
+
+########################################
+# Beast - Ringworld segment restoration
+# Scope: planet
+########################################
+
+rhodes_beast_restore_ring_segment = {
+
+    if = {
+        limit = {
+            is_planet_class = pc_ringworld_habitable_damaged
+
+            has_carrier_flag = rhodes_beast_ring_repair_required
+        }
+
+        if = {
+            limit = {
+                has_carrier_flag = rhodes_beast_original_shattered_ring
+            }
+
+            change_pc = pc_shattered_ring_habitable
+
+            log = "RHODES BEAST ROGUE: Shattered ring segment restored"
+        }
+        else = {
+            change_pc = pc_ringworld_habitable
+
+            log = "RHODES BEAST ROGUE: Ringworld segment restored"
+        }
+
+        remove_carrier_flag = rhodes_beast_ring_repair_required
+
+        remove_carrier_flag = rhodes_beast_original_shattered_ring
+
+        remove_carrier_flag = rhodes_beast_tomb_world_required
+
+        remove_carrier_flag = rhodes_beast_habitability_checked
+
+        remove_carrier_flag = rhodes_beast_ground_consequences_applied
+
+        log = "RHODES BEAST ROGUE: Ringworld reconstruction completed"
     }
 }

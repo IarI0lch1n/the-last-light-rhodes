@@ -32,3 +32,77 @@ special_project = {
         }
     }
 }
+
+########################################
+# Beast - Ringworld reconstruction
+########################################
+
+special_project = {
+    key = "RHODES_BEAST_RING_RECONSTRUCTION"
+
+    cost = 0
+    days_to_research = 3600
+    timelimit = -1
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    location = yes
+    remove_when_completed = yes
+
+    project_type = project_type_research
+    event_scope = ship_event
+
+    requirements = {
+        shipclass_constructor = 1
+    }
+
+    abort_trigger = {
+        OR = {
+            NOT = {
+                exists = event_target:rhodes_beast_damaged_ring
+            }
+
+            NOT = {
+                event_target:rhodes_beast_damaged_ring = {
+                    has_carrier_flag = rhodes_beast_ring_repair_required
+
+                    solar_system = {
+                        exists = owner
+
+                        owner = {
+                            is_same_value = root
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    on_success = {
+
+        owner = {
+            save_event_target_as = rhodes_ring_repair_country
+        }
+
+        if = {
+            limit = {
+                exists = event_target:rhodes_beast_damaged_ring
+            }
+
+            event_target:rhodes_beast_damaged_ring = {
+
+                if = {
+                    limit = {
+                        solar_system = {
+                            owner = {
+                                is_same_value = event_target:rhodes_ring_repair_country
+                            }
+                        }
+                    }
+
+                    rhodes_beast_restore_ring_segment = yes
+                }
+            }
+        }
+    }
+}
