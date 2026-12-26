@@ -1,0 +1,4 @@
+rhodes_beast_interception_trap = {
+    icon = "gfx/interface/icons/planet_modifiers/pm_fortress.dds"
+    icon_frame = 1
+}

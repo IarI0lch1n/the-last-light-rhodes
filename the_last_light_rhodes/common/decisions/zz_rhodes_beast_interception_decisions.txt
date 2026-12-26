@@ -1,0 +1,52 @@
+decision_rhodes_beast_install_trap = {
+
+    owned_planets_only = yes
+
+    icon = decision_launch_project
+
+    enactment_time = 0
+
+    resources = {
+        category = decisions
+
+        cost = {
+            alloys = 1000
+        }
+    }
+
+    potential = {
+        owner = {
+            has_origin = origin_rhodes_exodus
+
+            has_country_flag = rhodes_beast_interception_unlocked
+        }
+
+        NOT = {
+            has_planet_flag = rhodes_beast_trap_installed
+        }
+
+        NOT = {
+            has_planet_flag = rhodes_beast_trap_pending
+        }
+    }
+
+    allow = {
+        has_ground_combat = no
+    }
+
+    effect = {
+        set_planet_flag = rhodes_beast_trap_pending
+
+        enable_special_project = {
+            name = "RHODES_BEAST_TRAP_INSTALLATION"
+            location = this
+            owner = owner
+        }
+
+        log = "RHODES INTERCEPTION: Trap installation project enabled"
+    }
+
+    ai_weight = {
+        weight = 0
+    }
+}

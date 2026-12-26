@@ -1,0 +1,218 @@
+namespace = rhodes_beast_interception
+
+########################################
+# Captured Beast encounter detection
+########################################
+
+planet_event = {
+    id = rhodes_beast_interception.100
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        has_ground_combat = yes
+
+        OR = {
+            any_ground_combat_attacker = {
+                army_type = rhodes_beast_captured_army
+            }
+
+            any_ground_combat_defender = {
+                army_type = rhodes_beast_captured_army
+            }
+        }
+    }
+
+    immediate = {
+
+        # Captured Beast is attacking
+
+        every_ground_combat_attacker = {
+            limit = {
+                army_type = rhodes_beast_captured_army
+            }
+
+            owner = {
+                save_event_target_as = rhodes_interception_enemy
+            }
+
+            root = {
+                random_ground_combat_defender = {
+                    limit = {
+                        owner = {
+                            has_origin = origin_rhodes_exodus
+
+                            is_at_war_with = event_target:rhodes_interception_enemy
+                        }
+                    }
+
+                    owner = {
+                        country_event = {
+                            id = rhodes_beast_interception.1
+                        }
+                    }
+                }
+            }
+        }
+
+        # Captured Beast is defending
+
+        every_ground_combat_defender = {
+            limit = {
+                army_type = rhodes_beast_captured_army
+            }
+
+            owner = {
+                save_event_target_as = rhodes_interception_enemy
+            }
+
+            root = {
+                random_ground_combat_attacker = {
+                    limit = {
+                        owner = {
+                            has_origin = origin_rhodes_exodus
+
+                            is_at_war_with = event_target:rhodes_interception_enemy
+                        }
+                    }
+
+                    owner = {
+                        country_event = {
+                            id = rhodes_beast_interception.1
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+########################################
+# First encounter notification
+########################################
+
+country_event = {
+    id = rhodes_beast_interception.1
+
+    title = rhodes_beast_interception.1.name
+    desc = rhodes_beast_interception.1.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    trigger = {
+        has_origin = origin_rhodes_exodus
+
+        NOT = {
+            has_country_flag = rhodes_beast_interception_started
+        }
+
+        NOT = {
+            has_country_flag = rhodes_beast_interception_unlocked
+        }
+    }
+
+    immediate = {
+        set_country_flag = rhodes_beast_interception_started
+
+        enable_special_project = {
+            name = "RHODES_BEAST_INTERCEPTION_RESEARCH"
+            owner = this
+            location = this
+        }
+
+        log = "RHODES INTERCEPTION: Captured Beast encountered"
+        log = "RHODES INTERCEPTION: Research project enabled"
+    }
+
+    option = {
+        name = rhodes_beast_interception.1.a
+
+        custom_tooltip = rhodes_beast_interception.research_tt
+    }
+}
+
+########################################
+# Interception research completed
+########################################
+
+country_event = {
+    id = rhodes_beast_interception.2
+
+    title = rhodes_beast_interception.2.name
+    desc = rhodes_beast_interception.2.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    trigger = {
+        has_origin = origin_rhodes_exodus
+
+        has_country_flag = rhodes_beast_interception_started
+
+        NOT = {
+            has_country_flag = rhodes_beast_interception_unlocked
+        }
+    }
+
+    immediate = {
+        set_country_flag = rhodes_beast_interception_unlocked
+
+        log = "RHODES INTERCEPTION: Blocker research completed"
+    }
+
+    option = {
+        name = rhodes_beast_interception.2.a
+
+        custom_tooltip = rhodes_beast_interception.unlocked_tt
+    }
+}
+
+########################################
+# Planetary trap installed
+########################################
+
+planet_event = {
+    id = rhodes_beast_interception.3
+
+    title = rhodes_beast_interception.3.name
+    desc = rhodes_beast_interception.3.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    is_triggered_only = yes
+
+    trigger = {
+        has_planet_flag = rhodes_beast_trap_pending
+
+        NOT = {
+            has_planet_flag = rhodes_beast_trap_installed
+        }
+
+        owner = {
+            has_origin = origin_rhodes_exodus
+
+            has_country_flag = rhodes_beast_interception_unlocked
+        }
+    }
+
+    immediate = {
+        remove_planet_flag = rhodes_beast_trap_pending
+
+        set_planet_flag = rhodes_beast_trap_installed
+
+        add_modifier = {
+            modifier = rhodes_beast_interception_trap
+            days = -1
+        }
+
+        log = "RHODES INTERCEPTION: Planetary trap installed"
+    }
+
+    option = {
+        name = rhodes_beast_interception.3.a
+    }
+}

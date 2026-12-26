@@ -305,9 +305,11 @@ country_event = {
     is_triggered_only = yes
 
     trigger = {
-        OR = {
-            army_type = rhodes_beast_army
-            army_type = rhodes_beast_captured_army
+        from = {
+            OR = {
+                army_type = rhodes_beast_army
+                army_type = rhodes_beast_captured_army
+            }
         }
     }
 
