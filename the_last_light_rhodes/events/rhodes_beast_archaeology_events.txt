@@ -1,0 +1,179 @@
+namespace = rhodes_beast_archaeology
+
+########################################
+# Chapter I - Silence of the Giant
+########################################
+
+fleet_event = {
+
+    id = rhodes_beast_archaeology.1
+
+    title = rhodes_beast_archaeology.1.name
+    desc = rhodes_beast_archaeology.1.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+    show_sound = event_dig_site
+
+    archaeology = yes
+    is_triggered_only = yes
+
+    immediate = {
+        from = {
+            set_site_progress_locked = yes
+        }
+    }
+
+    after = {
+        from = {
+            set_site_progress_locked = no
+        }
+    }
+
+    option = {
+        name = rhodes_beast_archaeology.1.a
+
+        hidden_effect = {
+            log = "RHODES BEAST ARCHAEOLOGY: Chapter I completed"
+        }
+    }
+}
+
+########################################
+# Chapter II - Technologies of a Lost World
+########################################
+
+fleet_event = {
+
+    id = rhodes_beast_archaeology.2
+
+    title = rhodes_beast_archaeology.2.name
+    desc = rhodes_beast_archaeology.2.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+    show_sound = event_dig_site
+
+    archaeology = yes
+    is_triggered_only = yes
+
+    immediate = {
+        from = {
+            set_site_progress_locked = yes
+        }
+    }
+
+    after = {
+        from = {
+            set_site_progress_locked = no
+        }
+    }
+
+    option = {
+        name = rhodes_beast_archaeology.2.a
+
+        hidden_effect = {
+            log = "RHODES BEAST ARCHAEOLOGY: Chapter II completed"
+        }
+    }
+}
+
+########################################
+# Chapter III - The Final Legacy
+########################################
+
+fleet_event = {
+
+    id = rhodes_beast_archaeology.3
+
+    title = rhodes_beast_archaeology.3.name
+    desc = rhodes_beast_archaeology.3.desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+    show_sound = event_dig_site
+
+    archaeology = yes
+    is_triggered_only = yes
+
+    immediate = {
+        from = {
+            set_site_progress_locked = yes
+        }
+    }
+
+    after = {
+        from = {
+            set_site_progress_locked = no
+        }
+    }
+
+    option = {
+        name = rhodes_beast_archaeology.3.a
+
+        hidden_effect = {
+
+            log = "RHODES BEAST ARCHAEOLOGY: Chapter III completed"
+
+            if = {
+                limit = {
+
+                    exists = owner
+
+                    owner = {
+                        rhodes_beast_can_excavate_ground = yes
+                    }
+
+                    NOT = {
+                        has_global_flag = rhodes_beast_wreck_researched
+                    }
+                }
+
+                set_global_flag = rhodes_beast_wreck_researched
+
+                owner = {
+
+                    set_country_flag = rhodes_beast_wreck_research_winner
+
+                    random_list = {
+
+                        40 = {
+                            log = "RHODES BEAST ARCHAEOLOGY: Scientific reward selected"
+
+                            country_event = {
+                                id = rhodes_beast.261
+                            }
+                        }
+
+                        30 = {
+                            log = "RHODES BEAST ARCHAEOLOGY: Material reward selected"
+
+                            country_event = {
+                                id = rhodes_beast.262
+                            }
+                        }
+
+                        20 = {
+                            log = "RHODES BEAST ARCHAEOLOGY: Technology reward selected"
+
+                            country_event = {
+                                id = rhodes_beast.263
+                            }
+                        }
+
+                        10 = {
+                            log = "RHODES BEAST ARCHAEOLOGY: Relic reward selected"
+
+                            country_event = {
+                                id = rhodes_beast.264
+                            }
+                        }
+                    }
+                }
+
+                log = "RHODES BEAST ARCHAEOLOGY: Excavation completed successfully"
+            }
+
+            else = {
+                log = "RHODES BEAST ARCHAEOLOGY: Final reward blocked"
+            }
+        }
+    }
+}

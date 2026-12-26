@@ -109,6 +109,8 @@ rhodes_beast_apply_natural_liquidation = {
 
         log = "RHODES BEAST ROGUE: Two bombardment craters added"
 
+        rhodes_beast_create_ground_archaeology = yes
+
         remove_carrier_flag = rhodes_beast_tomb_world_required
         remove_carrier_flag = rhodes_beast_habitability_checked
 
@@ -235,5 +237,54 @@ rhodes_beast_restore_ring_segment = {
         remove_carrier_flag = rhodes_beast_ground_consequences_applied
 
         log = "RHODES BEAST ROGUE: Ringworld reconstruction completed"
+    }
+}
+
+########################################
+# Beast - Create ground archaeological site
+# Scope: planet
+########################################
+
+rhodes_beast_create_ground_archaeology = {
+
+    if = {
+        limit = {
+
+            is_colonizable = yes
+
+            has_deposit = d_rhodes_beast_remains
+
+            NOR = {
+                is_planet_class = pc_habitat
+                is_ringworld = yes
+                is_planet_class = pc_cosmogenesis_world
+
+                has_carrier_flag = rhodes_beast_ground_archaeology_created
+            }
+        }
+
+        if = {
+            limit = {
+                NOT = {
+                    exists = archaeological_site
+                }
+            }
+
+            create_archaeological_site = site_rhodes_beast_remains
+
+            if = {
+                limit = {
+                    exists = archaeological_site
+                }
+
+                set_carrier_flag = rhodes_beast_ground_archaeology_created
+
+                log = "RHODES BEAST ARCHAEOLOGY: Planetary dig site created"
+            }
+        }
+
+        else = {
+            log = "RHODES BEAST ARCHAEOLOGY: Planet already has an archaeological site"
+        }
     }
 }

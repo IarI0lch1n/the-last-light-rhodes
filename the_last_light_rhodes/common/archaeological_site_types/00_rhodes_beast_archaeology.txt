@@ -1,0 +1,76 @@
+########################################
+# Beast - Ground wreckage archaeology
+########################################
+
+site_rhodes_beast_remains = {
+
+    desc = site_rhodes_beast_remains_desc
+
+    picture = GFX_evt_astral_rift_riftworld_visit
+
+    max_instances = 1
+
+    weight = 0
+
+    stages = 3
+
+    potential = {
+        exists = owner
+
+        owner = {
+            rhodes_beast_can_excavate_ground = yes
+        }
+    }
+
+    allow = {
+        exists = leader
+
+        leader = {
+            leader_class = scientist
+        }
+
+        owner = {
+            rhodes_beast_can_excavate_ground = yes
+        }
+    }
+
+    visible = {
+        default_site_visible_trigger = yes
+
+        rhodes_beast_can_excavate_ground = yes
+    }
+
+    ####################################
+    # Chapter I
+    ####################################
+
+    stage = {
+        difficulty = 2
+        icon = GFX_archaeology_runes_E1
+        event = rhodes_beast_archaeology.1
+    }
+
+    ####################################
+    # Chapter II
+    ####################################
+
+    stage = {
+        difficulty = 4
+        icon = GFX_archaeology_runes_E2
+        event = rhodes_beast_archaeology.2
+    }
+
+    ####################################
+    # Chapter III
+    ####################################
+
+    stage = {
+        difficulty = 6
+        icon = GFX_archaeology_runes_E3
+        event = rhodes_beast_archaeology.3
+    }
+
+    on_create = {
+        log = "RHODES BEAST ARCHAEOLOGY: Dig site initialized"
+    }
+}
