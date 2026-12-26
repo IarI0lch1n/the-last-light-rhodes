@@ -70,6 +70,22 @@ site_rhodes_beast_remains = {
         event = rhodes_beast_archaeology.3
     }
 
+    ####################################
+    # Standard archaeology progression
+    ####################################
+
+    on_roll_failed = {
+        from = {
+            standard_archaeological_site_on_roll_failed = {
+                RANDOM_EVENTS = no_events
+            }
+        }
+    }
+
+    ####################################
+    # Site initialization
+    ####################################
+
     on_create = {
         log = "RHODES BEAST ARCHAEOLOGY: Dig site initialized"
     }
