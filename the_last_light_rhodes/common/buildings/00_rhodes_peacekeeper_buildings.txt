@@ -159,7 +159,7 @@ building_rhodes_peacekeeper_hq = {
                 num_buildings = {
                     type = building_rhodes_peacekeeper_hq
                     value < 1
-                    in_construction = any
+                    in_construction = no
                 }
             }
         }
