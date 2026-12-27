@@ -6,5 +6,5 @@ tags={
 	"Events"
 }
 name="The Last Light: After the End"
-supported_version="4.*"
-path ="./the_last_light_rhodes"
+supported_version="4.4.*"
+path ="./the_last_light_rhodes" 

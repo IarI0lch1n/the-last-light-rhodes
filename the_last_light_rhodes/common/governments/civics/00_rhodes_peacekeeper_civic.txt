@@ -1,0 +1,51 @@
+civic_rhodes_peacekeepers = {
+    icon = "gfx/interface/icons/governments/civics/civic_citizen_service.dds"
+
+    modification = no
+
+    description = civic_rhodes_peacekeepers_effects
+
+    potential = {
+        ethics = {
+            NOT = {
+                value = ethic_gestalt_consciousness
+            }
+        }
+
+        authority = {
+            NOT = {
+                value = auth_corporate
+            }
+        }
+    }
+
+    possible = {
+        origin = {
+            value = origin_rhodes_exodus
+        }
+
+        civics = {
+            NOR = {
+                value = civic_citizen_service
+                value = civic_reanimated_armies
+                value = civic_fanatic_purifiers
+            }
+        }
+    }
+
+    random_weight = {
+        base = 0
+    }
+
+    modifier = {
+        country_naval_cap_mult = 0.15
+
+        planet_soldiers_unity_produces_add = 3
+
+        planet_soldiers_influence_produces_add = 0.10
+
+        army_defense_damage_mult = 0.20
+
+        army_defense_health_mult = 0.15
+    }
+}

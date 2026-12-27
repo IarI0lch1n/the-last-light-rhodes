@@ -27,7 +27,7 @@ rhodes_united_front = {
 	authority = "auth_oligarchic"
 	civics = {
 		"civic_technocracy"
-		"civic_citizen_service"
+		"civic_rhodes_peacekeepers"
 	}
 	government = "gov_science_directorate"
 

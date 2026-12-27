@@ -1,0 +1,181 @@
+building_rhodes_peacekeeper_outpost = {
+    icon = building_stronghold
+
+    base_buildtime = 240
+
+    can_be_ruined = no
+    position_priority = 100
+
+    category = army
+
+    building_sets = {
+        government
+        fortress
+    }
+
+    potential = {
+        exists = owner
+
+        owner = {
+            has_valid_civic = civic_rhodes_peacekeepers
+        }
+
+        NOT = {
+            has_modifier = resort_colony
+        }
+    }
+
+    prerequisites = {
+        tech_planetary_defenses
+    }
+
+    resources = {
+        category = planet_buildings_strongholds
+
+        cost = {
+            minerals = 400
+        }
+
+        upkeep = {
+            energy = 1
+        }
+    }
+
+    inline_script = {
+        script = jobs/soldiers_add
+        AMOUNT = 200
+    }
+
+    upgrades = {
+        building_rhodes_peacekeeper_command
+        building_rhodes_peacekeeper_hq
+    }
+}
+
+
+building_rhodes_peacekeeper_command = {
+    icon = building_fortress
+
+    base_buildtime = 360
+
+    can_build = no
+    can_be_ruined = no
+
+    planetary_ftl_inhibitor = yes
+
+    position_priority = 100
+
+    category = army
+
+    building_sets = {
+        government
+        fortress
+    }
+
+    potential = {
+        exists = owner
+
+        owner = {
+            has_valid_civic = civic_rhodes_peacekeepers
+        }
+    }
+
+    allow = {
+        has_upgraded_capital = yes
+    }
+
+    prerequisites = {
+        tech_global_defense_grid
+    }
+
+    resources = {
+        category = planet_buildings_strongholds
+
+        cost = {
+            minerals = 600
+            volatile_motes = 50
+        }
+
+        upkeep = {
+            energy = 2
+            volatile_motes = 1
+        }
+    }
+
+    inline_script = {
+        script = jobs/soldiers_add
+        AMOUNT = 400
+    }
+
+    upgrades = {
+        building_rhodes_peacekeeper_hq
+    }
+}
+
+
+building_rhodes_peacekeeper_hq = {
+    icon = building_military_academy
+
+    base_buildtime = 720
+
+    empire_limit = 1
+    planet_limit = 1
+
+    can_build = no
+    can_be_ruined = no
+
+    planetary_ftl_inhibitor = yes
+
+    position_priority = 100
+
+    category = army
+
+    building_sets = {
+        government
+        fortress
+    }
+
+    potential = {
+        exists = owner
+
+        is_capital = yes
+
+        owner = {
+            has_valid_civic = civic_rhodes_peacekeepers
+            has_country_flag = rhodes_new_home_level_4
+        }
+    }
+
+    allow = {
+        is_capital = yes
+        has_upgraded_capital = yes
+
+        owner = {
+            has_country_flag = rhodes_new_home_level_4
+        }
+    }
+
+    resources = {
+        category = planet_buildings_strongholds
+
+        cost = {
+            minerals = 2000
+            alloys = 1000
+            unity = 1000
+        }
+
+        upkeep = {
+            energy = 5
+            volatile_motes = 2
+        }
+    }
+
+    inline_script = {
+        script = jobs/soldiers_add
+        AMOUNT = 600
+    }
+
+    country_modifier = {
+        country_base_influence_produces_add = 0.5
+    }
+}

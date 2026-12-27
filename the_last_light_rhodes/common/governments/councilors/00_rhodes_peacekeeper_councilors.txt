@@ -1,0 +1,25 @@
+councilor_rhodes_peacekeepers = {
+    leader_class = {
+        commander
+        official
+    }
+
+    civic = civic_rhodes_peacekeepers
+
+    is_leader_possible = {
+        OR = {
+            leader_class = commander
+            leader_class = official
+        }
+    }
+
+    modifier = {
+        army_defense_damage_mult = 0.03
+        army_defense_health_mult = 0.02
+        armies_upkeep_mult = -0.02
+    }
+
+    ai_hiring_weight = {
+        inline_script = councilor_leader_weights
+    }
+}
