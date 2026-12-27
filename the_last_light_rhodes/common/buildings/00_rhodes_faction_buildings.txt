@@ -7,6 +7,14 @@ building_rhodes_renaissance_core = {
 
     category = manufacturing
 
+    icon = building_energy_grid
+
+    building_sets = {
+        industrial
+        foundry
+        factory
+    }
+
     potential = {
         owner = {
             has_origin = origin_rhodes_exodus
@@ -44,6 +52,12 @@ building_rhodes_horizon_evolution_hub = {
     can_demolish = no
 
     category = research
+
+    icon = building_archaeostudies_faculty
+
+    building_sets = {
+        research
+    }
 
     potential = {
         owner = {

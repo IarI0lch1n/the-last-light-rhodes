@@ -46,7 +46,7 @@ trait_rhodes_otherworldly = {
     }
 
     resources = {
-        category = pop_category_normal
+        category = planet_pops
 
         produces = {
             unity = 0.25
@@ -88,7 +88,7 @@ trait_rhodes_acclimated = {
     }
 
     resources = {
-        category = pop_category_normal
+        category = planet_pops
 
         produces = {
             unity = 0.25
