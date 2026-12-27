@@ -1,0 +1,43 @@
+rhodes_international_peacekeeper = {
+    category = specialist
+
+    is_capped_by_modifier = yes
+
+    swappable_data = {
+        default = {
+            icon = soldier
+            building_icon = building_stronghold
+        }
+    }
+
+    possible_pre_triggers = {
+        has_owner = yes
+        is_enslaved = no
+        is_being_purged = no
+        is_being_assimilated = no
+        is_sapient = yes
+    }
+
+    possible_precalc = can_fill_specialist_job
+
+    resources = {
+        category = planet_soldiers
+
+        produces = {
+            unity = 2
+        }
+
+        upkeep = {
+            alloys = 1
+        }
+    }
+
+    planet_modifier = {
+        planet_amenities_add = 2
+        planet_crime_add = -2
+    }
+
+    weight = {
+        weight = 10
+    }
+}

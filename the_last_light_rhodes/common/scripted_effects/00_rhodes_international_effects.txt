@@ -1,0 +1,35 @@
+rhodes_evacuate_population = {
+    every_owned_pop_group = {
+        limit = {
+            is_sapient = yes
+
+            is_robot_pop_group = no
+
+            pop_group_size >= 20
+        }
+
+        save_event_target_as = rhodes_evacuation_source
+
+        event_target:rhodes_evacuation_destination = {
+            create_pop_group = {
+                pop_group = event_target:rhodes_evacuation_source
+
+                size = 0
+
+                category = civilian
+
+                effect = {
+                    transfer_pop_amount = {
+                        source = event_target:rhodes_evacuation_source
+
+                        target = this
+
+                        percentage = $SHARE$
+                    }
+
+                    set_pop_group_flag = rhodes_rescued_refugees
+                }
+            }
+        }
+    }
+}

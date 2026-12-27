@@ -1,0 +1,309 @@
+namespace = rhodes_international
+
+
+# ==========================================
+# MONTHLY INTERNATIONAL PEACEKEEPER UPDATE
+# ==========================================
+
+country_event = {
+    id = rhodes_international.1
+
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        any_owned_colony = {
+            OR = {
+                has_building = building_rhodes_international_outpost
+
+                any_planet_army = {
+                    army_type = rhodes_international_defense_army
+                }
+            }
+        }
+    }
+
+    immediate = {
+        every_owned_colony = {
+            limit = {
+                has_ground_combat = no
+
+                is_occupied_flag = no
+
+                OR = {
+                    has_building = building_rhodes_international_outpost
+
+                    any_planet_army = {
+                        army_type = rhodes_international_defense_army
+                    }
+                }
+            }
+
+            # ==================================
+            # ACTIVE PEACEKEEPER OUTPOST
+            # ==================================
+
+            if = {
+                limit = {
+                    rhodes_international_outpost_active = yes
+                }
+
+                # Create the first army.
+
+                if = {
+                    limit = {
+                        num_assigned_jobs = {
+                            job = rhodes_international_peacekeeper
+                            value >= 100
+                        }
+
+                        NOT = {
+                            any_planet_army = {
+                                army_type = rhodes_international_defense_army
+                            }
+                        }
+                    }
+
+                    create_army = {
+                        name = random
+
+                        owner = owner
+
+                        type = rhodes_international_defense_army
+                    }
+                }
+
+                # Create the second army.
+
+                if = {
+                    limit = {
+                        num_assigned_jobs = {
+                            job = rhodes_international_peacekeeper
+                            value >= 200
+                        }
+
+                        count_planet_army = {
+                            count < 2
+
+                            limit = {
+                                army_type = rhodes_international_defense_army
+                            }
+                        }
+                    }
+
+                    create_army = {
+                        name = random
+
+                        owner = owner
+
+                        type = rhodes_international_defense_army
+                    }
+                }
+
+                # Remove the second army if
+                # there are insufficient workers.
+
+                if = {
+                    limit = {
+                        num_assigned_jobs = {
+                            job = rhodes_international_peacekeeper
+                            value < 200
+                        }
+
+                        count_planet_army = {
+                            count > 1
+
+                            limit = {
+                                army_type = rhodes_international_defense_army
+                            }
+                        }
+                    }
+
+                    random_planet_army = {
+                        limit = {
+                            army_type = rhodes_international_defense_army
+                        }
+
+                        remove_army = yes
+                    }
+                }
+
+                # Remove all international armies
+                # if less than 100 positions are filled.
+
+                if = {
+                    limit = {
+                        num_assigned_jobs = {
+                            job = rhodes_international_peacekeeper
+                            value < 100
+                        }
+                    }
+
+                    every_planet_army = {
+                        limit = {
+                            army_type = rhodes_international_defense_army
+                        }
+
+                        remove_army = yes
+                    }
+                }
+
+                # Recovery from devastation.
+
+                if = {
+                    limit = {
+                        planet_devastation > 0
+
+                        has_orbital_bombardment = no
+
+                        num_assigned_jobs = {
+                            job = rhodes_international_peacekeeper
+                            value >= 100
+                        }
+                    }
+
+                    if = {
+                        limit = {
+                            has_active_building = building_rhodes_humanitarian_center
+                        }
+
+                        add_planet_devastation = -3
+                    }
+
+                    else = {
+                        add_planet_devastation = -1
+                    }
+                }
+
+                # Diplomatic trust.
+
+                branch_office_owner = {
+                    save_event_target_as = rhodes_branch_partner
+                }
+
+                owner = {
+                    add_trust = {
+                        who = event_target:rhodes_branch_partner
+                        amount = 0.1
+                    }
+                }
+
+                if = {
+                    limit = {
+                        has_active_building = building_rhodes_humanitarian_center
+                    }
+
+                    owner = {
+                        add_trust = {
+                            who = event_target:rhodes_branch_partner
+                            amount = 0.15
+                        }
+                    }
+                }
+            }
+
+            # ==================================
+            # INACTIVE OR CLOSED BRANCH OFFICE
+            # ==================================
+
+            else = {
+                every_planet_army = {
+                    limit = {
+                        army_type = rhodes_international_defense_army
+                    }
+
+                    remove_army = yes
+                }
+            }
+        }
+    }
+}
+
+
+# ==========================================
+# EMERGENCY CIVILIAN EVACUATION
+# ==========================================
+
+planet_event = {
+    id = rhodes_international.2
+
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        exists = fromfrom
+
+        rhodes_international_branch_valid = yes
+
+        has_building = building_rhodes_international_outpost
+
+        NOT = {
+            has_carrier_flag = rhodes_evacuation_cooldown
+        }
+
+        branch_office_owner = {
+            capital_scope = {
+                is_occupied_flag = no
+                has_ground_combat = no
+                has_orbital_bombardment = no
+            }
+        }
+    }
+
+    immediate = {
+        branch_office_owner = {
+            capital_scope = {
+                save_event_target_as = rhodes_evacuation_destination
+            }
+        }
+
+        if = {
+            limit = {
+                fromfrom = {
+                    is_homicidal = yes
+                }
+            }
+
+            if = {
+                limit = {
+                    has_building = building_rhodes_evacuation_center
+                }
+
+                rhodes_evacuate_population = {
+                    SHARE = 0.35
+                }
+            }
+
+            else = {
+                rhodes_evacuate_population = {
+                    SHARE = 0.15
+                }
+            }
+        }
+
+        else = {
+            if = {
+                limit = {
+                    has_building = building_rhodes_evacuation_center
+                }
+
+                rhodes_evacuate_population = {
+                    SHARE = 0.15
+                }
+            }
+
+            else = {
+                rhodes_evacuate_population = {
+                    SHARE = 0.05
+                }
+            }
+        }
+
+        set_timed_carrier_flag = {
+            flag = rhodes_evacuation_cooldown
+            months = 12
+        }
+    }
+}

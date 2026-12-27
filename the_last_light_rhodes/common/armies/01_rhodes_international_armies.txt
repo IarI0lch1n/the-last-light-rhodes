@@ -1,0 +1,21 @@
+rhodes_international_defense_army = {
+    defensive = yes
+
+    health = 2.0
+
+    damage = 2.0
+
+    morale = 2.0
+
+    collateral_damage = 0.0
+
+    war_exhaustion = 0.0
+
+    has_species = no
+
+    icon = GFX_army_type_defensive
+
+    potential_country = {
+        always = no
+    }
+}

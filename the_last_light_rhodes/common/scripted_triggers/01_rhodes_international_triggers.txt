@@ -1,0 +1,26 @@
+rhodes_international_branch_valid = {
+    exists = owner
+
+    has_branch_office = yes
+
+    exists = branch_office_owner
+
+    branch_office_owner = {
+        rhodes_can_establish_peacekeeper_branches = yes
+
+        OR = {
+            is_in_federation_with = prev.owner
+            has_defensive_pact = prev.owner
+        }
+
+        NOT = {
+            is_at_war_with = prev.owner
+        }
+    }
+}
+
+rhodes_international_outpost_active = {
+    rhodes_international_branch_valid = yes
+
+    has_active_building = building_rhodes_international_outpost
+}
