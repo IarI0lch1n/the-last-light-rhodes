@@ -1988,13 +1988,27 @@ should_force_decline_species = {
 
 # This = country
 can_build_branch_offices = {
-	custom_tooltip = {
-		fail_text = BRANCH_OFFICE_NOT_MEGACORP
-		OR = {
-			is_megacorp = yes
-			has_civic = civic_galactic_sovereign_megacorp
-		}
-	}
+    if = {
+        limit = {
+            has_valid_civic = civic_rhodes_peacekeepers
+        }
+
+        custom_tooltip = {
+            fail_text = rhodes_peacekeeper_branches_require_hq_tt
+
+            rhodes_can_establish_peacekeeper_branches = yes
+        }
+    }
+    else = {
+        custom_tooltip = {
+            fail_text = BRANCH_OFFICE_NOT_MEGACORP
+
+            OR = {
+                is_megacorp = yes
+                has_civic = civic_galactic_sovereign_megacorp
+            }
+        }
+    }
 }
 
 # This = country
@@ -2039,6 +2053,36 @@ can_support_branch_offices = {
 # This = colony
 # Root = country
 can_build_branch_office_on_colony = {
+
+	if = {
+		limit = {
+			root = {
+				has_valid_civic = civic_rhodes_peacekeepers
+			}
+		}
+
+		custom_tooltip = {
+			fail_text = rhodes_peacekeeper_branches_require_hq_tt
+
+			root = {
+				rhodes_can_establish_peacekeeper_branches = yes
+			}
+		}
+
+		custom_tooltip = {
+			fail_text = rhodes_peacekeeper_branches_require_ally_tt
+
+			exists = owner
+
+			owner = {
+				OR = {
+					is_in_federation_with = root
+					has_defensive_pact = root
+				}
+			}
+		}
+	}
+
 	custom_tooltip = {
 		fail_text = requires_recipient_not_fanatic_purifiers
 		exists = owner
@@ -2073,6 +2117,19 @@ can_build_branch_office_on_colony = {
 				has_observation_outpost = yes
 				observation_outpost = {
 					has_modifier = preftl_action_trade_pact
+				}
+			}
+
+			AND = {
+				root = {
+					rhodes_can_establish_peacekeeper_branches = yes
+				}
+
+				owner = {
+					OR = {
+						has_defensive_pact = root
+						is_in_federation_with = root
+					}
 				}
 			}
 

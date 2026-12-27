@@ -34,7 +34,7 @@ rhodes_peacekeeper_defense_army = {
             factor = 0
 
             NOT = {
-                is_same_species = owner
+                is_same_species = planet.owner
             }
         }
     }

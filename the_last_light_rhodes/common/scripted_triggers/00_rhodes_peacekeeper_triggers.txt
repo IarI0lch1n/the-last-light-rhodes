@@ -1,0 +1,14 @@
+rhodes_can_establish_peacekeeper_branches = {
+    has_valid_civic = civic_rhodes_peacekeepers
+
+    OR = {
+        has_crisis_level = crisis_rhodes_level_4
+        has_crisis_level = crisis_rhodes_level_5
+    }
+
+    exists = capital_scope
+
+    capital_scope = {
+        has_active_building = building_rhodes_peacekeeper_hq
+    }
+}

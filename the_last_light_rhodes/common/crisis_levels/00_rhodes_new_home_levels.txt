@@ -57,6 +57,7 @@ crisis_rhodes_level_4 = {
     perks = {
         menp_rhodes_federation
         menp_rhodes_anti_genocide
+        menp_rhodes_peacekeeper_network
     }
 
     on_unlock = {

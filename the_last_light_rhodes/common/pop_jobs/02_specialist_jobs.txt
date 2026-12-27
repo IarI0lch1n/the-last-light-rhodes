@@ -3413,6 +3413,8 @@ soldier = {
 		planet_stability_add = 0.35
 
 		pop_happiness = 0.01
+
+		planet_crime_add = -10
 	}
 
 	possible_pre_triggers = {

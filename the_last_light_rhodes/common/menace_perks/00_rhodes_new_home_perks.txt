@@ -134,3 +134,11 @@ menp_rhodes_anti_genocide = {
         custom_tooltip = rhodes_anti_genocide_unlock_tt
     }
 }
+
+menp_rhodes_peacekeeper_network = {
+    portrait = "GFX_crisis_icon_defense_1"
+
+    on_unlock = {
+        custom_tooltip = rhodes_peacekeeper_network_unlock_tt
+    }
+}

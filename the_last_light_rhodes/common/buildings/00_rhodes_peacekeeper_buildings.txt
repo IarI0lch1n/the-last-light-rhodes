@@ -48,7 +48,6 @@ building_rhodes_peacekeeper_outpost = {
 
     upgrades = {
         building_rhodes_peacekeeper_command
-        building_rhodes_peacekeeper_hq
     }
 }
 
@@ -137,21 +136,29 @@ building_rhodes_peacekeeper_hq = {
 
     potential = {
         exists = owner
+        exists = planet
 
-        is_capital = yes
+        planet = {
+            is_capital = yes
+        }
 
         owner = {
             has_valid_civic = civic_rhodes_peacekeepers
-            has_country_flag = rhodes_new_home_level_4
         }
     }
 
     allow = {
-        is_capital = yes
         has_upgraded_capital = yes
 
-        owner = {
-            has_country_flag = rhodes_new_home_level_4
+        custom_tooltip = {
+            fail_text = rhodes_peacekeeper_hq_requires_level_4_tt
+
+            owner = {
+                OR = {
+                    has_crisis_level = crisis_rhodes_level_4
+                    has_crisis_level = crisis_rhodes_level_5
+                }
+            }
         }
     }
 
