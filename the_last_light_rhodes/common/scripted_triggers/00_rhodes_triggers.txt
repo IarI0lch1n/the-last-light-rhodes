@@ -45,3 +45,13 @@ rhodes_is_hostile_ambition = {
 		has_origin = origin_endbringers
 	}
 }
+
+rhodes_can_join_galactic_alliances = {
+    custom_tooltip = {
+        fail_text = rhodes_diplomacy_trauma_tt
+
+        NOT = {
+            has_modifier = rhodes_not_alone_hostile
+        }
+    }
+}

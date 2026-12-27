@@ -13,7 +13,7 @@ rhodes_ancient_machine_legacy = {
 
 # Ветка А: Первый контакт с обычным государством
 rhodes_not_alone_friendly = {
-	icon = "gfx/interface/icons/modifiers/mod_diplomacy_mult.dds"
+	icon = "gfx/interface/icons/modifiers/mod_diplo_weight_mult.dds"
 	country_trust_cap_add = 50
 	country_trust_growth = 0.50
 	diplo_weight_mult = 0.15
