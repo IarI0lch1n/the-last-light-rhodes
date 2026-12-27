@@ -117,9 +117,6 @@ building_rhodes_peacekeeper_hq = {
 
     base_buildtime = 720
 
-    empire_limit = 1
-    planet_limit = 1
-
     can_build = no
     can_be_ruined = no
 
@@ -136,11 +133,6 @@ building_rhodes_peacekeeper_hq = {
 
     potential = {
         exists = owner
-        exists = planet
-
-        planet = {
-            is_capital = yes
-        }
 
         owner = {
             has_valid_civic = civic_rhodes_peacekeepers
@@ -148,15 +140,26 @@ building_rhodes_peacekeeper_hq = {
     }
 
     allow = {
+        is_capital = yes
+
         has_upgraded_capital = yes
 
         custom_tooltip = {
             fail_text = rhodes_peacekeeper_hq_requires_level_4_tt
 
             owner = {
-                OR = {
-                    has_crisis_level = crisis_rhodes_level_4
-                    has_crisis_level = crisis_rhodes_level_5
+                has_menace_perk = menp_rhodes_peacekeeper_network
+            }
+        }
+
+        custom_tooltip = {
+            fail_text = rhodes_peacekeeper_hq_unique_tt
+
+            owner = {
+                num_buildings = {
+                    type = building_rhodes_peacekeeper_hq
+                    value < 1
+                    in_construction = any
                 }
             }
         }
